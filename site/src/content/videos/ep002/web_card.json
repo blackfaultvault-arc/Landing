@@ -1,0 +1,498 @@
+{
+  "id": "EP002",
+  "slug": "ep002-php2shell",
+  "kind": "episode",
+  "published": true,
+  "title": "PHP2Shell: An Exploit Attempt 4 Days Before Disclosure",
+  "title_confirmed": true,
+  "headline": "An exploit attempt four days before disclosure",
+  "short_title": "PHP2Shell",
+  "topic": "PHP · CVE-2026-109618 · CVE-2026-109619",
+  "date": "2026-10-26",
+  "youtube_id": "3CCY3P2AHtM",
+  "duration": "11:37",
+  "sources_checked": "2026-10-24",
+  "summary": "On October 21, 2026, PHP disclosed two critical vulnerabilities, CVE-2026-109618 and CVE-2026-109619, known as PHP2Shell. Both scored 9.2. AWS says its MadPot honeypots recorded an exploitation attempt four days before public disclosure.",
+  "hook": {
+    "value": "4 days",
+    "text": "between the first exploitation attempt AWS recorded and PHP's public disclosure.",
+    "sources": ["S14"],
+    "evidence": [
+      {
+        "claim": "C29",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Two critical bugs and a 2004 warning"
+    },
+    {
+      "t": "0:42",
+      "title": "How a PHP worker serves requests"
+    },
+    {
+      "t": "1:45",
+      "title": "The second flaw: a reference that outlives its memory"
+    },
+    {
+      "t": "2:12",
+      "title": "Trouble before the application runs"
+    },
+    {
+      "t": "2:59",
+      "title": "Early warnings and how the bugs were found"
+    },
+    {
+      "t": "3:43",
+      "title": "October: the clocks collide"
+    },
+    {
+      "t": "5:27",
+      "title": "Putting the clocks side by side"
+    },
+    {
+      "t": "5:51",
+      "title": "Different observers, different views"
+    },
+    {
+      "t": "6:10",
+      "title": "Exposure is not compromise"
+    },
+    {
+      "t": "7:50",
+      "title": "The repair"
+    },
+    {
+      "t": "9:17",
+      "title": "Precedents and a separate 2021 incident"
+    },
+    {
+      "t": "9:49",
+      "title": "AI in the investigation"
+    },
+    {
+      "t": "10:20",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "10:55",
+      "title": "My personal take"
+    },
+    {
+      "t": "11:07",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "10:20",
+  "facts": [
+    {
+      "text": "On October 21, 2026, PHP disclosed CVE-2026-109618 and CVE-2026-109619, known as PHP2Shell. Both scored 9.2 (CVSS v4.0, critical).",
+      "sources": ["S01", "S02", "S03", "S04"],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "AWS says its MadPot honeypots recorded an exploitation attempt on October 17, four days before public disclosure.",
+      "sources": ["S14"],
+      "evidence": [
+        {
+          "claim": "C29",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "On October 20, a Hacker News user posted both CVE numbers with an incorrect score of 10.0. PHP then moved the release forward by a day, to October 21 at 14:00 UTC.",
+      "sources": ["S22", "S06", "S11"],
+      "evidence": [
+        {
+          "claim": "C25",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C27",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "PHP aborted a request with longjmp() when it ran out of memory. If that happened while a structure was half initialized, the cleanup treated it as valid. The fix replaces this with a deferred \"soft\" out-of-memory and a \"hard\" one that ends the process.",
+      "sources": ["S03", "S05", "S07"],
+      "evidence": [
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C19",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "With Apache mod_php, the attack happens before any application code runs. PHP considers mod_php the highest-risk case.",
+      "sources": ["S03", "S06", "S07"],
+      "evidence": [
+        {
+          "claim": "C15",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The official credits name Ryan (Calif), Wiz and OpenAI as finders and reporters. Calif reported its first trigger to PHP on August 11, 2026, and Wiz reported its first bug on August 24.",
+      "sources": ["S01", "S03", "S13", "S12"],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C08",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Unit 42 counted more than 22.6 million exposed instances that were potentially vulnerable. Exposure is not compromise: Rapid7 saw no exploitation in the wild, and as of October 23, 2026, neither CVE was in CISA's KEV catalog.",
+      "sources": ["S17", "S18", "S28"],
+      "evidence": [
+        {
+          "claim": "C24",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C33",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C34",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "How did the October 17 actor get the information? It is not known, and no named group has been publicly identified.",
+      "sources": ["S14", "S16"],
+      "evidence": [
+        {
+          "claim": "C29",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C41",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Was AI used to build the October 21 exploit demonstrations? Unconfirmed. AWS says AI lowers the cost of turning a patch or advisory into an exploit: an assessment of capability, not proof about a specific attack.",
+      "sources": ["S14"],
+      "evidence": [
+        {
+          "claim": "C39",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Successful compromises beyond the case reported by Unit 42 are unconfirmed. Links to Mirai-style botnets are reported but unconfirmed, and Sophos withdrew an earlier success claim.",
+      "sources": ["S17", "S24"],
+      "evidence": [
+        {
+          "claim": "C40",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C42",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Figures about exploitation and exposure are current as of October 24, 2026.",
+    "From 10:55, the video gives a personal take: an interpretation, not a documented finding.",
+    "\"Every supported PHP branch was affected\": the official PHP notices list 8.2 to 8.5; NVD lists older branches too, and Wiz and Calif trace affected versions back to PHP 5.4.",
+    "The link to 2004 is a recurring class of bug. It does not mean these exact flaws existed unchanged for 22 years.",
+    "The analogies in the video (restaurant kitchen, coat-check ticket, taxi window, security cameras) are simplifications, not technical descriptions.",
+    "The video leaves out any detail on how to trigger the flaws. Update to the patched release for your branch."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "CVE-2026-109618 (CVE.org / NIST NVD)",
+      "publisher": "CVE.org / NIST NVD",
+      "date": "2026-10-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "CVE-2026-109619 (CVE.org / NIST NVD)",
+      "publisher": "CVE.org / NIST NVD",
+      "date": "2026-10-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "PHP security advisory GHSA-w8hw-w9fx-j79w",
+      "publisher": "PHP on GitHub",
+      "date": "2026-10-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "PHP security advisory GHSA-6wmf-4rv5-p3rp",
+      "publisher": "PHP on GitHub",
+      "date": "2026-10-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "php-src fix commit 3584a98",
+      "publisher": "PHP on GitHub",
+      "date": "2026-10-18",
+      "url": "https://github.com/php/php-src/commit/3584a98bda0f2c0d367255b046798b0d3a221a19",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "php.net news archive 2026",
+      "publisher": "php.net",
+      "date": "2026-10-20",
+      "url": "https://www.php.net/archive/2026.php",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "oss-security, CVE-2026-109618 announcement",
+      "publisher": "oss-security",
+      "date": "2026-10-21",
+      "url": "https://www.openwall.com/lists/oss-security/2026/10/21/6",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "oss-security, CVE-2026-109619 announcement",
+      "publisher": "oss-security",
+      "date": "2026-10-21",
+      "url": "https://www.openwall.com/lists/oss-security/2026/10/21/7",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "oss-security, Greenbone on older versions",
+      "publisher": "oss-security",
+      "date": "2026-10-22",
+      "url": "https://www.openwall.com/lists/oss-security/2026/10/22/2",
+      "primary": true
+    },
+    {
+      "id": "S10",
+      "title": "oss-security, Greenbone citing CrowdStrike",
+      "publisher": "oss-security",
+      "date": "2026-10-23",
+      "url": "https://www.openwall.com/lists/oss-security/2026/10/23/5",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "PHP Foundation, \"Today's PHP security release, and how we're strengthening PHP security\"",
+      "publisher": "PHP Foundation",
+      "date": "2026-10-21",
+      "url": "https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "Wiz Research, PHP2Shell",
+      "publisher": "Wiz Research",
+      "date": "2026-10-21",
+      "url": "https://www.wiz.io/blog/php2shell-php-rce",
+      "primary": true
+    },
+    {
+      "id": "S13",
+      "title": "Calif, PHP2Shell",
+      "publisher": "Calif",
+      "date": "2026-10-21",
+      "url": "https://calif.io/php2shell",
+      "primary": true
+    },
+    {
+      "id": "S14",
+      "title": "AWS Security Blog, exploitation prior to disclosure in MadPot",
+      "publisher": "AWS Security Blog",
+      "date": "2026-10-21",
+      "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/",
+      "primary": false
+    },
+    {
+      "id": "S15",
+      "title": "Cloudflare, WAF protection",
+      "publisher": "Cloudflare",
+      "date": "2026-10-21",
+      "url": "https://blog.cloudflare.com/php-vulnerabilities-waf-protection/",
+      "primary": false
+    },
+    {
+      "id": "S16",
+      "title": "watchTowr, PHP2Shell FAQ",
+      "publisher": "watchTowr",
+      "date": "2026-10-20",
+      "url": "https://watchtowr.com/intelligence/php-cve-2026-109618-faq/",
+      "primary": false
+    },
+    {
+      "id": "S17",
+      "title": "Unit 42 (Palo Alto Networks), Threat Brief",
+      "publisher": "Unit 42 (Palo Alto Networks)",
+      "date": "2026-10-21",
+      "url": "https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/",
+      "primary": false
+    },
+    {
+      "id": "S18",
+      "title": "Rapid7, ETR",
+      "publisher": "Rapid7",
+      "date": "2026-10-21",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-109618-and-cve-2026-109619-critical-unauthenticated-remote-code-execution-in-php/",
+      "primary": false
+    },
+    {
+      "id": "S19",
+      "title": "CrowdStrike",
+      "publisher": "CrowdStrike",
+      "date": "2026-10-21",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-protects-customers-from-php-rce-zero-days/",
+      "primary": false
+    },
+    {
+      "id": "S20",
+      "title": "Sansec, PHP2Shell",
+      "publisher": "Sansec",
+      "date": "2026-10-21",
+      "url": "https://sansec.io/research/php2shell",
+      "primary": false
+    },
+    {
+      "id": "S21",
+      "title": "Huntress",
+      "publisher": "Huntress",
+      "date": "2026-10-20",
+      "url": "https://www.huntress.com/blog/php2shell-leaked-critical-php-vulnerabilities",
+      "primary": false
+    },
+    {
+      "id": "S22",
+      "title": "Hacker News, \"2x PHP RCE CVEs with CVSS 10.0 Incoming\"",
+      "publisher": "Hacker News",
+      "date": "2026-10-20",
+      "url": "https://news.ycombinator.com/item?id=50167754",
+      "primary": true
+    },
+    {
+      "id": "S23",
+      "title": "Hacker News, embargo apology",
+      "publisher": "Hacker News",
+      "date": "2026-10-22",
+      "url": "https://news.ycombinator.com/item?id=50193416",
+      "primary": true
+    },
+    {
+      "id": "S24",
+      "title": "SecurityWeek, Mirai operators and ASLR bypass exploits",
+      "publisher": "SecurityWeek",
+      "date": "2026-10-23",
+      "url": "https://www.securityweek.com/mirai-botnet-operators-join-php2shell-attacks-as-aslr-bypass-exploits-emerge/",
+      "primary": false
+    },
+    {
+      "id": "S26",
+      "title": "Decrypt, government websites taken offline",
+      "publisher": "Decrypt",
+      "date": "2026-10-21",
+      "url": "https://decrypt.co/381567/who-found-php-bug-governments-unplug-websites-chatgpt",
+      "primary": false
+    },
+    {
+      "id": "S28",
+      "title": "CISA Known Exploited Vulnerabilities catalog",
+      "publisher": "CISA",
+      "date": "2026-10-23",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "primary": true
+    },
+    {
+      "id": "S30",
+      "title": "Stefan Esser, Advisory 11/2004 (Bugtraq) · CVE-2004-0594",
+      "publisher": "Stefan Esser, Bugtraq",
+      "date": "2004-07-14",
+      "url": "https://marc.info/?l=bugtraq&m=108981780109154&w=2",
+      "primary": true
+    },
+    {
+      "id": "S31",
+      "title": "php.internals, malicious commits in 2021",
+      "publisher": "php.internals",
+      "date": "2021-03-28",
+      "url": "https://news-web.php.net/php.internals/113838",
+      "primary": true
+    },
+    {
+      "id": "S32",
+      "title": "CVE-2019-11043 (NIST NVD)",
+      "publisher": "NIST NVD",
+      "date": "2019-10-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11043",
+      "primary": true
+    },
+    {
+      "id": "S33",
+      "title": "DEVCORE, CVE-2024-4577",
+      "publisher": "DEVCORE",
+      "date": "2024-06-06",
+      "url": "https://devco.re/blog/2024/06/06/security-alert-cve-2024-4577-php-cgi-argument-injection-vulnerability-en/",
+      "primary": true
+    },
+    {
+      "id": "S34",
+      "title": "Wiz, CVE-2024-4577",
+      "publisher": "Wiz",
+      "date": "2024-06",
+      "url": "https://www.wiz.io/blog/critical-rce-php-cgi-vulnerability",
+      "primary": false
+    },
+    {
+      "id": "S35",
+      "title": "CVE-2012-1823 (NIST NVD)",
+      "publisher": "NIST NVD",
+      "date": "2012-05-11",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2012-1823",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Lightless Dawn\", \"The Lift\" and \"Echoes of Time v2\" Kevin MacLeod (incompetech.com); outro: \"Local Forecast - Elevator\" Kevin MacLeod. Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/",
+    "Sound effects: Freesound (CC0). Icons: Tabler Icons (MIT). NVD data credit: NIST National Vulnerability Database."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

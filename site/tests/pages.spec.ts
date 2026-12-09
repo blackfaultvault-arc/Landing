@@ -6,6 +6,9 @@ const pages = [
   '/method/',
   '/about/',
   '/links/',
+  '/videos/',
+  '/videos/ep001-xz-backdoor/',
+  '/videos/ep002-php2shell/',
   '/videos/ep006-heartbleed/',
 ];
 

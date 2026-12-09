@@ -1,0 +1,39 @@
+{
+  "id": "SI-03",
+  "slug": "fixture-short-missing-number",
+  "kind": "short",
+  "published": true,
+  "title": "Test short",
+  "title_confirmed": false,
+  "short_title": "Test short",
+  "topic": "Neutral fixture",
+  "date": null,
+  "youtube_id": null,
+  "duration": "0:30",
+  "sources_checked": "2026-01-01",
+  "summary": "Neutral test summary.",
+  "hook": {
+    "value": "Test",
+    "text": "Fixture hook.",
+    "sources": ["S01"],
+    "evidence": [{ "claim": "C01", "status": "VERIFICADA" }]
+  },
+  "chapters": [],
+  "open_from": null,
+  "facts": [],
+  "hypotheses": [],
+  "notes": [],
+  "credits": [],
+  "related": [],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Example source",
+      "publisher": "Example Publisher",
+      "date": null,
+      "url": "https://example.test/source",
+      "primary": true
+    }
+  ],
+  "thumbnail": "./thumb.jpg"
+}

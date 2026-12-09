@@ -2,8 +2,22 @@
 import { EPISODES, SHORTS } from '../data/preview';
 import { EPISODE_IMAGES } from '../data/images';
 import { Picture } from 'astro:assets';
-import { getPublishedVideoPath } from '../data/videos';
+import {
+  displayId,
+  getPublishedVideoPath,
+  getPublishedVideos,
+} from '../data/videos';
 const latestPath = await getPublishedVideoPath();
+const publishedVideos = await getPublishedVideos();
+const publishedPaths = new Map(
+  publishedVideos.map((video) => [
+    video.data.id,
+    `/videos/${video.data.slug}/`,
+  ]),
+);
+const publishedById = new Map(
+  publishedVideos.map((video) => [video.data.id, video.data]),
+);
 ---
 
 <section id="videos" class="list" aria-labelledby="videos-h" data-enter>
@@ -54,12 +68,21 @@ const latestPath = await getPublishedVideoPath();
                 loading="lazy"
                 decoding="async"
               />
-              <span class="id">{episode.id}</span>
+              <span class="id">
+                {displayId({ id: episode.id, kind: 'episode' })}
+              </span>
               <div>
                 <a
                   class="t"
-                  href={index === 0 ? latestPath : '#'}
-                  data-sample={index === 0 ? undefined : true}
+                  href={
+                    publishedPaths.get(episode.id) ??
+                    (index === 0 ? latestPath : '#')
+                  }
+                  data-sample={
+                    publishedPaths.has(episode.id) || index === 0
+                      ? undefined
+                      : true
+                  }
                 >
                   {episode.title}
                 </a>
@@ -98,7 +121,11 @@ const latestPath = await getPublishedVideoPath();
           {SHORTS.map((short) => (
             <li class="band rise" data-sample>
               <span></span>
-              <span class="id">{short.id}</span>
+              <span class="id">
+                {publishedById.get(short.id)
+                  ? displayId(publishedById.get(short.id)!)
+                  : 'Short'}
+              </span>
               <div>
                 <span class="t">{short.title}</span>
                 <span class="d">{short.note}</span>

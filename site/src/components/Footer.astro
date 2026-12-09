@@ -16,7 +16,7 @@ const letters = 'BLACKFAULT'.split('');
   <div class="foot">
     <ul>
       <li>
-        <a href="/#videos">Videos</a>
+        <a href="/videos/">Videos</a>
       </li>
       <li>
         <a href="/method">Method</a>
@@ -32,17 +32,18 @@ const letters = 'BLACKFAULT'.split('');
     </ul>
     <ul>
       <li>
-        <a
-          href={SITE.youtubeUrl || '#'}
-          data-sample={!SITE.youtubeUrl || undefined}
-          rel="noopener noreferrer"
-        >
-          YouTube
+        <a href={SITE.youtubeUrl} rel="noopener noreferrer">
+          YouTube {SITE.youtubeHandle}
         </a>
       </li>
       <li>
-        <a href="#" data-sample>
-          Privacy
+        <a href={SITE.instagramUrl} rel="noopener noreferrer">
+          Instagram {SITE.instagramHandle}
+        </a>
+      </li>
+      <li>
+        <a href={SITE.tiktokUrl} rel="noopener noreferrer">
+          TikTok {SITE.tiktokHandle}
         </a>
       </li>
     </ul>

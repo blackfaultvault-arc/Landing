@@ -5,9 +5,19 @@ import type { VideoEntry } from '../../data/videos';
 type Props = { video: VideoEntry['data'] };
 const { video }: Props = Astro.props;
 const alt = `${video.headline ?? video.title} video thumbnail`;
+const sizes =
+  video.kind === 'short' ? '100vw' : '(max-width: 720px) 100vw, 66vw';
 ---
 
-<div class="tile tile--img player shutter">
+<div
+  class:list={[
+    'tile',
+    'tile--img',
+    'player',
+    'shutter',
+    video.kind === 'short' ? 'player--short' : undefined,
+  ]}
+>
   {video.youtube_id ? (
     <button
       data-play={video.youtube_id}
@@ -16,7 +26,7 @@ const alt = `${video.headline ?? video.title} video thumbnail`;
       <Picture
         src={video.thumbnail}
         widths={[480, 960, 1280]}
-        sizes="(max-width: 720px) 100vw, 66vw"
+        sizes={sizes}
         formats={['avif', 'webp']}
         alt={alt}
         class="vt-ep006"
@@ -29,7 +39,7 @@ const alt = `${video.headline ?? video.title} video thumbnail`;
       <Picture
         src={video.thumbnail}
         widths={[480, 960, 1280]}
-        sizes="(max-width: 720px) 100vw, 66vw"
+        sizes={sizes}
         formats={['avif', 'webp']}
         alt={alt}
         class="vt-ep006"

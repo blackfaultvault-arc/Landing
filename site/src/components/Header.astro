@@ -1,7 +1,13 @@
 ---
-import { getPublishedVideoPath } from '../data/videos';
-const { current } = Astro.props;
-const latestPath = await getPublishedVideoPath();
+import { getLatestPublishedEpisode } from '../data/videos';
+const { current, videoId } = Astro.props;
+const latest = await getLatestPublishedEpisode();
+const watchingLatest = latest?.data.id === videoId && latest.data.youtube_id;
+const actionHref = watchingLatest
+  ? `https://www.youtube.com/watch?v=${latest.data.youtube_id}`
+  : latest
+    ? `/videos/${latest.data.slug}/`
+    : '/';
 ---
 
 <header class="top">
@@ -14,7 +20,7 @@ const latestPath = await getPublishedVideoPath();
     <ul>
       <li>
         <a
-          href="/#videos"
+          href="/videos/"
           aria-current={
             current === 'home' || current === 'videos' ? 'page' : undefined
           }
@@ -48,7 +54,9 @@ const latestPath = await getPublishedVideoPath();
       </li>
     </ul>
   </nav>
-  <a class="act" href={latestPath}>
-    Latest: Heartbleed
+  <a class="act" href={actionHref}>
+    {watchingLatest
+      ? 'Watch on YouTube'
+      : `Latest: ${latest?.data.short_title ?? ''}`}
   </a>
 </header>

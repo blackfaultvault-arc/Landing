@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import LinkTile from '../components/LinkTile.astro';
 import { SITE } from '../data/preview';
-import { EPISODE_IMAGES } from '../data/images';
 import { Picture } from 'astro:assets';
-import { getPublishedVideoPath } from '../data/videos';
-const latestPath = await getPublishedVideoPath();
+import { getLatestPublishedEpisode } from '../data/videos';
+
+const latest = await getLatestPublishedEpisode();
+const latestPath = latest ? `/videos/${latest.data.slug}/` : '/videos/';
 ---
 
 <Base
@@ -26,50 +27,43 @@ const latestPath = await getPublishedVideoPath();
       </div>
     </div>
     <LinkTile
-      href={SITE.youtubeUrl || '#'}
+      href={SITE.youtubeUrl}
       title="Watch on YouTube"
-      note="Documentaries and shorts, in English"
+      note={SITE.youtubeHandle}
       className="lk--primary"
-      sample={!SITE.youtubeUrl}
     />
-    <a class="lk lk--latest rise" href={latestPath}>
-      <Picture
-        class="vt-ep006"
-        src={EPISODE_IMAGES['ep006.jpg']}
-        width="1280"
-        height="720"
-        alt=""
-        widths={[480, 960, 1280]}
-        sizes="132px"
-        formats={['avif', 'webp']}
-        loading="lazy"
-        decoding="async"
-      />
-      <span>
-        Latest: Heartbleed
-        <small>
-          <span class="lk-fig">64 KB</span> · the file with all 17 sources
-        </small>
-      </span>
-    </a>
+    {latest && (
+      <a class="lk lk--latest rise" href={latestPath}>
+        <Picture
+          class="vt-ep006"
+          src={latest.data.thumbnail}
+          widths={[480, 960, 1280]}
+          sizes="132px"
+          formats={['avif', 'webp']}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <span>
+          Latest: {latest.data.short_title}
+          <small>
+            <span class="lk-fig">{latest.data.duration}</span> · the file with
+            all {latest.data.sources.length} sources
+          </small>
+        </span>
+      </a>
+    )}
     <LinkTile
-      href="/#videos"
+      href="/videos/"
       title="Every video's sources"
       note="Facts, sources and what stays unconfirmed"
     />
-    <LinkTile href="#" title="X" note="@handle · sample, to confirm" sample />
     <LinkTile
-      href="#"
+      href={SITE.instagramUrl}
       title="Instagram"
-      note="@handle · sample, to confirm"
-      sample
+      note={SITE.instagramHandle}
     />
-    <LinkTile
-      href="#"
-      title="TikTok"
-      note="@handle · sample, to confirm"
-      sample
-    />
+    <LinkTile href={SITE.tiktokUrl} title="TikTok" note={SITE.tiktokHandle} />
     <LinkTile href={`mailto:${SITE.email}`} title="Email" note={SITE.email} />
     <p class="sample links-note">
       No cookies, no trackers. <a href="/">blackfault.com</a>

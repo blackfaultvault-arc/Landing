@@ -4,17 +4,31 @@ import type { VideoEntry } from '../../data/videos';
 type Props = { video: VideoEntry['data'] };
 const { video }: Props = Astro.props;
 const stats = [
-  { number: video.chapters.length, label: 'chapters' },
+  ...(video.chapters.length > 0
+    ? [
+        {
+          number: video.chapters.length,
+          label: video.chapters.length === 1 ? 'chapter' : 'chapters',
+        },
+      ]
+    : []),
   {
     number: video.sources.length,
-    label: `sources${video.sources[0]?.primary ? ', primary first' : ''}`,
+    label: `${video.sources.length === 1 ? 'source' : 'sources'}${video.sources[0]?.primary ? ', primary first' : ''}`,
   },
-  { number: video.facts.length, label: 'claims checked' },
   {
-    number: video.hypotheses.length,
-    label: 'question left open',
-    className: 'unc',
+    number: video.facts.length,
+    label: `${video.facts.length === 1 ? 'claim' : 'claims'} checked`,
   },
+  ...(video.hypotheses.length > 0
+    ? [
+        {
+          number: video.hypotheses.length,
+          label: `${video.hypotheses.length === 1 ? 'question' : 'questions'} left open`,
+          className: 'unc',
+        },
+      ]
+    : []),
 ];
 ---
 

@@ -1,0 +1,124 @@
+{
+  "id": "SI-05",
+  "short_number": 3,
+  "slug": "short-03-knight-capital",
+  "kind": "short",
+  "published": true,
+  "title": "45 minutes, $460 million lost: the old code nobody deleted",
+  "title_confirmed": true,
+  "headline": "45 minutes, $460 million lost",
+  "short_title": "Knight Capital",
+  "topic": "Knight Capital · August 1, 2012",
+  "date": "2026-11-14",
+  "youtube_id": "OpW96g3B0mU",
+  "duration": "0:51",
+  "sources_checked": "2026-11-10",
+  "summary": "On August 1, 2012, Knight Capital's order router took in 212 retail orders and fired off millions of trades. In about 45 minutes, the firm lost more than $460 million. The cause: old \"Power Peg\" code, unused since 2003, woke up on the one server that missed an update.",
+  "hook": {
+    "prefix": "About",
+    "value": "45 min",
+    "text": "for Knight Capital to lose more than $460 million on August 1, 2012.",
+    "sources": [
+      "S01"
+    ],
+    "evidence": [
+      {
+        "claim": "C01",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C02",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C03",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [],
+  "open_from": null,
+  "facts": [
+    {
+      "text": "On August 1, 2012, Knight's order router took in 212 small retail orders. In about 45 minutes it sent millions of orders: over 4 million executions in 154 stocks, more than 397 million shares.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Old code called \"Power Peg\" had been unused since 2003 but was still present and callable, and the new code reused a flag that used to switch it on.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "During deployment, a technician didn't copy the new code to one of the eight servers, and no second person reviewed it. On that server, orders with the reused flag woke Power Peg up.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C07",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C08",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Knight lost more than $460 million. The SEC fined it $12 million in October 2013.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C10",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "notes": [],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Order in the matter of Knight Capital Americas LLC (Release No. 34-70694)",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "date": "2013-10-16",
+      "url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Interloper\" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "thumbnail": "./thumb.png",
+  "related": []
+}

@@ -20,6 +20,12 @@ const indexing = import.meta.env.PUBLIC_INDEXING === 'true';
     <meta name="description" content={description} />
     {!indexing && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="BlackFault videos"
+      href="/rss.xml"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {preloadFont && (
       <link

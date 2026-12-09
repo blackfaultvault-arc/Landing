@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_content import collect, scan_file
+from check_content import collect, main, scan_file
 
 
 def valid_card():
@@ -84,6 +84,14 @@ class ContentCheckTests(unittest.TestCase):
         card = valid_card()
         card["facts"][0]["sources"] = ["S99"]
         self.assertTrue(any("R-src" in reason for reason in self.scan_card(card)))
+
+    def test_dist_option_scans_compiled_html_and_xml(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory) / "dist"
+            dist.mkdir()
+            (dist / "index.html").write_text("Clean output", encoding="utf-8")
+            (dist / "feed.xml").write_text("raw_evidence", encoding="utf-8")
+            self.assertEqual(main(["--dist", str(dist)]), 1)
 
 
 if __name__ == "__main__":

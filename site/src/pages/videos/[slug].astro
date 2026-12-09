@@ -8,7 +8,7 @@ import Chapters from '../../components/ficha/Chapters.astro';
 import Stats from '../../components/ficha/Stats.astro';
 import Claims from '../../components/ficha/Claims.astro';
 import SourceList from '../../components/ficha/SourceList.astro';
-import type { VideoEntry } from '../../data/videos';
+import { displayId, type VideoEntry } from '../../data/videos';
 
 export async function getStaticPaths() {
   const videos = await getCollection('videos', ({ data }) => data.published);
@@ -33,14 +33,21 @@ const checkedDate = new Date(
   title={`${video.data.short_title} — BlackFault`}
   description={video.data.summary}
 >
-  <Header current="videos" />
+  <Header current="videos" videoId={video.data.id} />
   <main id="main" class="episode-page">
-    <div class="board ep-hero" data-enter>
+    <div
+      class:list={[
+        'board',
+        'ep-hero',
+        video.data.kind === 'short' ? 'ep-hero--short' : undefined,
+      ]}
+      data-enter
+    >
       <div class="tile ep-title">
         <h1 class="rise">{video.data.headline ?? video.data.title}</h1>
         <div class="meta rise">
           <span>
-            <strong>{video.data.id}</strong> · {video.data.short_title}
+            <strong>{displayId(video.data)}</strong> · {video.data.short_title}
           </span>
           <span>
             <strong>{video.data.topic}</strong>
@@ -58,22 +65,24 @@ const checkedDate = new Date(
         <p class="rise">{video.data.hook.text}</p>
       </div>
       <Player video={video.data} />
-      <Chapters video={video.data} />
+      {video.data.chapters.length > 0 && <Chapters video={video.data} />}
     </div>
     <Stats video={video.data} />
     <Claims video={video.data} />
-    <section class="ep-sec" aria-labelledby="notes-h" data-enter>
-      <h2 class="h-sec rise" id="notes-h">
-        Read with care
-      </h2>
-      <div class="notes">
-        {video.data.notes.map((note, index) => (
-          <div class:list={['tile rise', index % 2 ? 'tile--2' : undefined]}>
-            <p>{note}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    {video.data.notes.length > 0 && (
+      <section class="ep-sec" aria-labelledby="notes-h" data-enter>
+        <h2 class="h-sec rise" id="notes-h">
+          Read with care
+        </h2>
+        <div class="notes">
+          {video.data.notes.map((note, index) => (
+            <div class:list={['tile rise', index % 2 ? 'tile--2' : undefined]}>
+              <p>{note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
     <SourceList sources={video.data.sources} />
     <p class="credits-line">{video.data.credits.join(' ')}</p>
   </main>

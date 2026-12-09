@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { Picture } from 'astro:assets';
+import {
+  displayId,
+  getPublishedEpisodesNewestFirst,
+  getPublishedVideos,
+} from '../../data/videos';
+
+const episodes = await getPublishedEpisodesNewestFirst();
+const shorts = (await getPublishedVideos())
+  .filter(({ data }) => data.kind === 'short')
+  .sort((left, right) =>
+    (right.data.date ?? '').localeCompare(left.data.date ?? ''),
+  );
+const readableDate = (value: string | null) =>
+  value
+    ? new Date(`${value}T00:00:00Z`).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : 'Date pending';
+---
+
+<Base
+  title="Videos — BlackFault"
+  description="Published BlackFault episodes and independent shorts, newest first."
+>
+  <Header current="videos" />
+  <main class="content-page" id="main">
+    <section class="list" aria-labelledby="videos-h" data-enter>
+      <div class="list-head">
+        <h1 class="h-sec rise" id="videos-h">
+          Every file, newest first
+        </h1>
+      </div>
+      <ol class="bands">
+        {episodes.map((video) => (
+          <li class="band rise">
+            <Picture
+              src={video.data.thumbnail}
+              widths={[480, 960, 1280]}
+              sizes="(max-width: 720px) 72px, 92px"
+              formats={['avif', 'webp']}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="id">{displayId(video.data)}</span>
+            <div>
+              <a class="t" href={`/videos/${video.data.slug}/`}>
+                {video.data.short_title}
+              </a>
+              <span class="d">{video.data.topic}</span>
+              <span class="d">{video.data.headline ?? video.data.title}</span>
+            </div>
+            <div class="video-meta">
+              <span>{video.data.duration}</span>
+              <time datetime={video.data.date ?? undefined}>
+                {readableDate(video.data.date)}
+              </time>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {shorts.length > 0 && (
+        <section class="video-shorts" aria-labelledby="shorts-h">
+          <h2 class="h-sec rise" id="shorts-h">
+            Shorts
+          </h2>
+          <ol class="bands">
+            {shorts.map((video) => (
+              <li class="band rise">
+                <Picture
+                  src={video.data.thumbnail}
+                  widths={[480, 960, 1280]}
+                  sizes="(max-width: 720px) 72px, 92px"
+                  formats={['avif', 'webp']}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="id">{displayId(video.data)}</span>
+                <div>
+                  <a class="t" href={`/videos/${video.data.slug}/`}>
+                    {video.data.short_title}
+                  </a>
+                  <span class="d">{video.data.title}</span>
+                  <span class="d">{video.data.topic}</span>
+                </div>
+                <div class="video-meta">
+                  <span>{video.data.duration}</span>
+                  <time datetime={video.data.date ?? undefined}>
+                    {readableDate(video.data.date)}
+                  </time>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <p class="rss-link">
+        <a href="/rss.xml">Subscribe to the RSS feed</a>
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Base>

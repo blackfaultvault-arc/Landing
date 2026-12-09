@@ -7,8 +7,14 @@ const time = z.string().regex(/^\d{1,2}:\d{2}$/);
 const privateMarker = new RegExp(['raw', 'evidence'].join('_'), 'i');
 const evidence = z
   .object({
-    claim: z.string().regex(/^C\d{2,3}$/),
-    status: z.enum(['VERIFICADA', 'PARCIAL', 'CONTRADICHA', 'PENDIENTE']),
+    claim: z.string().regex(/^(C\d{2,3}|H\d+)$/),
+    status: z.enum([
+      'VERIFICADA',
+      'PARCIAL',
+      'CONTRADICHA',
+      'PENDIENTE',
+      'UNCONFIRMED',
+    ]),
     in_description: z.boolean().optional(),
   })
   .strict();
@@ -47,6 +53,7 @@ const videoSchema = z
     slug: z.string().regex(/^[a-z0-9-]+$/),
     kind: z.enum(['episode', 'short']),
     published: z.boolean(),
+    short_number: z.number().int().min(1).optional(),
     title: z.string().min(1).max(100),
     headline: z.string().min(1).max(60).optional(),
     title_confirmed: z.boolean(),
@@ -66,7 +73,7 @@ const videoSchema = z
         evidence: z.array(evidence).min(1),
       })
       .strict(),
-    chapters: z.array(z.object({ t: time, title: z.string() }).strict()).min(1),
+    chapters: z.array(z.object({ t: time, title: z.string() }).strict()),
     open_from: z.union([time, z.null()]),
     facts: z.array(traceable),
     hypotheses: z.array(traceable),
@@ -89,6 +96,58 @@ const refineVideo = (
   card: z.infer<typeof videoSchema>,
   ctx: z.RefinementCtx,
 ) => {
+  const checkHypothesisEvidence = (
+    entries: z.infer<typeof evidence>[],
+    path: (string | number)[],
+    isHypothesis: boolean,
+  ) =>
+    entries.forEach((entry, index) => {
+      const isHypothesisClaim = /^H\d+$/.test(entry.claim);
+      const isUnconfirmed = entry.status === 'UNCONFIRMED';
+      if (
+        (isHypothesis && isHypothesisClaim !== isUnconfirmed) ||
+        (!isHypothesis && (isHypothesisClaim || isUnconfirmed))
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...path, index],
+          message:
+            'R-hyp: H claims and UNCONFIRMED status are reserved for hypotheses and must appear together',
+        });
+      }
+    });
+  checkHypothesisEvidence(card.hook.evidence, ['hook', 'evidence'], false);
+  card.facts.forEach((fact, index) =>
+    checkHypothesisEvidence(fact.evidence, ['facts', index, 'evidence'], false),
+  );
+  card.hypotheses.forEach((hypothesis, index) =>
+    checkHypothesisEvidence(
+      hypothesis.evidence,
+      ['hypotheses', index, 'evidence'],
+      true,
+    ),
+  );
+  if (card.kind === 'short' && card.short_number === undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['short_number'],
+      message: 'R-short-number: short_number is required for shorts',
+    });
+  }
+  if (card.kind === 'episode' && card.short_number !== undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['short_number'],
+      message: 'R-short-number: short_number is forbidden for episodes',
+    });
+  }
+  if (card.kind === 'episode' && card.chapters.length === 0) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['chapters'],
+      message: 'R-chapters: episodes must have at least one chapter',
+    });
+  }
   const ids = new Set(card.sources.map(({ id }) => id));
   const checkRefs = (refs: string[], path: (string | number)[]) =>
     refs.forEach((id, index) => {
@@ -107,7 +166,7 @@ const refineVideo = (
     checkRefs(fact.sources, ['hypotheses', i, 'sources']),
   );
   const accepted = (
-    items: { evidence: z.infer<typeof evidence>[] }[],
+    items: { evidence: { status: string; in_description?: boolean }[] }[],
     label: string,
     strict: boolean,
   ) =>

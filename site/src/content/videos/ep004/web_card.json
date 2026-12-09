@@ -1,0 +1,415 @@
+{
+  "id": "EP004",
+  "slug": "ep004-log4shell",
+  "kind": "episode",
+  "published": true,
+  "title": "One Chat Message, 10 out of 10: The Log4Shell Flaw That Sat for 8 Years",
+  "title_confirmed": true,
+  "headline": "One chat message, 10 out of 10",
+  "short_title": "Log4Shell",
+  "topic": "Apache Log4j · CVE-2021-44228",
+  "date": "2026-11-04",
+  "youtube_id": "mebMaGZsBvA",
+  "duration": "8:23",
+  "sources_checked": "2026-11-03",
+  "summary": "One chat message and a severity score of 10 out of 10. Microsoft describes a malicious in-game message sent to a vulnerable Minecraft server, and the danger wasn't in the game: it was in Log4j, a Java library whose job was writing logs.",
+  "hook": {
+    "prefix": "CVSS",
+    "value": "10.0",
+    "text": "the highest possible severity score, for a flaw in a Java library whose job was writing logs.",
+    "sources": [
+      "S02",
+      "S07"
+    ],
+    "evidence": [
+      {
+        "claim": "C01",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C03",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "One chat message, 10 out of 10"
+    },
+    {
+      "t": "0:45",
+      "title": "What a log is, and what Log4j does"
+    },
+    {
+      "t": "1:09",
+      "title": "The filing clerk and message lookups"
+    },
+    {
+      "t": "1:24",
+      "title": "JNDI: a phone book that can be remote"
+    },
+    {
+      "t": "1:41",
+      "title": "One ticket, July 2013"
+    },
+    {
+      "t": "2:09",
+      "title": "Putting the two pieces together"
+    },
+    {
+      "t": "2:27",
+      "title": "Black Hat 2016 and the 2018 Java patch"
+    },
+    {
+      "t": "3:01",
+      "title": "November 24, 2021: the email to Apache"
+    },
+    {
+      "t": "3:42",
+      "title": "December 1: Cloudflare's earliest records"
+    },
+    {
+      "t": "4:06",
+      "title": "December 9: WeChat, a tweet, nine minutes"
+    },
+    {
+      "t": "4:25",
+      "title": "Version 2.15.0 and the public CVE"
+    },
+    {
+      "t": "4:38",
+      "title": "400 attempts per second"
+    },
+    {
+      "t": "4:48",
+      "title": "The first fix wasn't enough"
+    },
+    {
+      "t": "5:22",
+      "title": "Back to the game chat"
+    },
+    {
+      "t": "5:51",
+      "title": "Do we even run this thing?"
+    },
+    {
+      "t": "6:19",
+      "title": "The cost in hours"
+    },
+    {
+      "t": "6:48",
+      "title": "The twist: lower than predicted"
+    },
+    {
+      "t": "7:05",
+      "title": "Could anyone have caught it?"
+    },
+    {
+      "t": "7:21",
+      "title": "An endemic vulnerability"
+    },
+    {
+      "t": "7:32",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "7:53",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "7:32",
+  "facts": [
+    {
+      "text": "Log4Shell (CVE-2021-44228) scored 10.0, the highest possible CVSS score. An attacker who controlled a log message could make Log4j run code loaded from an LDAP server when message lookups were enabled.",
+      "sources": [
+        "S02",
+        "S01",
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Microsoft describes a malicious in-game message sent to a vulnerable Minecraft server. Mojang's own notice warns that players' computers could be compromised, but it never mentions chat.",
+      "sources": [
+        "S09",
+        "S08"
+      ],
+      "evidence": [
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C10",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "LOG4J2-313, a ticket asking for JNDI lookups in the configuration, was opened on July 17, 2013 and resolved the next day, for version 2.0-beta9.",
+      "sources": [
+        "S05",
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C13",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "On November 24, 2021, Apache received the report from a security engineer at Alibaba Cloud. Apache credits Chen Zhaojun of Alibaba Cloud Security as the finder.",
+      "sources": [
+        "S07",
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C18",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C19",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Cloudflare places the disclosure in a now-deleted tweet at 14:25 UTC on December 9, 2021, and saw its first exploitation attempt nine minutes later. Its December 1 records show three attempts or scans, which it sums up as limited testing: not proof of a successful attack.",
+      "sources": [
+        "S10"
+      ],
+      "evidence": [
+        {
+          "claim": "C22",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C27",
+          "status": "PARCIAL",
+          "in_description": true
+        }
+      ]
+    },
+    {
+      "text": "The first fix, version 2.15.0, was incomplete in certain non-default configurations. More CVEs followed, fixed in 2.16.0, 2.17.0 and 2.17.1.",
+      "sources": [
+        "S01",
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C25",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C24",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Google's corrected count: over 17,000 packages that depend on log4j-core, roughly 4 percent of Maven Central, as of December 19, 2021.",
+      "sources": [
+        "S11"
+      ],
+      "evidence": [
+        {
+          "claim": "C31",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "By July 2022, the Cyber Safety Review Board knew of no significant attack on critical infrastructure, and exploitation was lower than many experts predicted.",
+      "sources": [
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C37",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Who ran the December 1 tests? The Cyber Safety Review Board says the activity was assessed as consistent with testing the engineer's proof of concept, but it doesn't name anyone, and neither do we.",
+      "sources": [
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C28",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "How many vulnerable copies are still out there? We found no authoritative count. The board expects vulnerable copies to remain for years, perhaps a decade or longer, without giving a number.",
+      "sources": [
+        "S07"
+      ],
+      "evidence": [
+        {
+          "claim": "C39",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C38",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The \"nine minutes\" is Cloudflare's summary: it places the tweet at 14:25 UTC and its first exploitation attempt at 14:34:31 UTC.",
+    "The Khonsari cases Microsoft observed were a small number, launched from compromised Minecraft clients connected to modified servers, through a third-party mod loader.",
+    "Version 2.17.1 fixed CVE-2021-44832 according to the CVE record, the release notes and the board's report. Apache's security page listed 2.17.0 when we checked it.",
+    "The analogies in the video (the filing clerk and the phone book) are simplifications, not software components.",
+    "This video stays at an explanatory level: it shows no exploit strings or reproducible steps.",
+    "Not an official Minecraft video. Not approved by or associated with Mojang or Microsoft."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Log4j security advisories",
+      "publisher": "Apache Log4j",
+      "date": null,
+      "url": "https://logging.apache.org/security.html",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "CVE-2021-44228",
+      "publisher": "NIST National Vulnerability Database",
+      "date": "2021-12-10",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "CVE-2021-44832",
+      "publisher": "CVE.org",
+      "date": "2021-12-28",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2021-44832",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "Log4j release notes",
+      "publisher": "Apache Log4j",
+      "date": null,
+      "url": "https://logging.apache.org/log4j/2.x/release-notes.html",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "LOG4J2-313: JNDI Lookup plugin support",
+      "publisher": "Apache Jira",
+      "date": "2013-07-17",
+      "url": "https://issues.apache.org/jira/browse/LOG4J2-313",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "Log4j 2.0-beta9 announcement",
+      "publisher": "Apache",
+      "date": "2013-09",
+      "url": "https://blogsarchive.apache.org/logging/entry/apache_log4j_2_0_beta9",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "Review of the December 2021 Log4j Event",
+      "publisher": "Cyber Safety Review Board",
+      "date": "2022-07-11",
+      "url": "https://www.cisa.gov/sites/default/files/2023-02/CSRB-Report-on-Log4j-PublicReport-July-11-2022-508-Compliant.pdf",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "Security notice for Minecraft: Java Edition",
+      "publisher": "Mojang",
+      "date": null,
+      "url": "https://www.minecraft.net/en-us/article/important-message--security-vulnerability-java-edition",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "Guidance for preventing, detecting, and hunting for CVE-2021-44228 Log4j 2 exploitation",
+      "publisher": "Microsoft Security Blog",
+      "date": "2021-12-11",
+      "url": "https://www.microsoft.com/en-us/security/blog/2021/12/11/guidance-for-preventing-detecting-and-hunting-for-cve-2021-44228-log4j-2-exploitation/",
+      "primary": true
+    },
+    {
+      "id": "S10",
+      "title": "Exploitation of Log4j CVE-2021-44228 before public disclosure",
+      "publisher": "Cloudflare",
+      "date": "2021-12-14",
+      "url": "https://blog.cloudflare.com/exploitation-of-cve-2021-44228-before-public-disclosure-and-evolution-of-waf-evasion-patterns/",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "Understanding the Impact of Apache Log4j Vulnerability",
+      "publisher": "Google Security Blog",
+      "date": "2021-12-17",
+      "url": "https://security.googleblog.com/2021/12/understanding-impact-of-apache-log4j.html",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "A Journey from JNDI/LDAP Manipulation to Remote Code Execution Dream Land",
+      "publisher": "Muñoz and Mirosh, Black Hat USA 2016",
+      "date": "2016-08",
+      "url": "https://www.blackhat.com/docs/us-16/materials/us-16-Munoz-A-Journey-From-JNDI-LDAP-Manipulation-To-RCE-wp.pdf",
+      "primary": true
+    },
+    {
+      "id": "S14",
+      "title": "CVE-2018-3149",
+      "publisher": "Red Hat Bugzilla",
+      "date": "2018",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1639834",
+      "primary": true
+    },
+    {
+      "id": "S15",
+      "title": "Technical advisory on Log4j and Khonsari",
+      "publisher": "Bitdefender",
+      "date": "2021-12",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-zero-day-critical-vulnerability-in-log4j2-exploited-in-the-wild",
+      "primary": false
+    }
+  ],
+  "credits": [
+    "Music: \"Ossuary 1 - A Beginning\", \"Unseen Horrors\", \"Ossuary 5 - Rest\" and \"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/",
+    "Sound effects: Freesound, CC0. Icons: Tabler Icons (MIT). Vulnerability data: NIST National Vulnerability Database (NVD)."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

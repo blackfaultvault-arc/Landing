@@ -4,13 +4,13 @@
   "kind": "episode",
   "published": true,
   "title": "A Few Bytes In, Up to 64 KB Out: The Missing Check Behind Heartbleed",
-  "title_confirmed": false,
+  "title_confirmed": true,
   "headline": "The missing check behind Heartbleed",
   "short_title": "Heartbleed",
   "topic": "OpenSSL · CVE-2014-0160",
-  "date": null,
-  "youtube_id": null,
-  "duration": "7:24",
+  "date": "2026-12-09",
+  "youtube_id": "_T3taSYrRUc",
+  "duration": "7:23",
   "sources_checked": "2026-11-16",
   "summary": "A server receives a message just a few bytes long, and answers with up to 64 kilobytes of its own memory. That was Heartbleed (CVE-2014-0160): a missing bounds check in OpenSSL's heartbeat feature, shipped on March 14, 2012 and fixed on April 7, 2014.",
   "hook": {
@@ -19,24 +19,69 @@
     "text": "of a server's memory, per heartbeat, sent back to a request a few bytes long.",
     "sources": ["S01", "S05"],
     "evidence": [
-      { "claim": "C03", "status": "VERIFICADA" },
-      { "claim": "C04", "status": "VERIFICADA" }
+      {
+        "claim": "C03",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C04",
+        "status": "VERIFICADA"
+      }
     ]
   },
   "chapters": [
-    { "t": "0:00", "title": "A few bytes in, up to 64 kilobytes out" },
-    { "t": "0:41", "title": "OpenSSL and the heartbeat" },
-    { "t": "1:31", "title": "The echo that believed the number" },
-    { "t": "2:08", "title": "The fix: a handful of lines" },
-    { "t": "2:45", "title": "Where it came from: December 31, 2011" },
-    { "t": "3:29", "title": "Two teams find it" },
-    { "t": "3:48", "title": "April 7, 2014: going public" },
-    { "t": "4:05", "title": "Could someone steal a private key?" },
-    { "t": "4:28", "title": "How many sites were exposed?" },
-    { "t": "4:59", "title": "Confirmed damage and certificates" },
-    { "t": "5:37", "title": "Who was looking after OpenSSL?" },
-    { "t": "6:18", "title": "Hypotheses (unconfirmed)" },
-    { "t": "6:53", "title": "Thanks for watching (and meet Lucky)" }
+    {
+      "t": "0:00",
+      "title": "A few bytes in, up to 64 kilobytes out"
+    },
+    {
+      "t": "0:41",
+      "title": "OpenSSL and the heartbeat"
+    },
+    {
+      "t": "1:31",
+      "title": "The echo that believed the number"
+    },
+    {
+      "t": "2:08",
+      "title": "The fix: a handful of lines"
+    },
+    {
+      "t": "2:45",
+      "title": "Where it came from: December 31, 2011"
+    },
+    {
+      "t": "3:29",
+      "title": "Two teams find it"
+    },
+    {
+      "t": "3:48",
+      "title": "April 7, 2014: going public"
+    },
+    {
+      "t": "4:05",
+      "title": "Could someone steal a private key?"
+    },
+    {
+      "t": "4:28",
+      "title": "How many sites were exposed?"
+    },
+    {
+      "t": "4:59",
+      "title": "Confirmed damage and certificates"
+    },
+    {
+      "t": "5:37",
+      "title": "Who was looking after OpenSSL?"
+    },
+    {
+      "t": "6:18",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "6:53",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
   ],
   "open_from": "6:18",
   "facts": [
@@ -44,49 +89,88 @@
       "text": "A missing bounds check in OpenSSL's heartbeat feature let a message a few bytes long get back up to 64 kilobytes of memory.",
       "sources": ["S01", "S05"],
       "evidence": [
-        { "claim": "C03", "status": "VERIFICADA" },
-        { "claim": "C04", "status": "VERIFICADA" }
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        }
       ]
     },
     {
       "text": "Shipped on March 14, 2012, with OpenSSL 1.0.1. Fixed on April 7, 2014, with OpenSSL 1.0.1g.",
       "sources": ["S11", "S01"],
       "evidence": [
-        { "claim": "C11", "status": "VERIFICADA" },
-        { "claim": "C02", "status": "VERIFICADA" }
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        }
       ]
     },
     {
       "text": "The fix was a handful of lines: check the declared length against what actually arrived, and silently discard the message if it doesn't fit.",
       "sources": ["S04"],
-      "evidence": [{ "claim": "C09", "status": "VERIFICADA" }]
+      "evidence": [
+        {
+          "claim": "C09",
+          "status": "VERIFICADA"
+        }
+      ]
     },
     {
       "text": "Between 24% and 55% of HTTPS sites in the Alexa Top 1 Million were vulnerable at disclosure, and at least 44 of the top 100.",
       "sources": ["S10"],
       "evidence": [
-        { "claim": "C20", "status": "VERIFICADA" },
-        { "claim": "C21", "status": "VERIFICADA" }
+        {
+          "claim": "C20",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C21",
+          "status": "VERIFICADA"
+        }
       ]
     },
     {
       "text": "Netcraft's 17.5% counts sites with the heartbeat enabled, not sites confirmed vulnerable.",
       "sources": ["S08"],
-      "evidence": [{ "claim": "C22", "status": "VERIFICADA" }]
+      "evidence": [
+        {
+          "claim": "C22",
+          "status": "VERIFICADA"
+        }
+      ]
     },
     {
       "text": "In Canada, about 900 taxpayers were affected, per the Privacy Commissioner. The CRA spoke of social insurance numbers, in a statement reproduced by the press.",
       "sources": ["S09", "S09b"],
       "evidence": [
-        { "claim": "C25", "status": "PARCIAL", "in_description": true }
+        {
+          "claim": "C25",
+          "status": "PARCIAL",
+          "in_description": true
+        }
       ]
     },
     {
       "text": "After Heartbleed, the Linux Foundation brought together companies such as Amazon, Cisco, Google, Facebook and Microsoft to fund critical open-source projects. Ars Technica reported at least $3.9 million over three years, with OpenSSL as the first project.",
       "sources": ["S13", "S14"],
       "evidence": [
-        { "claim": "C28", "status": "VERIFICADA" },
-        { "claim": "C29", "status": "PARCIAL", "in_description": true }
+        {
+          "claim": "C28",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C29",
+          "status": "PARCIAL",
+          "in_description": true
+        }
       ]
     }
   ],
@@ -95,8 +179,15 @@
       "text": "Was Heartbleed used before April 7, 2014? Bloomberg reported, citing unnamed sources, that the NSA knew and used it. The ODNI denied it. The academic study found no attempts before disclosure on four networks, but couldn't watch every network.",
       "sources": ["S16", "S10"],
       "evidence": [
-        { "claim": "C30", "status": "PARCIAL", "in_description": true },
-        { "claim": "C23", "status": "VERIFICADA" }
+        {
+          "claim": "C30",
+          "status": "PARCIAL",
+          "in_description": true
+        },
+        {
+          "claim": "C23",
+          "status": "VERIFICADA"
+        }
       ]
     }
   ],
@@ -244,7 +335,7 @@
     }
   ],
   "credits": [
-    "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0: \"Lightless Dawn\", \"The Lift\", \"Ossuary 5 - Rest\" and \"Local Forecast - Elevator\".",
+    "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0: \"Lightless Dawn\", \"The Lift\", \"Ossuary 5 - Rest\" and \"Local Forecast - Elevator\". License: https://creativecommons.org/licenses/by/4.0/",
     "Sound effects: CC0 (Freesound).",
     "OpenSSL code excerpts: OpenSSL/SSLeay license."
   ],

@@ -27,7 +27,13 @@
       "evidence": [{ "claim": "C01", "status": "VERIFICADA" }]
     }
   ],
-  "hypotheses": [],
+  "hypotheses": [
+    {
+      "text": "The fixture leaves one point unconfirmed.",
+      "sources": ["S01"],
+      "evidence": [{ "claim": "H1", "status": "UNCONFIRMED" }]
+    }
+  ],
   "notes": ["<script>alert(1)</script>", "{{7*7}}"],
   "credits": [],
   "related": [],

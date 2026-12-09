@@ -3,6 +3,14 @@ import type { VideoEntry } from '../../data/videos';
 
 type Props = { sources: VideoEntry['data']['sources'] };
 const { sources }: Props = Astro.props;
+const heading =
+  sources.length === 1 ? 'The source' : `All ${sources.length} sources,`;
+const order =
+  sources.length === 1
+    ? ''
+    : sources[0]?.primary
+      ? 'primary first'
+      : 'in order';
 
 function readableUrl(value: string) {
   const url = new URL(value);
@@ -16,8 +24,8 @@ function readableUrl(value: string) {
 
 <section class="ep-sec" aria-labelledby="sources-h" data-enter>
   <h2 class="h-sec rise" id="sources-h">
-    <span class="soft">All {sources.length} sources,</span>
-    {sources[0]?.primary ? 'primary first' : 'in order'}
+    <span class="soft">{heading}</span>
+    {order}
   </h2>
   <ol class="sources">
     {sources.map((source) => (

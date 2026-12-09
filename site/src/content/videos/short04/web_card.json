@@ -1,0 +1,102 @@
+{
+  "id": "SI-06",
+  "short_number": 4,
+  "slug": "short-04-therac-25",
+  "kind": "short",
+  "published": true,
+  "title": "Eight seconds: the software flaw behind the Therac-25 overdoses",
+  "title_confirmed": true,
+  "headline": "Eight seconds",
+  "short_title": "Therac-25",
+  "topic": "Therac-25 · 1985–1987",
+  "date": "2026-11-16",
+  "youtube_id": "mng9mqfSOJc",
+  "duration": "0:52",
+  "sources_checked": "2026-11-10",
+  "summary": "Between 1985 and 1987, the Therac-25 radiation therapy machine massively overdosed six people. An edit made while the machine spent about eight seconds setting its magnets went unnoticed by the software.",
+  "hook": {
+    "prefix": "About",
+    "value": "8 s",
+    "text": "for the machine to set its bending magnets. An edit made in that window went unnoticed by the software.",
+    "sources": ["S01"],
+    "evidence": [
+      {
+        "claim": "C08",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [],
+  "open_from": null,
+  "facts": [
+    {
+      "text": "Between June 1985 and January 1987, the Therac-25 radiation therapy machine massively overdosed six people.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "On March 21, 1986, in Tyler, Texas, a patient was prescribed 180 rads. The operator had typed \"x\" for X-ray instead of \"e\" for electron, and quickly fixed it. Later simulations put the possible dose at 16,500 to 25,000 rads, in less than one second.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Setting the bending magnets took about eight seconds, and an edit made within those eight seconds wasn't noticed by the software. The hospital physicist, Fritz Hager, found that fast editing was the key factor.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C08",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C09",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Leveson's lesson: focusing on a particular bug is not the way to make a safe system.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C10",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "notes": [],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Medical Devices: The Therac-25 (appendix to Safeware, archived)",
+      "publisher": "Nancy Leveson",
+      "date": "1995",
+      "url": "https://web.archive.org/web/20260820015352/http://sunnyday.mit.edu/papers/therac.pdf",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Long Note Four\" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "thumbnail": "./thumb.png",
+  "related": []
+}

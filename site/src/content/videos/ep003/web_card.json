@@ -1,0 +1,431 @@
+{
+  "id": "EP003",
+  "slug": "ep003-crowdstrike",
+  "kind": "episode",
+  "published": true,
+  "title": "21 Inputs, 20 Values: The Bug That Hit 8.5 Million Windows PCs",
+  "title_confirmed": true,
+  "headline": "21 inputs, 20 values",
+  "short_title": "CrowdStrike",
+  "topic": "CrowdStrike Falcon · Channel File 291",
+  "date": "2026-10-28",
+  "youtube_id": "2EsT4VuE4DY",
+  "duration": "8:03",
+  "sources_checked": "2026-10-27",
+  "summary": "On July 19, 2024, a routine CrowdStrike content update asked a template for 21 inputs, but the sensor only ever handed it 20. Microsoft estimated that 8.5 million Windows devices were hit, and many were stuck in a continual restart loop.",
+  "hook": {
+    "value": "21 vs 20",
+    "text": "inputs the template expected, against the values the sensor passed it. Microsoft estimated 8.5 million Windows devices were hit.",
+    "sources": [
+      "S01",
+      "S05"
+    ],
+    "evidence": [
+      {
+        "claim": "C16",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C04",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "21 inputs, 20 values: one routine update"
+    },
+    {
+      "t": "0:36",
+      "title": "8.5 million Windows devices"
+    },
+    {
+      "t": "1:07",
+      "title": "User mode, kernel mode and the privilege rings"
+    },
+    {
+      "t": "1:46",
+      "title": "The Falcon driver and its two update paths"
+    },
+    {
+      "t": "2:22",
+      "title": "Channel file 291 and the 21-field template"
+    },
+    {
+      "t": "2:58",
+      "title": "The wildcard in field 21"
+    },
+    {
+      "t": "3:20",
+      "title": "July 19: the instance that read field 21"
+    },
+    {
+      "t": "3:53",
+      "title": "Inside the crash dump"
+    },
+    {
+      "t": "4:24",
+      "title": "The null pointer myth"
+    },
+    {
+      "t": "4:55",
+      "title": "The same mistake, safely, in user mode"
+    },
+    {
+      "t": "5:18",
+      "title": "Why so many machines kept rebooting"
+    },
+    {
+      "t": "5:33",
+      "title": "The manual fix and the recovery"
+    },
+    {
+      "t": "6:10",
+      "title": "What CrowdStrike changed"
+    },
+    {
+      "t": "6:34",
+      "title": "The kernel question"
+    },
+    {
+      "t": "7:07",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "7:22",
+      "title": "21 versus 20"
+    },
+    {
+      "t": "7:32",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "7:07",
+  "facts": [
+    {
+      "text": "The template defined 21 input fields, but the code that called the interpreter only passed 20 values. On July 19, 2024, a new instance was the first to put a non-wildcard criterion in field 21, and the interpreter read past the end of the array.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C16",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C19",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C21",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Tests and earlier instances used a wildcard in field 21, so they never forced it to be read. The content validator assumed there would be 21 inputs, so the problem instance passed validation.",
+      "sources": [
+        "S01",
+        "S03"
+      ],
+      "evidence": [
+        {
+          "claim": "C18",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C20",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The faulty update went out at 04:09 UTC and was reverted at 05:27 UTC: a 78-minute window. That is not how long the outage lasted on each machine.",
+      "sources": [
+        "S03",
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Microsoft estimated that 8.5 million Windows devices were affected: less than one percent of all Windows machines.",
+      "sources": [
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Only Windows hosts running sensor 7.11 or later that received the update were affected; Mac and Linux hosts weren't. CrowdStrike said it was not a cyberattack.",
+      "sources": [
+        "S03",
+        "S04",
+        "S12"
+      ],
+      "evidence": [
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C07",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "An early theory blamed a null pointer. The code did check for null: the value wasn't null, and the read through it was out of bounds. Microsoft reached the same verdict.",
+      "sources": [
+        "S15",
+        "S01",
+        "S08"
+      ],
+      "evidence": [
+        {
+          "claim": "C27",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C23",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C26",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Many machines were stuck in a restart loop. Microsoft released a USB recovery tool, and by July 29 about 99% of Windows sensors were back online compared with before the update.",
+      "sources": [
+        "S06",
+        "S05",
+        "S07",
+        "S01",
+        "S02",
+        "S12"
+      ],
+      "evidence": [
+        {
+          "claim": "C30",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C32",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C34",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "CrowdStrike then added a bounds check, fixed the template to provide 21 inputs, and now releases rapid response content in staged rings, starting with a canary.",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S12"
+      ],
+      "evidence": [
+        {
+          "claim": "C36",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C38",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Microsoft said its platform for running security tools outside the kernel would reach general availability in 2026. We couldn't confirm that it has happened: the latest public status, as of October 27, 2026, is a private preview.",
+      "sources": [
+        "S11",
+        "S16"
+      ],
+      "evidence": [
+        {
+          "claim": "C41",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Will moving security tools out of the kernel prevent the next crash like this one? It is an open question, not a documented finding.",
+      "sources": [
+        "S08",
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C40",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C39",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "According to CrowdStrike and an outside review, the bug wasn't exploitable by an attacker.",
+    "The terminal demo is our own user-mode illustration of the same class of mistake. It isn't CrowdStrike's code, and it doesn't touch the kernel.",
+    "The analogies (the apartment and its foundations, the form with 21 boxes) are simplifications, not technical descriptions."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "External Technical Root Cause Analysis: Channel File 291",
+      "publisher": "CrowdStrike",
+      "date": "2024-08-06",
+      "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "Executive Summary of the Root Cause Analysis",
+      "publisher": "CrowdStrike",
+      "date": "2024-08-06",
+      "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "Preliminary Post Incident Review",
+      "publisher": "CrowdStrike",
+      "date": "2024-07-24",
+      "url": "https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "Technical Details: Falcon Content Update for Windows Hosts",
+      "publisher": "CrowdStrike",
+      "date": "2024-07-20",
+      "url": "https://www.crowdstrike.com/en-us/blog/falcon-update-for-windows-hosts-technical-details/",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "Helping our customers through the CrowdStrike outage",
+      "publisher": "Official Microsoft Blog",
+      "date": "2024-07-20",
+      "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "KB5042421",
+      "publisher": "Microsoft Support",
+      "date": "2024-07",
+      "url": "https://support.microsoft.com/kb/5042421",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "KB5042429: new recovery tool",
+      "publisher": "Microsoft Support",
+      "date": "2024-07",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows/2024/07/kb5042429-new-recovery-tool-to-help-with-crowdstrike-issue-impacting-windows-devices",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "Windows Security best practices for integrating and managing security tools",
+      "publisher": "Microsoft Security Blog",
+      "date": "2024-07-27",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/07/27/windows-security-best-practices-for-integrating-and-managing-security-tools/",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "User mode and kernel mode",
+      "publisher": "Microsoft Learn",
+      "date": "2025-10-29",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode",
+      "primary": true
+    },
+    {
+      "id": "S10",
+      "title": "Windows Resiliency Initiative",
+      "publisher": "Microsoft",
+      "date": null,
+      "url": "https://www.microsoft.com/en-us/windows/business/windows-resiliency-initiative",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "The Windows Resiliency Initiative",
+      "publisher": "Windows Experience Blog",
+      "date": "2025-06-26",
+      "url": "https://blogs.windows.com/windowsexperience/2025/06/26/the-windows-resiliency-initiative-building-resilience-for-a-future-ready-enterprise/",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "Testimony of Adam Meyers",
+      "publisher": "U.S. House Homeland Security Committee",
+      "date": "2024-09-24",
+      "url": "https://homeland.house.gov/wp-content/uploads/2024/09/2024-09-24-HRG-CIP-Testimony-Meyers.pdf",
+      "primary": true
+    },
+    {
+      "id": "S13",
+      "title": "Widespread technology outage disrupts flights and banking around the world",
+      "publisher": "NPR via OPB",
+      "date": "2024-07-19",
+      "url": "https://www.opb.org/article/2024/07/19/technology-outage-crowdstrike-airport/",
+      "primary": false
+    },
+    {
+      "id": "S14",
+      "title": "Intel 64 and IA-32 Architectures Software Developer's Manual, Vol. 3A",
+      "publisher": "Intel",
+      "date": null,
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+      "primary": true
+    },
+    {
+      "id": "S15",
+      "title": "Crowdstrike promises RCA as C++ null pointer claim contested",
+      "publisher": "The Stack",
+      "date": "2024-07-20",
+      "url": "https://www.thestack.technology/crowstrike-null-pointer-blamed-rca/",
+      "primary": false
+    },
+    {
+      "id": "S16",
+      "title": "Ignite 2025: Windows at the frontier of work",
+      "publisher": "Windows Experience Blog",
+      "date": "2025-11-18",
+      "url": "https://blogs.windows.com/windowsexperience/2025/11/18/ignite-2025-windows-at-the-frontier-of-work/",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Ossuary 6 - Air\", \"Controlled Chaos\" and \"Echoes of Time v2\" Kevin MacLeod (incompetech.com); outro: \"Local Forecast - Elevator\" Kevin MacLeod. Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/",
+    "Photos in the video, shown framed with a slow zoom: LaGuardia Airport by Smishra1 (Wikimedia Commons, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/) and Dulles Airport by reivax (Flickr, via Wikimedia Commons, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/).",
+    "Icons: Tabler Icons (MIT)."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

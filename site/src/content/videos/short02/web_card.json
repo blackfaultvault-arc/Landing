@@ -1,0 +1,109 @@
+{
+  "id": "SI-04",
+  "short_number": 2,
+  "slug": "short-02-patriot-dhahran",
+  "kind": "short",
+  "published": true,
+  "title": "A 0.34-Second Clock Error Moved This Radar's Search Area by About 687 Meters",
+  "title_confirmed": true,
+  "headline": "A 0.34-second clock error",
+  "short_title": "Patriot, Dhahran",
+  "topic": "Patriot missile defense · 1991",
+  "date": "2026-11-09",
+  "youtube_id": "ryoZATGxOTA",
+  "duration": "0:51",
+  "sources_checked": "2026-11-04",
+  "summary": "On February 25, 1991, a Patriot battery in Dhahran, Saudi Arabia, didn't engage an incoming Scud. The U.S. General Accounting Office traced it to a software problem: an inaccurate time calculation that grew the longer the system ran.",
+  "hook": {
+    "value": "0.34 s",
+    "text": "of clock error after about 100 hours of continuous running: enough to shift the radar's search area by about 687 meters.",
+    "sources": ["S01"],
+    "evidence": [
+      {
+        "claim": "C03",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C02",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [],
+  "open_from": null,
+  "facts": [
+    {
+      "text": "On February 25, 1991, a Patriot battery in Dhahran, Saudi Arabia, didn't track or intercept an incoming Scud, which struck an Army barracks and killed 28 American soldiers.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The internal clock kept time in tenths of a second, as an integer. Converting it to a real number in 24-bit registers lost precision, and the error grew the longer the system ran.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C07",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "After about 100 hours, the inaccuracy was 0.34 seconds and the search area had shifted about 687 meters, so the system looked for the Scud in the wrong place.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C09",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Corrected software reached Dhahran on February 26, 1991, the day after the attack. The Patriot was designed to operate for only a few hours at a time in each location.",
+      "sources": ["S01"],
+      "evidence": [
+        {
+          "claim": "C10",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "notes": ["The GAO describes a loss of precision in the time calculation."],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (IMTEC-92-26)",
+      "publisher": "U.S. General Accounting Office",
+      "date": "1992-02-27",
+      "url": "https://www.gao.gov/products/imtec-92-26",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Ossuary 6 - Air\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "thumbnail": "./thumb.png",
+  "related": []
+}

@@ -1,0 +1,396 @@
+{
+  "id": "EP005",
+  "slug": "ep005-event-stream",
+  "kind": "episode",
+  "published": true,
+  "title": "Downloaded Once, Then 114,753 Times: The npm Hijack Aimed at Bitcoin Wallet Keys",
+  "title_confirmed": true,
+  "headline": "Downloaded once, then 114,753 times",
+  "short_title": "event-stream",
+  "topic": "npm · event-stream · flatmap-stream",
+  "date": "2026-11-11",
+  "youtube_id": "dCHjBOJu3FA",
+  "duration": "7:43",
+  "sources_checked": "2026-11-09",
+  "summary": "On September 7, 2018, a tiny npm package, flatmap-stream, was downloaded once. On September 10: 114,753 times, the day after event-stream, a library with over two million downloads a week, added it as a dependency. Inside sat encrypted code designed to harvest private keys from Copay, a Bitcoin wallet app.",
+  "hook": {
+    "value": "114,753",
+    "text": "downloads of flatmap-stream on September 10, 2018, the day after event-stream added it. On September 7: one.",
+    "sources": [
+      "S10",
+      "S04",
+      "S12"
+    ],
+    "evidence": [
+      {
+        "claim": "C05",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C06",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Downloaded once, then 114,753 times"
+    },
+    {
+      "t": "0:58",
+      "title": "Packages on top of packages"
+    },
+    {
+      "t": "1:31",
+      "title": "One email, one yes"
+    },
+    {
+      "t": "2:00",
+      "title": "September 9: a new dependency"
+    },
+    {
+      "t": "2:30",
+      "title": "The trick: minified code and a hidden key"
+    },
+    {
+      "t": "3:07",
+      "title": "The target: Copay"
+    },
+    {
+      "t": "3:38",
+      "title": "An obsolete function and a warning"
+    },
+    {
+      "t": "4:03",
+      "title": "FallingSnow follows the trace"
+    },
+    {
+      "t": "4:46",
+      "title": "Who was it for?"
+    },
+    {
+      "t": "4:57",
+      "title": "npm's response"
+    },
+    {
+      "t": "5:12",
+      "title": "BitPay: versions, advice and 78 days"
+    },
+    {
+      "t": "5:58",
+      "title": "The maintainer"
+    },
+    {
+      "t": "6:41",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "6:59",
+      "title": "Two fixes"
+    },
+    {
+      "t": "7:13",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "6:41",
+  "facts": [
+    {
+      "text": "On September 9, 2018, event-stream's new maintainer, right9ctrl, added a dependency called flatmap-stream and published version 3.3.6. The next day, flatmap-stream was downloaded 114,753 times.",
+      "sources": [
+        "S01",
+        "S04",
+        "S12",
+        "S10"
+      ],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "event-stream was big: 2,192,565 downloads in the week of November 12 to 18, 2018.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Dominic Tarr said someone emailed him wanting to maintain the module, so he gave it to them. He said he got nothing from maintaining it and hadn't used it in years.",
+      "sources": [
+        "S03"
+      ],
+      "evidence": [
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The code targeted Copay, a Bitcoin wallet app. npm says it was designed to harvest private keys from accounts holding more than 100 bitcoin or 1,000 Bitcoin Cash.",
+      "sources": [
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C13",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The extra code was in the minified file published on npm, not in the readable source, and it used the description of the project that installed it as the decryption key.",
+      "sources": [
+        "S03",
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C09",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Node.js 11 made crypto.createDecipher print a deprecation warning. A nodemon user reported a strange warning on October 29, 2018, and on November 20 FallingSnow traced it to flatmap-stream's minified file.",
+      "sources": [
+        "S14",
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C16",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C17",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C18",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "npm removed flatmap-stream and event-stream 3.3.6 on November 26, 2018: 78 calendar days after 3.3.6 was published.",
+      "sources": [
+        "S04",
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C22",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C24",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "BitPay said the code shipped in versions 5.0.2 to 5.1.0 of its apps, but only Copay was vulnerable. It was still investigating whether the code was ever exploited, and we found no later primary source confirming stolen funds, an amount, or who was behind it.",
+      "sources": [
+        "S09",
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C14",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C26",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Why Copay? No primary source explains the choice of target. A large balance is only a guess.",
+      "sources": [
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C13",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Was the obsolete function a slip by the attacker? The record shows the warning that exposed the code, not the intent behind it.",
+      "sources": [
+        "S05",
+        "S14"
+      ],
+      "evidence": [
+        {
+          "claim": "C16",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C18",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "\"Built to steal\", not \"stole\": the record describes code designed to harvest keys, not confirmed thefts.",
+    "The video uses the maintainer's alias, right9ctrl, only as it appears in the record; it doesn't identify anyone.",
+    "The analogies (the neighbor with the key, the parcel and the mailbox, the dishwasher) are simplifications, not software components. The dishwasher comparison is Tarr's own.",
+    "This video stays at an explanatory level: it shows no payload code, decryption steps or attacker servers."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "event-stream registry entry and download statistics",
+      "publisher": "npm",
+      "date": null,
+      "url": "https://registry.npmjs.org/event-stream",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "Statement on event-stream compromise",
+      "publisher": "Dominic Tarr, GitHub Gist",
+      "date": "2018-11-26",
+      "url": "https://gist.github.com/dominictarr/9fd9c1024c94592bc7268d36b8d83b3a",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "dominictarr/event-stream issue #116",
+      "publisher": "GitHub",
+      "date": "2018-11-20",
+      "url": "https://github.com/dominictarr/event-stream/issues/116",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "Details about the event-stream incident",
+      "publisher": "npm Blog",
+      "date": "2018-11-27",
+      "url": "https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "remy/nodemon issue #1442",
+      "publisher": "GitHub",
+      "date": "2018-10-29",
+      "url": "https://github.com/remy/nodemon/issues/1442",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "GHSA-mh6f-8j2x-4483",
+      "publisher": "GitHub Advisory Database",
+      "date": "2018-11-26",
+      "url": "https://github.com/advisories/GHSA-mh6f-8j2x-4483",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "dominictarr/event-stream issue #115",
+      "publisher": "GitHub",
+      "date": "2018-11-19",
+      "url": "https://github.com/dominictarr/event-stream/issues/115",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "Copay and BitPay wallet security update",
+      "publisher": "BitPay",
+      "date": "2019",
+      "url": "https://bitpay.com/blog/copay-npm-security-update/",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "Statement on NPM Package Vulnerability in v5.0.2-5.1.0 of Copay Wallets",
+      "publisher": "BitPay (archived)",
+      "date": "2018-11-26",
+      "url": "https://web.archive.org/web/20190806212955/https://blog.bitpay.com/npm-package-vulnerability-copay/",
+      "primary": true
+    },
+    {
+      "id": "S10",
+      "title": "flatmap-stream download statistics",
+      "publisher": "npm",
+      "date": null,
+      "url": "https://api.npmjs.org/downloads/range/2018-09-01:2018-11-30/flatmap-stream",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "bitpay/wallet issue #9346",
+      "publisher": "GitHub",
+      "date": "2018-11-26",
+      "url": "https://github.com/bitpay/wallet/issues/9346",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "event-stream commit e316336: add flat map",
+      "publisher": "GitHub",
+      "date": "2018-09-09",
+      "url": "https://github.com/dominictarr/event-stream/commit/e3163361fed01384c986b9b4c18feb1fc42b8285",
+      "primary": true
+    },
+    {
+      "id": "S13",
+      "title": "hugeglass/flatmap-stream repository",
+      "publisher": "GitHub",
+      "date": "2018-09-05",
+      "url": "https://github.com/hugeglass/flatmap-stream",
+      "primary": true
+    },
+    {
+      "id": "S14",
+      "title": "Node.js deprecations: DEP0106",
+      "publisher": "Node.js",
+      "date": null,
+      "url": "https://nodejs.org/api/deprecations.html#DEP0106",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music by Kevin MacLeod (incompetech.com): \"Ossuary 2 - Turn\", \"Interloper\", \"Long Note Four\" and \"Local Forecast - Elevator\". Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/",
+    "Sound effects: CC0 (Freesound). Icons: Tabler Icons (MIT). event-stream package.json excerpt: MIT license."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

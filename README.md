@@ -7,6 +7,7 @@ Static website for the BlackFault YouTube channel and its source cards.
 - `site/`: Astro source and static build.
 - `tools/`: content validation and its unit tests.
 - `docs/architecture/`: context and data flow diagrams.
+- `site/dist/videos/`: published video index and source cards; `/rss.xml` and `/sitemap.xml` are generated during the build.
 
 ## Requirements and commands
 
@@ -19,7 +20,9 @@ npm run build
 npm run check
 ```
 
-Run `python tools/check_content.py` to check source content and any existing build. Enable the local commit hook with `git config core.hooksPath .githooks`.
+Set `YOUTUBE_CHANNEL_URL` from `.env.example` to override the channel link. Instagram and TikTok links use the confirmed channel accounts in the site configuration.
+
+Run `python tools/check_content.py` to check source content and any existing build, or `python tools/check_content.py --dist site/dist` to scan compiled HTML and XML for local paths and private evidence markers. Enable the local commit hook with `git config core.hooksPath .githooks`.
 
 ## Adding a video
 

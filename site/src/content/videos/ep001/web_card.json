@@ -1,0 +1,412 @@
+{
+  "id": "EP001",
+  "slug": "ep001-xz-backdoor",
+  "kind": "episode",
+  "published": true,
+  "title": "Half a Second: How One Developer Caught the xz Backdoor (CVE-2024-3094)",
+  "title_confirmed": true,
+  "headline": "The half second that exposed the xz backdoor",
+  "short_title": "xz backdoor",
+  "topic": "XZ Utils · CVE-2024-3094",
+  "date": "2026-10-23",
+  "youtube_id": "yoMAt0cGcR0",
+  "duration": "8:17",
+  "sources_checked": "2026-10-15",
+  "summary": "In March 2024, an SSH login that should have taken 0.3 seconds took 0.8. Andres Freund, a PostgreSQL developer, noticed the extra half second and uncovered a backdoor hidden in XZ Utils 5.6.0 and 5.6.1 (CVE-2024-3094).",
+  "hook": {
+    "prefix": "About",
+    "value": "0.5 s",
+    "text": "added to an SSH login, from 0.299 to 0.807 seconds. That delay led to the xz backdoor.",
+    "sources": [
+      "S01"
+    ],
+    "evidence": [
+      {
+        "claim": "C06",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Half a second too slow"
+    },
+    {
+      "t": "0:49",
+      "title": "What xz is and why sshd loads it"
+    },
+    {
+      "t": "1:31",
+      "title": "Git repository vs. release tarball"
+    },
+    {
+      "t": "1:55",
+      "title": "Who maintained xz"
+    },
+    {
+      "t": "2:05",
+      "title": "Jia Tan's timeline"
+    },
+    {
+      "t": "2:44",
+      "title": "The hidden test files"
+    },
+    {
+      "t": "3:27",
+      "title": "How the backdoor worked"
+    },
+    {
+      "t": "4:05",
+      "title": "CVE-2024-3094 and the clues Freund followed"
+    },
+    {
+      "t": "5:14",
+      "title": "Disclosure and response"
+    },
+    {
+      "t": "5:40",
+      "title": "How far it got"
+    },
+    {
+      "t": "6:38",
+      "title": "Open questions (unconfirmed)"
+    },
+    {
+      "t": "7:17",
+      "title": "My personal take"
+    },
+    {
+      "t": "7:47",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "6:38",
+  "facts": [
+    {
+      "text": "An SSH login that took 0.299 seconds started taking 0.807. Andres Freund, a PostgreSQL developer, followed that delay and reported a backdoor in xz on March 29, 2024.",
+      "sources": [
+        "S01",
+        "S16"
+      ],
+      "evidence": [
+        {
+          "claim": "C06",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The backdoor was in XZ Utils 5.6.0 and 5.6.1. It was tracked as CVE-2024-3094 and got the maximum CVSS score, 10.0.",
+      "sources": [
+        "S01",
+        "S06",
+        "S02",
+        "S03"
+      ],
+      "evidence": [
+        {
+          "claim": "C08",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C20",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Part of it existed only in the release tarballs: a modified build-to-host.m4, not present in git, extracted code hidden in two binary test files added on February 23, 2024.",
+      "sources": [
+        "S01",
+        "S13",
+        "S11"
+      ],
+      "evidence": [
+        {
+          "claim": "C16",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C15",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "OpenSSH doesn't use liblzma directly. Debian and other distributions patch it to notify systemd, and libsystemd depends on liblzma.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C18",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The account \"Jia Tan\" sent a first, harmless patch in October 2021, and appears in the project's AUTHORS file as co-maintainer from 2022 to 2024.",
+      "sources": [
+        "S18",
+        "S10"
+      ],
+      "evidence": [
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C14",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "In 2022, accounts named \"Jigar Kumar\" and \"Dennis Ens\" pushed on the mailing list for progress or a new maintainer. Lasse Collin replied that xz was \"an unpaid hobby project\".",
+      "sources": [
+        "S07",
+        "S08",
+        "S17"
+      ],
+      "evidence": [
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C13",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Debian said no known stable release was affected: the compromised packages reached testing, unstable and experimental. In Fedora, they reached Rawhide and the Fedora 40 beta, though Red Hat said Fedora 40 beta did not appear to be affected by the exploit itself.",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C21",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C22",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Who was behind \"Jia Tan\"? Whether \"Jigar Kumar\" and \"Dennis Ens\" were the same person or a team, and whether a nation state was involved, is not proven. The AUTHORS file speaks of \"the team behind him\", but there is no official attribution.",
+      "sources": [
+        "S10",
+        "S07",
+        "S17"
+      ],
+      "evidence": [
+        {
+          "claim": "H1",
+          "status": "UNCONFIRMED"
+        },
+        {
+          "claim": "H2",
+          "status": "UNCONFIRMED"
+        },
+        {
+          "claim": "C37",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C12",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Was 5.6.1 rushed because of a systemd change? Russ Cox's timeline suggests it. It is a plausible theory, not a confirmed fact.",
+      "sources": [
+        "S12"
+      ],
+      "evidence": [
+        {
+          "claim": "H3",
+          "status": "UNCONFIRMED"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "From 7:17, the video gives a personal take: an interpretation, not a documented finding.",
+    "Whether the accounts that pushed for a new maintainer were coordinated is a reading, not a proven fact.",
+    "Freund reported first to Debian's security team and then to the distros list.",
+    "Animations are generated with code. No AI-generated images or video were used."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Backdoor in upstream xz/liblzma leading to ssh server compromise",
+      "publisher": "Andres Freund, oss-security",
+      "date": "2024-03-29",
+      "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "CVE-2024-3094",
+      "publisher": "Red Hat",
+      "date": "2024-03-29",
+      "url": "https://access.redhat.com/security/cve/cve-2024-3094",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "CVE-2024-3094",
+      "publisher": "NIST National Vulnerability Database",
+      "date": "2024-03-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "DSA-5649-1 xz-utils security update",
+      "publisher": "Debian",
+      "date": "2024-03-29",
+      "url": "https://lists.debian.org/debian-security-announce/2024/msg00057.html",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "Urgent security alert for Fedora Linux 40 and Fedora Rawhide users",
+      "publisher": "Red Hat",
+      "date": "2024-03-29",
+      "url": "https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "XZ Utils backdoor",
+      "publisher": "Lasse Collin, tukaani.org",
+      "date": null,
+      "url": "https://www.tukaani.org/xz-backdoor/",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "Lasse Collin on xz-devel",
+      "publisher": "xz-devel mailing list",
+      "date": "2022-06-08",
+      "url": "https://www.mail-archive.com/xz-devel@tukaani.org/msg00567.html",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "\"Jigar Kumar\" on xz-devel",
+      "publisher": "xz-devel mailing list",
+      "date": "2022-06-22",
+      "url": "https://www.mail-archive.com/xz-devel@tukaani.org/msg00570.html",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "Jia Tan patch: string to filter and filter to string",
+      "publisher": "xz-devel mailing list",
+      "date": "2022-04-19",
+      "url": "https://www.mail-archive.com/xz-devel@tukaani.org/msg00553.html",
+      "primary": true
+    },
+    {
+      "id": "S10",
+      "title": "XZ Utils AUTHORS file",
+      "publisher": "tukaani-project on GitHub",
+      "date": null,
+      "url": "https://github.com/tukaani-project/xz/blob/master/AUTHORS",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "Commit cf44e4b: Tests: Add a few test files",
+      "publisher": "tukaani-project on GitHub",
+      "date": "2024-02-23",
+      "url": "https://github.com/tukaani-project/xz/commit/cf44e4b7f5dfdbf8c78aef377c10f71e274f63c0",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "Timeline of the xz open source attack",
+      "publisher": "Russ Cox",
+      "date": null,
+      "url": "https://research.swtch.com/xz-timeline",
+      "primary": false
+    },
+    {
+      "id": "S13",
+      "title": "The xz attack shell script",
+      "publisher": "Russ Cox",
+      "date": null,
+      "url": "https://research.swtch.com/xz-script",
+      "primary": false
+    },
+    {
+      "id": "S14",
+      "title": "Andres Freund on \"A backdoor in xz\"",
+      "publisher": "LWN",
+      "date": "2024-03-29",
+      "url": "https://lwn.net/Articles/967194/",
+      "primary": true
+    },
+    {
+      "id": "S15",
+      "title": "GitHub API, user JiaT75",
+      "publisher": "GitHub",
+      "date": null,
+      "url": "https://api.github.com/users/JiaT75",
+      "primary": true
+    },
+    {
+      "id": "S16",
+      "title": "PGConf.EU 2023 speaker page: Andres Freund",
+      "publisher": "PostgreSQL Europe",
+      "date": "2023",
+      "url": "https://www.postgresql.eu/events/pgconfeu2023/schedule/speaker/140-andres-freund/",
+      "primary": true
+    },
+    {
+      "id": "S17",
+      "title": "Lasse Collin on xz-devel",
+      "publisher": "xz-devel mailing list",
+      "date": "2022-06-29",
+      "url": "https://www.mail-archive.com/xz-devel@tukaani.org/msg00571.html",
+      "primary": true
+    },
+    {
+      "id": "S18",
+      "title": "Jia Tan's first patch: .editorconfig",
+      "publisher": "xz-devel mailing list",
+      "date": "2021-10-29",
+      "url": "https://www.mail-archive.com/xz-devel@tukaani.org/msg00512.html",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Outro music: \"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/",
+    "Background music: YouTube Audio Library (\"Dark Tranquility\" by Anno Domini Beats, \"Apollo The Wicked\" by Jeremy Korpas, \"Hydra\" by Huma-Huma).",
+    "Stock footage: Pixabay (cipnt, mignic), Pixabay Content License. Icons: Tabler Icons (MIT)."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

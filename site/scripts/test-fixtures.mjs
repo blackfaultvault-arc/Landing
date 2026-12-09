@@ -18,6 +18,9 @@ const cases = [
   ['missing-source', 'R-src'],
   ['long-title', '100'],
   ['unknown-key', 'unexpected'],
+  ['short-missing-number', 'R-short-number'],
+  ['fact-hypothesis-claim', 'R-hyp:'],
+  ['hyp-claim-wrong-status', 'R-hyp:'],
 ];
 
 function build(contentDir, outDir) {
@@ -67,6 +70,14 @@ try {
   assert(existsSync(htmlPath), 'XSS fixture output page is missing');
   const html = readFileSync(htmlPath, 'utf8');
   assert(
+    !html.includes('data-play='),
+    'no-ID fixture unexpectedly has a player button',
+  );
+  assert(
+    html.includes('Video link coming soon'),
+    'no-ID fixture notice is missing',
+  );
+  assert(
     html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'),
     'script text was not HTML escaped',
   );
@@ -99,6 +110,78 @@ try {
     'meta description is double escaped',
   );
   console.log('PASS XSS fixture is escaped');
+
+  const indexHtml = readFileSync(join(output, 'videos', 'index.html'), 'utf8');
+  const rss = readFileSync(join(output, 'rss.xml'), 'utf8');
+  const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
+  const assertWellFormedXml = (xml, name) => {
+    const stack = [];
+    for (const [, closing, tag, selfClosing] of xml.matchAll(
+      /<(\/)?([A-Za-z][\w:.-]*)\b[^>]*(\/)?\s*>/g,
+    )) {
+      if (closing) {
+        assert(stack.pop() === tag, `${name}: XML tag ${tag} is unmatched`);
+      } else if (!selfClosing) {
+        stack.push(tag);
+      }
+    }
+    assert(
+      stack.length === 0,
+      `${name}: XML tags remain open: ${stack.join(', ')}`,
+    );
+  };
+  assertWellFormedXml(rss, 'rss.xml');
+  assertWellFormedXml(sitemap, 'sitemap.xml');
+  assert(
+    rss.includes('&lt;script&gt;alert(1)&lt;/script&gt;'),
+    'RSS title did not escape XSS markup',
+  );
+  assert(
+    !indexHtml.includes('fixture-unpublished') &&
+      !rss.includes('fixture-unpublished') &&
+      !sitemap.includes('fixture-unpublished') &&
+      !existsSync(join(output, 'videos', 'fixture-unpublished', 'index.html')),
+    'unpublished card leaked into a page, feed, or sitemap',
+  );
+  console.log('PASS XML output and unpublished card filtering');
+
+  const builtHtml = [];
+  const visitBuiltHtml = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) visitBuiltHtml(path);
+      else if (entry.isFile() && path.endsWith('.html')) builtHtml.push(path);
+    }
+  };
+  visitBuiltHtml(join(cwd, 'dist'));
+  for (const path of builtHtml) {
+    const content = readFileSync(path, 'utf8');
+    assert(
+      !/\sstyle\s*=/i.test(content),
+      `${path}: inline style attribute found`,
+    );
+    assert(!/<style\b/i.test(content), `${path}: inline style element found`);
+    assert(
+      !/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(content),
+      `${path}: inline script element found`,
+    );
+  }
+  const linksPage = readFileSync(
+    join(cwd, 'dist', 'links', 'index.html'),
+    'utf8',
+  );
+  assert(
+    !linksPage.includes('data-sample'),
+    'links page still has sample markers',
+  );
+  assert(
+    linksPage.includes('https://www.instagram.com/blackfault.vault/') &&
+      linksPage.includes('https://www.tiktok.com/@blackfault2'),
+    'links page is missing confirmed social URLs',
+  );
+  console.log(
+    'PASS built HTML has no inline styles or scripts and links use real social URLs',
+  );
 
   for (const [name, expected] of cases) {
     const temp = mkdtempSync(join(cwd, '.bf-content-'));

@@ -4,8 +4,13 @@ test('EP006 source file presents the curated card and citation links', async ({
   page,
 }) => {
   const youtubeRequests: string[] = [];
+  await page.route(
+    'https://www.youtube-nocookie.com/embed/_T3taSYrRUc**',
+    (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '' }),
+  );
   page.on('request', (request) => {
-    if (new URL(request.url()).hostname.includes('youtube'))
+    if (/youtube\.com|youtube-nocookie\.com|ytimg\.com/.test(request.url()))
       youtubeRequests.push(request.url());
   });
   const response = await page.goto('/videos/ep006-heartbleed/');
@@ -25,8 +30,24 @@ test('EP006 source file presents the curated card and citation links', async ({
   await expect(page.locator('.stats')).toContainText('1 question left open');
   await page.locator('.cites a[href="#src-S10"]').first().click();
   await expect(page.locator('#src-S10')).toHaveClass(/hit/);
-  await expect(page.locator('[data-play]')).toHaveCount(0);
+  const play = page.locator('[data-play="_T3taSYrRUc"]');
+  await expect(play).toContainText('Play the video');
+  await expect(
+    page.locator(
+      '.chapters a[href="https://www.youtube.com/watch?v=_T3taSYrRUc&t=41s"]',
+    ),
+  ).toHaveCount(1);
   expect(youtubeRequests).toEqual([]);
+  await play.click();
+  await expect(page.locator('iframe')).toHaveAttribute(
+    'src',
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/_T3taSYrRUc(?:\?|$)/,
+  );
+  expect(
+    youtubeRequests.some((url) =>
+      url.startsWith('https://www.youtube-nocookie.com/embed/_T3taSYrRUc'),
+    ),
+  ).toBe(true);
 });
 
 test('homepage latest links open the EP006 source file', async ({ page }) => {
@@ -34,6 +55,9 @@ test('homepage latest links open the EP006 source file', async ({ page }) => {
   await expect(page.locator('header.top .act')).toHaveAttribute(
     'href',
     '/videos/ep006-heartbleed/',
+  );
+  await expect(page.locator('header.top .act')).toHaveText(
+    'Latest: Heartbleed',
   );
   await expect(page.locator('.mosaic-link').first()).toHaveAttribute(
     'href',
@@ -43,6 +67,26 @@ test('homepage latest links open the EP006 source file', async ({ page }) => {
     name: 'Open the Heartbleed file',
   });
   await expect(heartbleedFile).toHaveAttribute(
+    'href',
+    '/videos/ep006-heartbleed/',
+  );
+});
+
+test('latest action changes only on the latest episode page', async ({
+  page,
+}) => {
+  await page.goto('/videos/ep006-heartbleed/');
+  await expect(page.locator('header.top .act')).toHaveText('Watch on YouTube');
+  await expect(page.locator('header.top .act')).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/watch?v=_T3taSYrRUc',
+  );
+
+  await page.goto('/videos/ep001-xz-backdoor/');
+  await expect(page.locator('header.top .act')).toHaveText(
+    'Latest: Heartbleed',
+  );
+  await expect(page.locator('header.top .act')).toHaveAttribute(
     'href',
     '/videos/ep006-heartbleed/',
   );

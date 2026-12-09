@@ -320,12 +320,23 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 ### Fase 5: Fichas de todo el catálogo publicado
 
 - Objetivo: fichas de EP001–EP006 y de los shorts SI publicados, más `/videos` y RSS.
+- Datos confirmados por el creador (09-12-2026, leídos de YouTube Studio, Instagram y TikTok):
+  - Canal `https://www.youtube.com/@BlackFaultLogs`; Instagram `@blackfault.vault`; TikTok `@blackfault2`.
+  - Episodios publicados: EP001 `yoMAt0cGcR0` (23-10), EP002 `3CCY3P2AHtM` (26-10), EP003 `2EsT4VuE4DY` (28-10), EP004 `mebMaGZsBvA` (04-11), EP005 `dCHjBOJu3FA` (11-11), EP006 `_T3taSYrRUc` (09-12). EP007 sin publicar.
+  - Shorts independientes: el creador descarta SI-01 y SI-02 en la web y numera desde 1: SI-03 → Short 01 (`dfs5uuxuJvA`, 06-11), SI-04 → Short 02 (`ryoZATGxOTA`, 09-11), SI-05 → Short 03 (`OpW96g3B0mU`, 14-11), SI-06 → Short 04 (`mng9mqfSOJc`, 16-11). SI-07 y SI-08 sin publicar; cuando salgan serán Short 05 y 06.
+  - Los shorts recortados de episodios no tienen ficha propia: remiten a la ficha de su episodio.
 - Dependencias: fase 4; el creador aporta qué vídeos están publicados y sus IDs.
 - Entregables: un `web_card.json` por vídeo publicado; índice; RSS; sitemap.
 - Criterios: auditoría editorial de Antigravity (`--kind writing`) de todas las fichas contra sus `sources.md`, APROBADO o con observaciones; cero rutas locales en `dist/`.
 - Riesgo: alto volumen de curación → por lotes de 2–3 episodios.
 - Reversión: `published: false` por ficha.
-- DoD: [ ] fichas y tests · [ ] `check_content.py` sobre `dist/` en verde · [ ] informe de auditoría guardado en `docs/audits/`.
+- DoD: [x] fichas y tests · [x] `check_content.py` sobre `dist/` en verde · [x] informe de auditoría guardado en `docs/audits/`.
+- Estado (09-12-2026): **implementada; pendiente de aprobación del creador**.
+  - Fichas: EP001–EP006 y Short 01–04, todas publicadas (`kind: short`, `short_number` obligatorio en shorts; los shorts pueden ir sin capítulos). En la web los shorts se muestran como «Short NN», nunca por su id de canal.
+  - Código (Codex, 1 encargo y 3 correcciones): redes reales en `/links`, índice `/videos/`, «Latest» en cabecera y «Watch on YouTube» en la ficha del último episodio, `rss.xml` y `sitemap.xml` sin dependencias (robots sigue `Disallow: /` hasta el go-live), `check_content.py --dist` en CI, regla `R-hyp` (claims `H\d+` con estado `UNCONFIRMED` solo en hipótesis), ficha de short sin paneles vacíos y con portada vertical completa.
+  - Auditoría editorial (Antigravity, `gemini-4-neon-medium`): lote 1 RECHAZADO en el ciclo 1 (1 Alto aceptado: la hipótesis de systemd de EP001 pasa a citar H3; 1 Alto rechazado: el S12 de EP006 usa la copia `https:` archivada, desviación aprobada en la fase 4) y APROBADO en el ciclo 2; lote 2 APROBADO CON OBSERVACIONES, con todos los hallazgos aplicados. Informes en `docs/audits/fase5-*.md`.
+  - Duraciones como las muestra YouTube (minutos y segundos truncados): EP002 11:37, EP006 7:23.
+  - Comprobaciones finales: tests de Python, `check_content.py` (fuente y `dist/`), `npm run check`, `format:check`, `build`, `test:fixtures` y Playwright (81/81) en verde; Lighthouse sin fallos (avisos de SEO por `noindex` previo al go-live, ya presentes en la fase 4).
 
 ### Fase 6: Go-live (riesgo alto: cambia DNS público)
 

@@ -1,0 +1,114 @@
+{
+  "id": "SI-03",
+  "short_number": 1,
+  "slug": "short-01-year-2038",
+  "kind": "short",
+  "published": true,
+  "title": "One Extra Second Can Throw a Computer's Clock Back to 1901",
+  "title_confirmed": true,
+  "headline": "The last second a 32-bit clock can hold",
+  "short_title": "Year 2038",
+  "topic": "Unix time · 32-bit time_t",
+  "date": "2026-11-06",
+  "youtube_id": "dfs5uuxuJvA",
+  "duration": "0:52",
+  "sources_checked": "2026-11-04",
+  "summary": "Systems like Linux count seconds since January 1, 1970. A signed 32-bit count tops out at 2,147,483,647, which lands on January 19, 2038, at 03:14:07 UTC. One second later it can flip negative and land in December 1901.",
+  "hook": {
+    "value": "03:14:07",
+    "text": "UTC on January 19, 2038: the last second a signed 32-bit count of seconds since 1970 can hold.",
+    "sources": [
+      "S04"
+    ],
+    "evidence": [
+      {
+        "claim": "C02",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [],
+  "open_from": null,
+  "facts": [
+    {
+      "text": "Linux and similar systems count time in seconds since January 1, 1970, at 00:00:00 UTC.",
+      "sources": [
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C01",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "A signed 32-bit integer tops out at 2,147,483,647, and that second falls on January 19, 2038, at 03:14:07 UTC.",
+      "sources": [
+        "S04"
+      ],
+      "evidence": [
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "One second later, the count can flip to its lowest value, which lands in December 1901. It isn't universal: the call can also return an error or behave in undefined ways.",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "64-bit architectures aren't affected by the 2038 problem. Debian warns that 32-bit devices, such as cars, routers and TVs, are still being sold.",
+      "sources": [
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "notes": [
+    "The jump to 1901 is possible, not certain: that's why the short says \"can\"."
+  ],
+  "sources": [
+    {
+      "id": "S04",
+      "title": "time(2)",
+      "publisher": "Linux man-pages",
+      "date": null,
+      "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "ReleaseGoals/64bit-time",
+      "publisher": "Debian Wiki",
+      "date": null,
+      "url": "https://wiki.debian.org/ReleaseGoals/64bit-time",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music: \"Echoes of Time v2\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. License: https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "thumbnail": "./thumb.png",
+  "related": []
+}

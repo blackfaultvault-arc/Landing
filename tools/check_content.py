@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -133,7 +134,15 @@ def _is_text_file(path: Path) -> bool:
 
 def main(args: list[str] | None = None) -> int:
     supplied = sys.argv[1:] if args is None else args
-    roots = [Path(arg) for arg in supplied] if supplied else [Path("site/src"), Path("site/dist")]
+    parser = argparse.ArgumentParser(description="Check publishable content and build output.")
+    parser.add_argument("paths", nargs="*", help="source or build paths to scan")
+    parser.add_argument("--dist", type=Path, help="compiled output directory to scan")
+    options = parser.parse_args(supplied)
+    roots = [Path(path) for path in options.paths]
+    if options.dist:
+        roots.append(options.dist)
+    if not roots:
+        roots = [Path("site/src"), Path("site/dist")]
     files = collect(roots)
     findings = [(path, line, reason) for path in files for line, reason in scan_file(path)]
     if findings:

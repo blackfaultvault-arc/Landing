@@ -1,0 +1,39 @@
+{
+  "id": "EP998",
+  "slug": "fixture-unpublished",
+  "kind": "episode",
+  "published": false,
+  "title": "Unpublished fixture",
+  "title_confirmed": false,
+  "short_title": "Unpublished fixture",
+  "topic": "Neutral fixture",
+  "date": "2026-01-01",
+  "youtube_id": null,
+  "duration": "1:00",
+  "sources_checked": "2026-01-01",
+  "summary": "Unpublished fixture summary.",
+  "hook": {
+    "value": "Test",
+    "text": "Fixture hook.",
+    "sources": ["S01"],
+    "evidence": [{ "claim": "C01", "status": "VERIFICADA" }]
+  },
+  "chapters": [{ "t": "0:00", "title": "Start" }],
+  "open_from": null,
+  "facts": [],
+  "hypotheses": [],
+  "notes": [],
+  "credits": [],
+  "related": [],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Example source",
+      "publisher": "Example Publisher",
+      "date": null,
+      "url": "https://example.test/source",
+      "primary": true
+    }
+  ],
+  "thumbnail": "./thumb.jpg"
+}

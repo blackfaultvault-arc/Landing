@@ -331,7 +331,7 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Riesgo: alto volumen de curación → por lotes de 2–3 episodios.
 - Reversión: `published: false` por ficha.
 - DoD: [x] fichas y tests · [x] `check_content.py` sobre `dist/` en verde · [x] informe de auditoría guardado en `docs/audits/`.
-- Estado (09-12-2026): **implementada; pendiente de aprobación del creador**.
+- Estado: **cerrada y aprobada por el creador el 09-12-2026**.
   - Fichas: EP001–EP006 y Short 01–04, todas publicadas (`kind: short`, `short_number` obligatorio en shorts; los shorts pueden ir sin capítulos). En la web los shorts se muestran como «Short NN», nunca por su id de canal.
   - Código (Codex, 1 encargo y 3 correcciones): redes reales en `/links`, índice `/videos/`, «Latest» en cabecera y «Watch on YouTube» en la ficha del último episodio, `rss.xml` y `sitemap.xml` sin dependencias (robots sigue `Disallow: /` hasta el go-live), `check_content.py --dist` en CI, regla `R-hyp` (claims `H\d+` con estado `UNCONFIRMED` solo en hipótesis), ficha de short sin paneles vacíos y con portada vertical completa.
   - Auditoría editorial (Antigravity, `gemini-4-neon-medium`): lote 1 RECHAZADO en el ciclo 1 (1 Alto aceptado: la hipótesis de systemd de EP001 pasa a citar H3; 1 Alto rechazado: el S12 de EP006 usa la copia `https:` archivada, desviación aprobada en la fase 4) y APROBADO en el ciclo 2; lote 2 APROBADO CON OBSERVACIONES, con todos los hallazgos aplicados. Informes en `docs/audits/fase5-*.md`.

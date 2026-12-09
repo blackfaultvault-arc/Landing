@@ -289,9 +289,9 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Pruebas: `npm run build`, `astro check`, `python -m unittest` sobre `tools/`, CI verde.
 - Riesgos: elección de versiones desactualizada → consultar Context7 al empezar.
 - Reversión: borrar el proyecto de Pages; el repositorio no afecta a nada más.
-- DoD: [ ] build y CI en verde · [ ] Gitleaks y rechazo de rutas locales probados · [ ] README, diagramas y ADR-0001 actualizados.
+- DoD: [x] build y CI en verde · [x] Gitleaks y rechazo de rutas locales probados · [x] README, diagramas y ADR-0001 actualizados.
 - Comando: `$plan-driven-development Ejecuta únicamente la fase 2 aprobada de docs/PLAN_PROYECTO.md.`
-- Estado (09-12-2026): **en curso**. Esqueleto en `main` (Astro 7.4.14, Node 26, TypeScript 6.0.3 porque `@astrojs/check` 0.9.12 no admite la 7). Las pruebas de `tools/` usan `unittest` de la biblioteca estándar en lugar de pytest, para no añadir dependencias. Build, `astro check`, Prettier, tests y `check_content.py` en verde en local. Falta: CI en verde, la conexión de Cloudflare Pages (la hace el creador) y la URL `*.pages.dev`.
+- Estado (09-12-2026): **terminada, pendiente de aprobación del creador**. Esqueleto en `main` (Astro 7.4.14, Node 26, TypeScript 6.0.3 porque `@astrojs/check` 0.9.12 no admite la 7). Las pruebas de `tools/` usan `unittest` de la biblioteca estándar en lugar de pytest, para no añadir dependencias. CI de GitHub Actions en verde. Proyecto `blackfault` de Cloudflare Pages conectado a `main`: vista previa en `https://blackfault.pages.dev` con CSP, HSTS, nosniff, Referrer-Policy y Permissions-Policy comprobadas con `curl -I`; fuentes servidas como `font/woff2`; `robots.txt` bloquea el rastreo hasta el go-live.
 
 ### Fase 3: Implementación del diseño aprobado
 

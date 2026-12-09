@@ -1,0 +1,26 @@
+# Private to the creator's machine: agent instructions and work state contain local paths.
+AGENTS.md
+CLAUDE.md
+docs/ESTADO_TRABAJO.md
+.taste-skill/
+.claude/
+
+# Build and dependencies
+node_modules/
+dist/
+.astro/
+site/node_modules/
+site/dist/
+site/.astro/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS and editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+__pycache__/

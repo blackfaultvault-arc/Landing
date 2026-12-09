@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackFault — how systems really break, with the sources</title>
+<meta name="claude:search" content="Design prototype of the home page for a documentary channel about software failures. A dark board of square tiles shows the latest episode as a mosaic, a tabbed list of videos where each amber figure reveals its source, the method, and an about section. Also called landing page, channel homepage.">
+<meta name="description" content="Technical documentaries on how software breaks. Every claim has a primary source you can check.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cube" viewBox="180 130 460 510">
+    <g transform="translate(14,-10)" stroke="#FF2A4B" stroke-width="10" fill="none" opacity=".85" stroke-linejoin="round"><polygon points="400,160 600,275 400,390 200,275"/><line x1="600" y1="275" x2="600" y2="420"/></g>
+    <g stroke="#F0F6FC" stroke-width="12" fill="#0D1117" stroke-linejoin="round"><polygon points="200,275 400,390 400,620 200,505"/><polygon points="400,390 600,275 600,505 400,620"/></g>
+    <g transform="translate(22,-18)" stroke="#F0F6FC" stroke-width="12" fill="#161B22" stroke-linejoin="round"><polygon points="400,160 600,275 400,390 200,275"/></g>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="BlackFault home"><svg aria-hidden="true"><use href="#cube"/></svg></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="links.html">Links</a></li>
+  </ul></nav>
+  <a class="act" href="ep006.html">Latest: Heartbleed</a>
+</header>
+
+<main id="main">
+  <div class="board hero" data-enter>
+    <div class="tile name">
+      <h1 class="rise" data-type>BLACK<br><b>FAULT</b></h1>
+      <div>
+        <p class="rise">Documentaries on how software breaks, and the primary source behind every claim.</p>
+        <p class="name-meta rise">6 episodes · English · primary sources</p>
+      </div>
+    </div>
+    <div class="tile tile--img shot-a shutter">
+      <img class="vt-ep006" src="assets/img/ep006.jpg" width="1280" height="720" alt="EP006 thumbnail: a few bytes in, up to 64 KB out.">
+      <p class="shot-cap"><span class="id">EP006</span> <span class="nm">Heartbleed</span></p>
+    </div>
+    <div class="tile tracer" role="region" aria-labelledby="tracer-h">
+      <div class="tr-top">
+        <h2 id="tracer-h">Every number has a trace</h2>
+        <div class="tr-ctl">
+          <div class="tr-eps" role="group" aria-label="Choose an episode"><button type="button" data-ep="0" aria-pressed="true" aria-label="EP006, Heartbleed">006</button><button type="button" data-ep="1" aria-pressed="false" aria-label="EP005, event-stream">005</button><button type="button" data-ep="2" aria-pressed="false" aria-label="EP004, Log4Shell">004</button><button type="button" data-ep="3" aria-pressed="false" aria-label="EP003, CrowdStrike">003</button><button type="button" data-ep="4" aria-pressed="false" aria-label="EP002, PHP2Shell">002</button><button type="button" data-ep="5" aria-pressed="false" aria-label="EP001, xz backdoor">001</button></div>
+          <button type="button" class="tr-pause" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+      <div class="tr-body" aria-live="off">
+        <span class="fig tr-fig"><small>UP TO </small>64 KB</span>
+        <p class="tr-what">of a server's memory per heartbeat, sent back to a request a few bytes long.</p>
+        <p class="src tr-src">source · <a href="https://www.openssl.org/news/secadv/20140407.txt" rel="noopener">OpenSSL Security Advisory [S01]</a></p>
+      </div>
+      <div class="tr-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="split">
+      <div class="tile tile--2">
+        <p class="rise">Each video has a file here: what the sources prove, and what they don't.</p>
+        <a class="go rise" href="ep006.html">Open the Heartbleed file</a>
+      </div>
+      <div class="tile tile--primary">
+        <p class="rise">&gt; Every system leaves a trace.</p>
+        <a class="go rise" href="#" data-sample>Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="latest-h" data-enter>
+    <div class="mosaic desk"><div class="tile c tile--2 rise"><h2 id="latest-h">Latest: Heartbleed</h2><p class="src">EP006 · CVE-2014-0160</p></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:20% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:40% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:60% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:80% 0.0000%"><span></span></div><div class="tile c rise"><p>A missing bounds check in OpenSSL's heartbeat feature.</p><p class="src">source · OpenSSL advisory [S01]</p></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 33.3333%"><span></span></div><div class="tile c rise"><p>Shipped March 14, 2012. Fixed April 7, 2014.</p><p class="src">source · OpenSSL timeline [S11]</p></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:40% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:60% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:80% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:20% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:40% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:60% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:80% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 66.6667%"><span></span></div><div class="tile c tile--2 rise"><p>Up to 64 KB per heartbeat, not a total.</p><p class="src">source · [S01] [S05]</p></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:20% 100.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:40% 100.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:60% 100.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:80% 100.0000%"><span></span></div><a class="tile c tile--primary rise" href="ep006.html" style="text-decoration:none"><span class="go">Open the file</span><span aria-hidden="true" class="go">&#8594;</span></a></div><div class="mosaic phone"><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:50% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 0.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:50% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 33.3333%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:50% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 66.6667%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:0% 100.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:50% 100.0000%"><span></span></div><div class="m" aria-hidden="true" style="background-image:url(assets/img/ep006.jpg);background-position:100% 100.0000%"><span></span></div></div><div class="mosaic-facts phone"><div class="tile c tile--2 rise"><h2>Latest: Heartbleed</h2><p class="src">EP006 · CVE-2014-0160</p></div><div class="tile c rise"><p>A missing bounds check in OpenSSL's heartbeat feature.</p><p class="src">source · OpenSSL advisory [S01]</p></div><div class="tile c rise"><p>Shipped March 14, 2012. Fixed April 7, 2014.</p><p class="src">source · OpenSSL timeline [S11]</p></div><div class="tile c tile--2 rise"><p>Up to 64 KB per heartbeat, not a total.</p><p class="src">source · [S01] [S05]</p></div><a class="tile c tile--primary rise" href="ep006.html" style="text-decoration:none"><span class="go">Open the file</span><span aria-hidden="true" class="go">&#8594;</span></a></div>
+  </section>
+
+  <section id="videos" class="list" aria-labelledby="videos-h" data-enter>
+    <div class="list-head">
+      <h2 class="h-sec rise" id="videos-h"><span class="soft">Every video,</span>every number traced</h2>
+      <p class="rise">Tap a figure to see the source it comes from. Files open the full list of claims and sources.</p>
+    </div>
+    <div class="agenda">
+      <div class="tabs" role="tablist" aria-label="Video type">
+        <button role="tab" id="tab-ep" aria-controls="panel-ep" aria-selected="true"><span class="n">Episodes</span><span class="k">6 long-form files</span></button>
+        <button role="tab" id="tab-si" aria-controls="panel-si" aria-selected="false" tabindex="-1"><span class="n">Shorts</span><span class="k">6 short cases</span></button>
+      </div>
+      <div>
+        <ol class="bands panel" id="panel-ep" role="tabpanel" aria-labelledby="tab-ep">
+          <li class="band rise"><img src="assets/img/ep006.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP006</span><div><a class="t" href="ep006.html">A Few Bytes In, Up to 64 KB Out: The Missing Check Behind Heartbleed</a><span class="d">OpenSSL · CVE-2014-0160</span></div><button class="trace" aria-controls="tr-ep006" aria-label="Trace 64 KB">64 KB</button><div class="trace-out" id="tr-ep006"><p class="src">Up to 64 kilobytes of server memory per heartbeat, not a total.<br>source · <a href="https://www.openssl.org/news/secadv/20140407.txt" rel="noopener">OpenSSL Security Advisory [S01]</a></p></div></li><li class="band rise"><img src="assets/img/ep005.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP005</span><div><a class="t" href="#" data-sample>Downloaded Once, Then 114,753 Times: The npm Hijack Aimed at Bitcoin Wallet Keys</a><span class="d">npm · event-stream · flatmap-stream</span></div><button class="trace" aria-controls="tr-ep005" aria-label="Trace 114,753">114,753</button><div class="trace-out" id="tr-ep005"><p class="src">Downloads of flatmap-stream on September 10, 2018, after a single one on September 7.<br>source · <a href="https://api.npmjs.org/downloads/range/2018-09-01:2018-11-30/flatmap-stream" rel="noopener">npm download statistics, flatmap-stream [S10]</a></p></div></li><li class="band rise"><img src="assets/img/ep004.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP004</span><div><a class="t" href="#" data-sample>One Chat Message, 10 out of 10: The Log4Shell Flaw That Sat for 8 Years</a><span class="d">Apache Log4j · CVE-2021-44228</span></div><button class="trace" aria-controls="tr-ep004" aria-label="Trace 10/10">10/10</button><div class="trace-out" id="tr-ep004"><p class="src">CVSS severity score of CVE-2021-44228.<br>source · <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" rel="noopener">NVD, CVE-2021-44228 [S02]</a></p></div></li><li class="band rise"><img src="assets/img/ep003.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP003</span><div><a class="t" href="#" data-sample>21 Inputs, 20 Values: The Bug That Hit 8.5 Million Windows PCs</a><span class="d">CrowdStrike · Channel File 291</span></div><button class="trace" aria-controls="tr-ep003" aria-label="Trace 8.5M">8.5M</button><div class="trace-out" id="tr-ep003"><p class="src">Windows devices hit, as estimated by Microsoft.<br>source · <a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" rel="noopener">Official Microsoft Blog [S05]</a></p></div></li><li class="band rise"><img src="assets/img/ep002.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP002</span><div><a class="t" href="#" data-sample>PHP2Shell: An Exploit Attempt 4 Days Before Disclosure</a><span class="d">PHP · CVE-2026-109618 and CVE-2026-109619</span></div><button class="trace" aria-controls="tr-ep002" aria-label="Trace 4 days">4 days</button><div class="trace-out" id="tr-ep002"><p class="src">AWS MadPot honeypots recorded an exploitation attempt four days before public disclosure.<br>source · <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/" rel="noopener">AWS Security Blog [S14]</a></p></div></li><li class="band rise"><img src="assets/img/ep001.jpg" width="1280" height="720" alt="" loading="lazy"><span class="id">EP001</span><div><a class="t" href="#" data-sample>Half a Second: How One Developer Caught the xz Backdoor (CVE-2024-3094)</a><span class="d">XZ Utils · CVE-2024-3094</span></div><button class="trace" aria-controls="tr-ep001" aria-label="Trace 0.5 s">0.5 s</button><div class="trace-out" id="tr-ep001"><p class="src">An SSH login that should take 0.3 seconds took 0.8.<br>source · <a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" rel="noopener">Andres Freund, oss-security [S01]</a></p></div></li>
+        </ol>
+        <ol class="bands panel" id="panel-si" role="tabpanel" aria-labelledby="tab-si" hidden>
+          <li class="band rise" data-sample><span></span><span class="id">SI-08</span><div><span class="t">Windows and the 49.7-day limit</span><span class="d">Short · file in preparation</span></div><span></span></li><li class="band rise" data-sample><span></span><span class="id">SI-07</span><div><span class="t">Mars Climate Orbiter</span><span class="d">Short · file in preparation</span></div><span></span></li><li class="band rise" data-sample><span></span><span class="id">SI-06</span><div><span class="t">Therac-25</span><span class="d">Short · file in preparation</span></div><span></span></li><li class="band rise" data-sample><span></span><span class="id">SI-05</span><div><span class="t">Knight Capital</span><span class="d">Short · file in preparation</span></div><span></span></li><li class="band rise" data-sample><span></span><span class="id">SI-04</span><div><span class="t">Patriot at Dhahran</span><span class="d">Short · file in preparation</span></div><span></span></li><li class="band rise" data-sample><span></span><span class="id">SI-03</span><div><span class="t">The year 2038 problem</span><span class="d">Short · file in preparation</span></div><span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-h" data-enter>
+    <div class="grow">
+      <h2 class="h-sec rise" id="method-h">How a file is built</h2>
+      <div class="stage">
+        <div class="tile rise"><ul class="srcs"><li>S01 · OpenSSL Security Advisory</li><li>S02 · RFC 6520</li><li>S04 · commit 96db9023</li><li>S10 · Durumeric et al., IMC 2014</li><li>S11 · OpenSSL timeline</li></ul></div>
+        <h3 class="rise">Traced</h3>
+        <p class="rise">Every claim starts as a primary source: an advisory, a commit, a paper, a statement.</p>
+      </div>
+      <div class="stage">
+        <div class="tile tile--2 lightable rise"><div class="fact"><p>The fix compares the declared length with the bytes actually received.</p><p class="src">source · commit 96db9023</p></div></div>
+        <h3 class="rise">Checked</h3>
+        <p class="rise">A claim gets the solid cyan line only once it is checked against that source.</p>
+      </div>
+      <div class="stage">
+        <div class="tile dark rise"><div class="hyp"><span class="sticker">UNCONFIRMED</span><p>Bloomberg reported, citing unnamed sources, that the NSA knew about Heartbleed and used it. The ODNI denied it.</p><p class="src">source · ODNI statement [S16]</p></div></div>
+        <h3 class="rise">Separated</h3>
+        <p class="rise">What the sources don't settle stays apart, marked, and never stated as fact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h" data-enter>
+    <h2 class="h-sec rise" id="about-h">Who makes this</h2>
+    <p class="lead rise">I'm a university student making videos about computing topics that don't get talked about much, built on primary sources. Lucky, my cat, closes every episode.</p>
+    <div class="about-row">
+      <div class="tile terminal rise" role="img" aria-label="Terminal window running the channel's inspect script">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre aria-hidden="true"><span class="p">root@blackfault:~/post-mortems#</span> ./inspect_core.sh
+<span class="m">[ok]</span> sources loaded ........ primary only
+<span class="m">[ok]</span> claims checked ........ one source each, at least
+<span class="m">[!!]</span> hypotheses ............ marked UNCONFIRMED
+&gt; Every system leaves a trace.<span class="cursor"></span></pre>
+      </div>
+      <div class="tile cube-tile rise"><svg role="img" aria-label="BlackFault cube logo"><use href="#cube"/></svg></div>
+      <dl class="facts rise">
+        <div><dt>Language</dt><dd>English</dd></div>
+        <div><dt>Topics</dt><dd>Software post-mortems, AI architecture, cyber mysteries</dd></div>
+        <div><dt>Sources</dt><dd>Primary, linked in every file</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:contact@blackfault.com">contact@blackfault.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="close" data-enter>
+  <div class="blocks" aria-hidden="true"><span class="" style="height:78%">B</span><span class="" style="height:100%">L</span><span class="" style="height:64%">A</span><span class="" style="height:88%">C</span><span class="" style="height:72%">K</span><span class="f" style="height:96%">F</span><span class="f" style="height:70%">A</span><span class="f" style="height:84%">U</span><span class="f" style="height:62%">L</span><span class="f" style="height:100%">T</span></div><p class="sr-only">BlackFault</p>
+  <div class="foot">
+    <ul><li><a href="#videos">Videos</a></li><li><a href="#method">Method</a></li></ul>
+    <ul><li><a href="#about">About</a></li><li><a href="links.html">Links</a></li></ul>
+    <ul><li><a href="#" data-sample>YouTube</a></li><li><a href="#" data-sample>Privacy</a></li></ul>
+    <div class="contact"><p>Corrections and tips:</p><p><a href="mailto:contact@blackfault.com">contact@blackfault.com</a></p></div>
+  </div>
+  <div class="legal"><span>© 2026 BlackFault. No cookies, no trackers.</span><a class="btn btn--ghost" href="#main">Back to top</a></div>
+</footer>
+</body>
+</html>

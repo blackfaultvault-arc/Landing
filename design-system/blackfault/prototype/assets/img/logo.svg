@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- Fondo Dark Tech -->
+  <rect width="800" height="800" fill="#090C10"/>
+  
+  <!-- Cuadrícula sutil de fondo -->
+  <g stroke="#161B22" stroke-width="2">
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="800"/>
+    <line x1="400" y1="0" x2="400" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+  </g>
+
+  <!-- Sombra Glitch Roja (Segfault) -->
+  <g transform="translate(14, -10)" stroke="#FF2A4B" stroke-width="10" fill="none" opacity="0.85" stroke-linejoin="round">
+    <polygon points="400,160 600,275 400,390 200,275"/>
+    <line x1="600" y1="275" x2="600" y2="420"/>
+  </g>
+
+  <!-- Cubo Principal (BlackBox) -->
+  <g stroke="#F0F6FC" stroke-width="12" fill="#0D1117" stroke-linejoin="round">
+    <!-- Cara Izquierda -->
+    <polygon points="200,275 400,390 400,620 200,505"/>
+    <!-- Cara Derecha -->
+    <polygon points="400,390 600,275 600,505 400,620"/>
+  </g>
+
+  <!-- Tapa Superior Desplazada (El "Fault") -->
+  <g transform="translate(22, -18)" stroke="#F0F6FC" stroke-width="12" fill="#161B22" stroke-linejoin="round">
+    <polygon points="400,160 600,275 400,390 200,275"/>
+  </g>
+
+  <!-- Etiqueta Hexadecimal Minimalista -->
+  <text x="400" y="715" font-family="JetBrains Mono, Fira Code, monospace" font-size="38" font-weight="bold" fill="#8B949E" text-anchor="middle" letter-spacing="8">0xBF_FAULT</text>
+</svg>

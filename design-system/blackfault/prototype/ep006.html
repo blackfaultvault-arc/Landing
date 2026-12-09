@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbleed (EP006): sources and facts — BlackFault</title>
+<meta name="claude:search" content="Design prototype of an episode source page about the Heartbleed bug. Tiles list each claim with its source IDs, an unconfirmed hypothesis is marked apart, followed by chapters and the full numbered source list. Also called fact sheet, citations page.">
+<meta name="description" content="The file behind BlackFault EP006: what the sources show about Heartbleed, what stays unconfirmed, and all 17 sources.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cube" viewBox="180 130 460 510">
+    <g transform="translate(14,-10)" stroke="#FF2A4B" stroke-width="10" fill="none" opacity=".85" stroke-linejoin="round"><polygon points="400,160 600,275 400,390 200,275"/><line x1="600" y1="275" x2="600" y2="420"/></g>
+    <g stroke="#F0F6FC" stroke-width="12" fill="#0D1117" stroke-linejoin="round"><polygon points="200,275 400,390 400,620 200,505"/><polygon points="400,390 600,275 600,505 400,620"/></g>
+    <g transform="translate(22,-18)" stroke="#F0F6FC" stroke-width="12" fill="#161B22" stroke-linejoin="round"><polygon points="400,160 600,275 400,390 200,275"/></g>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="BlackFault home"><svg aria-hidden="true"><use href="#cube"/></svg></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#videos" aria-current="page">Videos</a></li>
+    <li><a href="index.html#method">Method</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="links.html">Links</a></li>
+  </ul></nav>
+  <a class="act" href="#" data-sample>Watch on YouTube</a>
+</header>
+
+<main id="main">
+  <div class="board ep-hero" data-enter>
+    <div class="tile ep-title">
+      <h1 class="rise">The missing check behind Heartbleed</h1>
+      <div class="meta rise">
+        <span><strong>EP006</strong> · Heartbleed</span>
+        <span><strong>CVE-2014-0160</strong></span>
+        <span>Sources checked up to <strong>November 16, 2026</strong></span>
+      </div>
+    </div>
+    <div class="tile tile--2 ep-fig">
+      <span class="fig rise"><small>UP TO </small>64 KB</span>
+      <p class="rise">of a server's memory, per heartbeat, sent back to a request a few bytes long.</p>
+    </div>
+    <div class="tile tile--img player shutter">
+      <button data-play aria-label="Play EP006 on YouTube. The video loads only after this click.">
+        <img class="vt-ep006" src="assets/img/ep006.jpg" width="1280" height="720" alt="">
+        <span class="play">Play the video</span>
+      </button>
+    </div>
+    <div class="tile chapters rise">
+      <h2>Chapters</h2>
+      <ol>
+        <li><time>0:00</time>A few bytes in, up to 64 kilobytes out</li>
+        <li><time>0:41</time>OpenSSL and the heartbeat</li>
+        <li><time>1:31</time>The echo that believed the number</li>
+        <li><time>2:08</time>The fix: a handful of lines</li>
+        <li><time>2:45</time>Where it came from: December 31, 2011</li>
+        <li><time>3:29</time>Two teams find it</li>
+        <li><time>3:48</time>April 7, 2014: going public</li>
+        <li><time>4:05</time>Could someone steal a private key?</li>
+        <li><time>4:28</time>How many sites were exposed?</li>
+        <li><time>4:59</time>Confirmed damage and certificates</li>
+        <li><time>5:37</time>Who was looking after OpenSSL?</li>
+        <li class="h"><time>6:18</time>Hypotheses (unconfirmed)</li>
+        <li><time>6:53</time>Thanks for watching (and meet Lucky)</li>
+      </ol>
+    </div>
+  </div>
+
+
+  <div class="board stats" data-enter>
+    <div class="tile rise"><span class="stat-n">13</span><span class="stat-k">chapters</span></div>
+    <div class="tile rise"><span class="stat-n">17</span><span class="stat-k">sources, primary first</span></div>
+    <div class="tile rise"><span class="stat-n">7</span><span class="stat-k">claims checked</span></div>
+    <div class="tile rise unc"><span class="stat-n">1</span><span class="stat-k">question left open</span></div>
+  </div>
+
+  <section class="ep-sec" aria-labelledby="facts-h" data-enter>
+    <h2 class="h-sec rise" id="facts-h"><span class="soft">What the sources</span>show, claim by claim</h2>
+    <div class="board facts-board" style="padding:0;margin-top:48px">
+      <div class="tile ok w8 rise">
+        <p class="claim">A missing bounds check in OpenSSL's heartbeat feature let a message a few bytes long get back up to 64 kilobytes of memory.</p>
+        <div class="cites"><a href="#s01">S01</a><a href="#s05">S05</a></div>
+      </div>
+      <div class="tile ok w4 rise">
+        <p class="claim">Shipped on March 14, 2012. Fixed on April 7, 2014.</p>
+        <div class="cites"><a href="#s11">S11</a></div>
+      </div>
+      <div class="tile ok w4 tile--2 rise">
+        <p class="claim">The fix was a handful of lines: check the declared length against what actually arrived.</p>
+        <div class="cites"><a href="#s04">S04</a></div>
+      </div>
+      <div class="tile ok w4 rise">
+        <p class="claim">Between 24% and 55% of HTTPS sites in the Alexa Top 1 Million were exposed, and 44 of the top 100.</p>
+        <div class="cites"><a href="#s10">S10</a></div>
+      </div>
+      <div class="tile ok w4 tile--2 rise">
+        <p class="claim">Netcraft's 17.5% counts sites with the heartbeat enabled, not sites confirmed vulnerable.</p>
+        <div class="cites"><a href="#s08">S08</a></div>
+      </div>
+      <div class="tile ok w6 tile--2 rise">
+        <p class="claim">In Canada, about 900 taxpayers were affected, per the Privacy Commissioner. The CRA spoke of social insurance numbers.</p>
+        <div class="cites"><a href="#s09">S09</a><a href="#s09b">S09b</a></div>
+      </div>
+      <div class="tile ok w6 rise">
+        <p class="claim">After Heartbleed, technology companies agreed to fund OpenSSL work: $3.9 million, as reported by Ars Technica.</p>
+        <div class="cites"><a href="#s14">S14</a><a href="#s13">S13</a></div>
+      </div>
+      <div class="tile hypo w8 rise">
+        <span class="sticker">UNCONFIRMED</span>
+        <p class="claim">Was Heartbleed used before April 7, 2014? Bloomberg reported, citing unnamed sources, that the NSA knew and used it. The ODNI denied it. The academic study found no attempts before disclosure on four networks, but couldn't watch every network.</p>
+        <div class="cites"><a href="#s16">S16</a><a href="#s10">S10</a></div>
+      </div>
+      <div class="tile tile--2 w4 rise">
+        <p class="claim">From 6:18 on, the video covers an open question. Everything before it is backed by the sources below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-sec" aria-labelledby="notes-h" data-enter>
+    <h2 class="h-sec rise" id="notes-h">Read with care</h2>
+    <div class="notes" style="margin-top:40px">
+      <div class="tile rise"><p>"Up to 64 kilobytes" is per heartbeat, not a total.</p></div>
+      <div class="tile tile--2 rise"><p>The echo and the notebook in the video are metaphors.</p></div>
+      <div class="tile rise"><p>Explanatory level only: no exploit code, request format or tools.</p></div>
+    </div>
+  </section>
+
+  <section class="ep-sec" aria-labelledby="sources-h" data-enter>
+    <h2 class="h-sec rise" id="sources-h"><span class="soft">All 17 sources,</span>primary first</h2>
+    <ol class="sources" style="margin-top:40px">
+      <li id="s01"><span class="sid">S01</span><span><a href="https://www.openssl.org/news/secadv/20140407.txt">OpenSSL Security Advisory</a><span class="u">openssl.org/news/secadv/20140407.txt</span></span></li>
+      <li id="s02"><span class="sid">S02</span><span><a href="https://www.rfc-editor.org/rfc/rfc6520">RFC 6520</a><span class="u">rfc-editor.org/rfc/rfc6520</span></span></li>
+      <li id="s03"><span class="sid">S03</span><span><a href="https://github.com/openssl/openssl/commit/4817504d069b4c5082161b02a22116ad75f822b1">Commit 4817504d</a><span class="u">github.com/openssl/openssl/commit/4817504d</span></span></li>
+      <li id="s04"><span class="sid">S04</span><span><a href="https://github.com/openssl/openssl/commit/96db9023b881d7cd9f379b0c154650d6c108e9a3">Commit 96db9023</a><span class="u">github.com/openssl/openssl/commit/96db9023</span></span></li>
+      <li id="s05"><span class="sid">S05</span><span><a href="https://heartbleed.com/">Codenomicon</a><span class="u">heartbleed.com</span></span></li>
+      <li id="s06"><span class="sid">S06</span><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-0160">NVD, CVE-2014-0160</a><span class="u">nvd.nist.gov/vuln/detail/CVE-2014-0160</span></span></li>
+      <li id="s07"><span class="sid">S07</span><span><a href="https://blog.cloudflare.com/the-results-of-the-cloudflare-challenge/">Cloudflare</a><span class="u">blog.cloudflare.com/the-results-of-the-cloudflare-challenge</span></span></li>
+      <li id="s08"><span class="sid">S08</span><span><a href="https://www.netcraft.com/blog/half-a-million-widely-trusted-websites-vulnerable-to-heartbleed-bug">Netcraft</a><span class="u">netcraft.com/blog/half-a-million-widely-trusted-websites…</span></span></li>
+      <li id="s09"><span class="sid">S09</span><span><a href="https://www.canada.ca/en/news/archive/2014/04/statement-from-interim-privacy-commissioner-canada-regarding-heartbleed.html">Privacy Commissioner of Canada</a><span class="u">canada.ca/en/news/archive/2014/04/…</span></span></li>
+      <li id="s09b"><span class="sid">S09b</span><span><a href="https://www.ctvnews.ca/canada/cra-says-900-social-insurance-numbers-taken-in-heartbleed-exploit-1.1774708">CTV News</a><span class="u">ctvnews.ca/canada/cra-says-900-social-insurance-numbers…</span></span></li>
+      <li id="s10"><span class="sid">S10</span><span><a href="https://jhalderm.com/pub/papers/heartbleed-imc14.pdf">Durumeric et al., The Matter of Heartbleed (IMC 2014)</a><span class="u">jhalderm.com/pub/papers/heartbleed-imc14.pdf</span></span></li>
+      <li id="s11"><span class="sid">S11</span><span><a href="https://mirror.openssl-library.org/news/timeline/">OpenSSL timeline</a><span class="u">mirror.openssl-library.org/news/timeline</span></span></li>
+      <li id="s12"><span class="sid">S12</span><span><a href="http://veridicalsystems.com/blog/of-money-responsibility-and-pride/">Steve Marquess</a><span class="u">veridicalsystems.com/blog/of-money-responsibility-and-pride</span></span></li>
+      <li id="s13"><span class="sid">S13</span><span><a href="https://www.linuxfoundation.org/blog/blog/never-let-a-good-crisis-go-to-waste-core-infrastructure-initiative">Linux Foundation</a><span class="u">linuxfoundation.org/blog/…core-infrastructure-initiative</span></span></li>
+      <li id="s14"><span class="sid">S14</span><span><a href="https://arstechnica.com/information-technology/2014/04/tech-giants-chastened-by-heartbleed-finally-agree-to-fund-openssl/">Ars Technica</a><span class="u">arstechnica.com/information-technology/2014/04/…</span></span></li>
+      <li id="s15"><span class="sid">S15</span><span><a href="https://www.theregister.com/2014/04/11/openssl_heartbleed_robin_seggelmann/">The Register</a><span class="u">theregister.com/2014/04/11/openssl_heartbleed_robin_seggelmann</span></span></li>
+      <li id="s16"><span class="sid">S16</span><span><a href="https://web.archive.org/web/2014/https://icontherecord.tumblr.com/post/82416436703/statement-on-bloomberg-news-story-that-nsa-knew">ODNI statement on the Bloomberg story (archived)</a><span class="u">web.archive.org/web/2014/…icontherecord.tumblr.com/…</span></span></li>
+    </ol>
+    <p class="sample" style="margin-top:24px">Music by Kevin MacLeod (incompetech.com), CC BY 4.0. Sound effects CC0 (Freesound). OpenSSL code excerpts under the OpenSSL/SSLeay license.</p>
+  </section>
+</main>
+
+<footer class="close" data-enter>
+  <div class="foot" style="margin-top:0">
+    <ul><li><a href="index.html#videos">All videos</a></li><li><a href="index.html#method">Method</a></li></ul>
+    <ul><li><a href="index.html#about">About</a></li><li><a href="links.html">Links</a></li></ul>
+    <div class="contact"><p>Spotted an error in this file?</p><p><a href="mailto:contact@blackfault.com?subject=Correction%20EP006">contact@blackfault.com</a></p></div>
+  </div>
+  <div class="legal"><span>© 2026 BlackFault. No cookies, no trackers.</span><a class="btn btn--ghost" href="#main">Back to top</a></div>
+</footer>
+</body>
+</html>

@@ -104,7 +104,7 @@ Lo que no busca: ser un blog con contenido distinto de los vídeos ni una plataf
 ## 5. Restricciones y supuestos
 
 - El canal y su flujo de producción viven en `youtube/` (proyecto local del canal) (reglas en su `AGENTS.md`). Este proyecto **lee** sus datos, nunca los modifica salvo en la fase 7, con aprobación aparte.
-- Este proyecto todavía no es un repositorio git. Crear el repositorio (fase 2) y cualquier commit o push requieren autorización del creador.
+- Repositorio git creado en la fase 2 (09-12-2026) y enlazado a `blackfaultvault-arc/Landing`. Cada commit o push sigue necesitando la autorización del creador.
 - Las cuentas (registrador, Cloudflare, GitHub, correo) las crea y paga el creador. Los agentes no introducen contraseñas ni datos de pago.
 
 ## 6. Alternativas evaluadas y decisiones
@@ -286,11 +286,12 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Dependencias: S-3 (cuentas). Puede empezar antes que la fase 0 sin dominio.
 - Entregables: `git init` (con autorización) enlazado a `blackfaultvault-arc/Landing`, proyecto `site/` con versiones fijadas, `tokens.css` generado desde el `DESIGN.md` aprobado en la fase 1 y fuentes WOFF2 autoalojadas, proyecto de Cloudflare Pages conectado al repositorio, `check_content.py` mínimo, hooks, CI, `docs/architecture/` y ADR-0001 aceptado.
 - Criterios: build limpio; página de prueba con la paleta y el logo; Gitleaks y `check_content.py` en verde.
-- Pruebas: `npm run build`, `astro check`, `pytest tools/`, CI verde.
+- Pruebas: `npm run build`, `astro check`, `python -m unittest` sobre `tools/`, CI verde.
 - Riesgos: elección de versiones desactualizada → consultar Context7 al empezar.
 - Reversión: borrar el proyecto de Pages; el repositorio no afecta a nada más.
 - DoD: [ ] build y CI en verde · [ ] Gitleaks y rechazo de rutas locales probados · [ ] README, diagramas y ADR-0001 actualizados.
 - Comando: `$plan-driven-development Ejecuta únicamente la fase 2 aprobada de docs/PLAN_PROYECTO.md.`
+- Estado (09-12-2026): **en curso**. Esqueleto en `main` (Astro 7.4.14, Node 26, TypeScript 6.0.3 porque `@astrojs/check` 0.9.12 no admite la 7). Las pruebas de `tools/` usan `unittest` de la biblioteca estándar en lugar de pytest, para no añadir dependencias. Build, `astro check`, Prettier, tests y `check_content.py` en verde en local. Falta: CI en verde, la conexión de Cloudflare Pages (la hace el creador) y la URL `*.pages.dev`.
 
 ### Fase 3: Implementación del diseño aprobado
 

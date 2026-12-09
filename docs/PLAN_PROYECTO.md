@@ -291,7 +291,7 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Reversión: borrar el proyecto de Pages; el repositorio no afecta a nada más.
 - DoD: [x] build y CI en verde · [x] Gitleaks y rechazo de rutas locales probados · [x] README, diagramas y ADR-0001 actualizados.
 - Comando: `$plan-driven-development Ejecuta únicamente la fase 2 aprobada de docs/PLAN_PROYECTO.md.`
-- Estado (09-12-2026): **terminada, pendiente de aprobación del creador**. Esqueleto en `main` (Astro 7.4.14, Node 26, TypeScript 6.0.3 porque `@astrojs/check` 0.9.12 no admite la 7). Las pruebas de `tools/` usan `unittest` de la biblioteca estándar en lugar de pytest, para no añadir dependencias. CI de GitHub Actions en verde. Proyecto `blackfault` de Cloudflare Pages conectado a `main`: vista previa en `https://blackfault.pages.dev` con CSP, HSTS, nosniff, Referrer-Policy y Permissions-Policy comprobadas con `curl -I`; fuentes servidas como `font/woff2`; `robots.txt` bloquea el rastreo hasta el go-live.
+- Estado (09-12-2026): **cerrada, aprobada por el creador el 09-12-2026**. Esqueleto en `main` (Astro 7.4.14, Node 26, TypeScript 6.0.3 porque `@astrojs/check` 0.9.12 no admite la 7). Las pruebas de `tools/` usan `unittest` de la biblioteca estándar en lugar de pytest, para no añadir dependencias. CI de GitHub Actions en verde. Proyecto `blackfault` de Cloudflare Pages conectado a `main`: vista previa en `https://blackfault.pages.dev` con CSP, HSTS, nosniff, Referrer-Policy y Permissions-Policy comprobadas con `curl -I`; fuentes servidas como `font/woff2`; `robots.txt` bloquea el rastreo hasta el go-live.
 
 ### Fase 3: Implementación del diseño aprobado
 

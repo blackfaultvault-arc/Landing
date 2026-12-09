@@ -1,0 +1,54 @@
+---
+import { SITE } from '../data/preview';
+const { heading = false } = Astro.props;
+---
+
+{heading && <h2 class="h-sec rise">Who makes this</h2>}
+<p class="lead rise">
+  I'm a university student making videos about computing topics that don't get
+  talked about much, built on primary sources. Lucky, my cat, closes every
+  episode.
+</p>
+<div class="about-row">
+  <div
+    class="tile terminal rise"
+    role="img"
+    aria-label="Terminal window running the channel's inspect script"
+  >
+    <div class="bar" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <pre aria-hidden="true"><span class="p">root@blackfault:~/post-mortems#</span> ./inspect_core.sh
+<span class="m">[ok]</span> sources loaded ........ primary only
+<span class="m">[ok]</span> claims checked ........ one source each, at least
+<span class="m">[!!]</span> hypotheses ............ marked UNCONFIRMED
+&gt; Every system leaves a trace.<span class="cursor"></span></pre>
+  </div>
+  <div class="tile cube-tile rise">
+    <svg role="img" aria-label="BlackFault cube logo">
+      <use href="#cube"></use>
+    </svg>
+  </div>
+  <dl class="facts rise">
+    <div>
+      <dt>Language</dt>
+      <dd>English</dd>
+    </div>
+    <div>
+      <dt>Topics</dt>
+      <dd>Software post-mortems, AI architecture, cyber mysteries</dd>
+    </div>
+    <div>
+      <dt>Sources</dt>
+      <dd>Primary, linked in every file</dd>
+    </div>
+    <div>
+      <dt>Contact</dt>
+      <dd>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </dd>
+    </div>
+  </dl>
+</div>

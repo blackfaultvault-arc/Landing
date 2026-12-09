@@ -1,194 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
-const swatches = [
-  ['--color-bg', 'Page background'],
-  ['--color-tile', 'Base tile'],
-  ['--color-tile-2', 'Alternate tile'],
-  ['--color-tile-3', 'Raised tile'],
-  ['--color-fg', 'Primary text'],
-  ['--color-muted', 'Secondary text'],
-  ['--color-source', 'Source line'],
-  ['--color-unconfirmed', 'Unconfirmed text'],
-  ['--color-primary', 'Action and system'],
-  ['--color-on-primary', 'Text on cyan'],
-  ['--color-fault', 'Fault mark'],
-  ['--color-on-fault', 'Text on fault'],
-  ['--color-figure', 'Sourced figure'],
-  ['--color-ring', 'Focus ring'],
-  ['--n4', 'Tile light 4'],
-  ['--n5', 'Tile light 5'],
-  ['--n6', 'Tile light 6'],
-];
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Mosaic from '../components/Mosaic.astro';
+import VideoList from '../components/VideoList.astro';
+import MethodStages from '../components/MethodStages.astro';
+import AboutBlock from '../components/AboutBlock.astro';
+import Footer from '../components/Footer.astro';
+import barlowCondensed800Url from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 ---
 
-<Base title="BlackFault — Day 0">
-  <main id="content">
-    <header class="hero">
-      <img
-        src="/logo.svg"
-        width="120"
-        height="120"
-        alt="BlackFault cube mark"
-      />
-      <p class="wordmark">
-        <span>BLACK</span>
-        <span>FAULT</span>
-      </p>
-      <h1>BlackFault — Day 0</h1>
-      <p class="intro">
-        A static foundation for technical documentaries and their sources.
-      </p>
-    </header>
-    <section aria-labelledby="palette-title">
-      <h2 id="palette-title">Color tokens</h2>
-      <div class="swatches">
-        {swatches.map(([token, label]) => (
-          <div class="swatch">
-            <span class="sample">{token}</span>
-            <span>{label}</span>
-          </div>
-        ))}
+<Base
+  title="BlackFault — how systems really break, with the sources"
+  description="Technical documentaries on how software breaks. Every claim has a primary source you can check."
+  preloadFont={barlowCondensed800Url}
+>
+  <Header current="home" />
+  <main id="main">
+    <Hero />
+    <Mosaic />
+    <VideoList />
+    <section id="method" aria-labelledby="method-h" data-enter>
+      <div class="grow">
+        <h2 class="h-sec rise" id="method-h">
+          How a file is built
+        </h2>
+        <MethodStages />
+        <a class="go rise page-go" href="/method">
+          Read the method
+        </a>
       </div>
     </section>
-    <section aria-labelledby="type-title">
-      <h2 id="type-title">Type families</h2>
-      <p class="display-sample">Barlow Condensed — system failure, traced.</p>
-      <p class="text-sample">Barlow — Every number has a trace.</p>
-      <p class="brand-sample">JetBrains Mono — EP006 · SOURCE S01</p>
+    <section id="about" class="about" aria-labelledby="about-h" data-enter>
+      <AboutBlock heading />
+      <a class="go rise page-go" href="/about">
+        More about BlackFault
+      </a>
     </section>
   </main>
+  <Footer />
 </Base>
-<style>
-  main {
-    width: min(100% - 2 * var(--margin), 72rem);
-    margin-inline: auto;
-    padding-block: var(--pad) var(--section);
-  }
-  .hero {
-    min-height: 55vh;
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: var(--gap);
-  }
-  .wordmark {
-    margin: 0;
-    font: 700 var(--step-l) / 1 var(--font-brand);
-    letter-spacing: 0.08em;
-  }
-  .wordmark span + span {
-    color: var(--color-fault);
-  }
-  h1,
-  h2,
-  .display-sample {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-  }
-  h1 {
-    margin: 0.5rem 0 0;
-    font-size: var(--step-xl);
-  }
-  h2 {
-    font-size: var(--step-l);
-  }
-  section + section {
-    margin-top: var(--section);
-  }
-  .swatches {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: var(--gap);
-  }
-  .swatch {
-    min-height: 6rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--gap);
-    padding: var(--gap);
-    font-size: var(--step-xs);
-  }
-  .swatch:nth-child(1) {
-    background: var(--color-bg);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(2) {
-    background: var(--color-tile);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(3) {
-    background: var(--color-tile-2);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(4) {
-    background: var(--color-tile-3);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(5) {
-    background: var(--color-fg);
-    color: var(--color-bg);
-  }
-  .swatch:nth-child(6) {
-    background: var(--color-muted);
-    color: var(--color-bg);
-  }
-  .swatch:nth-child(7) {
-    background: var(--color-source);
-    color: var(--color-bg);
-  }
-  .swatch:nth-child(8) {
-    background: var(--color-unconfirmed);
-    color: var(--color-bg);
-  }
-  .swatch:nth-child(9) {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-  }
-  .swatch:nth-child(10) {
-    background: var(--color-on-primary);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(11) {
-    background: var(--color-fault);
-    color: var(--color-on-fault);
-  }
-  .swatch:nth-child(12) {
-    background: var(--color-on-fault);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(13) {
-    background: var(--color-figure);
-    color: var(--color-bg);
-  }
-  .swatch:nth-child(14) {
-    background: var(--color-ring);
-    color: var(--color-on-primary);
-  }
-  .swatch:nth-child(15) {
-    background: var(--n4);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(16) {
-    background: var(--n5);
-    color: var(--color-fg);
-  }
-  .swatch:nth-child(17) {
-    background: var(--n6);
-    color: var(--color-bg);
-  }
-  .sample,
-  .brand-sample {
-    font-family: var(--font-brand);
-  }
-  .display-sample {
-    font-size: var(--step-l);
-    font-weight: 800;
-  }
-  .text-sample {
-    font-size: var(--step-m);
-  }
-  .brand-sample {
-    font-size: var(--step-s);
-  }
-</style>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AboutBlock from '../components/AboutBlock.astro';
+---
+
+<Base
+  title="About — BlackFault"
+  description="Who makes BlackFault and how the channel builds technical documentaries from primary sources."
+>
+  <Header current="about" />
+  <main id="main" class="content-page about about-page" data-enter>
+    <h1 class="h-sec rise">Who makes this</h1>
+    <AboutBlock />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,107 @@
+---
+import { EPISODES, SITE } from '../data/preview';
+import { EPISODE_IMAGES } from '../data/images';
+import { Picture } from 'astro:assets';
+const latest = EPISODES[0];
+---
+
+<div class="board hero" data-enter>
+  <div class="tile name">
+    <h1 class="rise" data-type>
+      BLACK
+      <br />
+      <b>FAULT</b>
+    </h1>
+    <div>
+      <p class="rise">
+        Documentaries on how software breaks, and the primary source behind
+        every claim.
+      </p>
+      <p class="name-meta rise">6 episodes · English · primary sources</p>
+    </div>
+  </div>
+  <div class="tile tile--img shot-a shutter">
+    <Picture
+      class="vt-ep006"
+      src={EPISODE_IMAGES[latest.image]}
+      width="1280"
+      height="720"
+      alt="EP006 thumbnail: a few bytes in, up to 64 KB out."
+      widths={[480, 960, 1280]}
+      sizes="(max-width: 1024px) 100vw, 58vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <p class="shot-cap">
+      <span class="id">{latest.id}</span>{' '}
+      <span class="nm">{latest.tracerLabel}</span>
+    </p>
+  </div>
+  <div class="tile tracer" role="region" aria-labelledby="tracer-h">
+    <div class="tr-top">
+      <h2 id="tracer-h">Every number has a trace</h2>
+      <div class="tr-ctl">
+        <div class="tr-eps" role="group" aria-label="Choose an episode">
+          {EPISODES.map((episode, index) => (
+            <button
+              type="button"
+              data-ep={index}
+              data-figure={episode.figure}
+              data-figure-prefix={episode.figurePrefix ?? ''}
+              data-what={episode.what}
+              data-source-label={episode.sourceLabel}
+              data-source-url={episode.sourceUrl}
+              data-episode-id={episode.id}
+              data-episode-name={episode.tracerLabel}
+              data-image-src={EPISODE_IMAGES[episode.image].src}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-label={`${episode.id.slice(-3)}: ${episode.id}, ${episode.tracerLabel}`}
+            >
+              {episode.id.slice(-3)}
+            </button>
+          ))}
+        </div>
+        <button type="button" class="tr-pause" aria-pressed="false">
+          Pause
+        </button>
+      </div>
+    </div>
+    <div class="tr-body" aria-live="off">
+      <span class="fig tr-fig">
+        <small>UP TO </small>64 KB
+      </span>
+      <p class="tr-what">{latest.what}</p>
+      <p class="src tr-src">
+        source ·{' '}
+        <a href={latest.sourceUrl} rel="noopener noreferrer">
+          {latest.sourceLabel}
+        </a>
+      </p>
+    </div>
+    <div class="tr-bar" aria-hidden="true">
+      <i></i>
+    </div>
+  </div>
+  <div class="split">
+    <div class="tile tile--2">
+      <p class="rise">
+        Each video has a file here: what the sources prove, and what they don't.
+      </p>
+      <a class="go rise" href="/#latest">
+        Open the Heartbleed file
+      </a>
+    </div>
+    <div class="tile tile--primary">
+      <p class="rise">&gt; Every system leaves a trace.</p>
+      <a
+        class="go rise"
+        href={SITE.youtubeUrl || '#'}
+        data-sample={!SITE.youtubeUrl || undefined}
+        rel="noopener noreferrer"
+      >
+        Watch on YouTube
+      </a>
+    </div>
+  </div>
+</div>

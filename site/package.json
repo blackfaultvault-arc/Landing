@@ -11,8 +11,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "prettier --write src astro.config.mjs tsconfig.json package.json",
-    "format:check": "prettier --check src astro.config.mjs tsconfig.json package.json"
+    "format": "prettier --write src tests astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
+    "format:check": "prettier --check src tests astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.1",
@@ -22,6 +24,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.2",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3"

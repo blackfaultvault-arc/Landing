@@ -1,0 +1,62 @@
+---
+import { SITE } from '../data/preview';
+const heights = [78, 100, 64, 88, 72, 96, 70, 84, 62, 100];
+const letters = 'BLACKFAULT'.split('');
+---
+
+<footer class="close" data-enter>
+  <div class="blocks" aria-hidden="true">
+    {letters.map((letter, index) => (
+      <span class:list={{ f: index >= 5, [`h-${heights[index]}`]: true }}>
+        {letter}
+      </span>
+    ))}
+  </div>
+  <p class="sr-only">BlackFault</p>
+  <div class="foot">
+    <ul>
+      <li>
+        <a href="/#videos">Videos</a>
+      </li>
+      <li>
+        <a href="/method">Method</a>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <a href="/about">About</a>
+      </li>
+      <li>
+        <a href="/links">Links</a>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <a
+          href={SITE.youtubeUrl || '#'}
+          data-sample={!SITE.youtubeUrl || undefined}
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+      </li>
+      <li>
+        <a href="#" data-sample>
+          Privacy
+        </a>
+      </li>
+    </ul>
+    <div class="contact">
+      <p>Corrections and tips:</p>
+      <p>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 BlackFault. No cookies, no trackers.</span>
+    <a class="btn btn--ghost" href="#main">
+      Back to top
+    </a>
+  </div>
+</footer>

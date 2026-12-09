@@ -1,0 +1,15 @@
+---
+const { href, title, note, className = '', sample = false } = Astro.props;
+---
+
+<a
+  class:list={['lk', 'rise', className]}
+  href={href}
+  data-sample={sample || undefined}
+  rel="noopener noreferrer"
+>
+  <span>
+    {title}
+    {note && <small>{note}</small>}
+  </span>
+</a>

@@ -1,0 +1,46 @@
+---
+import Fact from './Fact.astro';
+import SourceList from './SourceList.astro';
+import Unconfirmed from './Unconfirmed.astro';
+---
+
+<div class="stage">
+  <div class="tile">
+    <SourceList />
+  </div>
+  <h3>Traced</h3>
+  <p>
+    Every claim starts as a primary source: an advisory, a commit, a paper, a
+    statement.
+  </p>
+</div>
+<div class="stage">
+  <div class="tile tile--2 lightable">
+    <Fact>
+      <p>
+        The fix compares the declared length with the bytes actually received.
+      </p>
+      <p class="src">source · commit 96db9023</p>
+    </Fact>
+  </div>
+  <h3>Checked</h3>
+  <p>
+    A claim gets the solid cyan line only once it is checked against that
+    source.
+  </p>
+</div>
+<div class="stage">
+  <div class="tile dark">
+    <Unconfirmed>
+      <p>
+        Bloomberg reported, citing unnamed sources, that the NSA knew about
+        Heartbleed and used it. The ODNI denied it.
+      </p>
+      <p class="src">source · ODNI statement [S16]</p>
+    </Unconfirmed>
+  </div>
+  <h3>Separated</h3>
+  <p>
+    What the sources don't settle stays apart, marked, and never stated as fact.
+  </p>
+</div>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="No trace here — BlackFault"
+  description="This page doesn't exist, or it moved."
+>
+  <Header />
+  <main id="main" class="not-found" data-enter>
+    <h1 class="word rise" data-type>
+      BLACK<b>FAULT</b>
+    </h1>
+    <p class="page-intro rise">
+      No trace here. This page doesn't exist, or it moved.
+    </p>
+    <div class="not-found-links rise">
+      <a class="tile--primary" href="/">
+        Home
+      </a>
+      <a href="/#videos">Every video</a>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MethodStages from '../components/MethodStages.astro';
+---
+
+<Base
+  title="Method — BlackFault"
+  description="How BlackFault checks each claim against primary sources and separates what remains unconfirmed."
+>
+  <Header current="method" />
+  <main id="main" class="content-page" data-enter>
+    <h1 class="h-sec rise">How a file is built</h1>
+    <p class="page-intro rise">
+      Every BlackFault file follows the same three steps, so you can check any
+      claim yourself.
+    </p>
+    <div class="grow">
+      <MethodStages />
+    </div>
+    <section class="rules" aria-labelledby="rules-h">
+      <h2 class="h-sec rise" id="rules-h">
+        Rules
+      </h2>
+      <ul class="rules-list rise">
+        <li>
+          Primary sources first: advisories, commits, papers, official
+          statements.
+        </li>
+        <li>Every amber figure links to the source it comes from.</li>
+        <li>
+          Hypotheses are marked UNCONFIRMED and kept apart from the facts.
+        </li>
+        <li>
+          Found an error? Write to{' '}
+          <a href="mailto:contact@blackfault.com">contact@blackfault.com</a>.
+        </li>
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Base>

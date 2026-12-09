@@ -37,6 +37,12 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run test:e2e
+        working-directory: site
+      - run: npm run lhci
+        working-directory: site
       - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: python tools/check_content.py site/src site/dist
       - run: npm audit --audit-level=high

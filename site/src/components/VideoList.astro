@@ -1,0 +1,111 @@
+---
+import { EPISODES, SHORTS } from '../data/preview';
+import { EPISODE_IMAGES } from '../data/images';
+import { Picture } from 'astro:assets';
+---
+
+<section id="videos" class="list" aria-labelledby="videos-h" data-enter>
+  <div class="list-head">
+    <h2 class="h-sec rise" id="videos-h">
+      <span class="soft">Every video,</span>every number traced
+    </h2>
+    <p class="rise">
+      Tap a figure to see the source it comes from. Files open the full list of
+      claims and sources.
+    </p>
+  </div>
+  <div class="agenda">
+    <div class="tabs" role="tablist" aria-label="Video type">
+      <button
+        role="tab"
+        id="tab-ep"
+        aria-controls="panel-ep"
+        aria-selected="true"
+      >
+        <span class="n">Episodes</span>
+        <span class="k">6 long-form files</span>
+      </button>
+      <button
+        role="tab"
+        id="tab-si"
+        aria-controls="panel-si"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="n">Shorts</span>
+        <span class="k">6 short cases</span>
+      </button>
+    </div>
+    <div>
+      <div class="panel" id="panel-ep" role="tabpanel" aria-labelledby="tab-ep">
+        <ol class="bands">
+          {EPISODES.map((episode, index) => (
+            <li class="band rise">
+              <Picture
+                src={EPISODE_IMAGES[episode.image]}
+                width="1280"
+                height="720"
+                alt=""
+                widths={[480, 960, 1280]}
+                sizes="(max-width: 720px) 72px, (max-width: 1024px) 92px, 112px"
+                formats={['avif', 'webp']}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="id">{episode.id}</span>
+              <div>
+                <a
+                  class="t"
+                  href={index === 0 ? '/#latest' : '#'}
+                  data-sample={index === 0 ? undefined : true}
+                >
+                  {episode.title}
+                </a>
+                <span class="d">{episode.topic}</span>
+              </div>
+              <button
+                class="trace"
+                aria-controls={`tr-${episode.id.toLowerCase()}`}
+                aria-expanded="false"
+                aria-label={`Trace ${episode.figure}`}
+              >
+                {episode.figure}
+              </button>
+              <div class="trace-out" id={`tr-${episode.id.toLowerCase()}`}>
+                <p class="src">
+                  {episode.traceText}
+                  <br />
+                  source ·{' '}
+                  <a href={episode.sourceUrl} rel="noopener noreferrer">
+                    {episode.traceSourceLabel}
+                  </a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div
+        class="panel"
+        id="panel-si"
+        role="tabpanel"
+        aria-labelledby="tab-si"
+        hidden
+      >
+        <ol class="bands">
+          {SHORTS.map((short) => (
+            <li class="band rise" data-sample>
+              <span></span>
+              <span class="id">{short.id}</span>
+              <div>
+                <span class="t">{short.title}</span>
+                <span class="d">{short.note}</span>
+              </div>
+              <span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+const { current } = Astro.props;
+---
+
+<header class="top">
+  <a class="mark" href="/" aria-label="BlackFault home">
+    <svg aria-hidden="true">
+      <use href="#cube"></use>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li>
+        <a
+          href="/#videos"
+          aria-current={current === 'home' ? 'page' : undefined}
+        >
+          Videos
+        </a>
+      </li>
+      <li>
+        <a
+          href="/method"
+          aria-current={current === 'method' ? 'page' : undefined}
+        >
+          Method
+        </a>
+      </li>
+      <li>
+        <a
+          href="/about"
+          aria-current={current === 'about' ? 'page' : undefined}
+        >
+          About
+        </a>
+      </li>
+      <li>
+        <a
+          href="/links"
+          aria-current={current === 'links' ? 'page' : undefined}
+        >
+          Links
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <a class="act" href="/#latest">
+    Latest: Heartbleed
+  </a>
+</header>

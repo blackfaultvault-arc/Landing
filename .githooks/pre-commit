@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+python tools/check_content.py
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --no-banner || gitleaks protect --staged
+else
+  echo "Warning: gitleaks is not installed; secret scan skipped." >&2
+fi

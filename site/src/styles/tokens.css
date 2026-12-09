@@ -1,0 +1,55 @@
+/* Color tokens from design-system/blackfault/DESIGN.md. */
+:root {
+  color-scheme: dark;
+  --color-bg: #090c10;
+  --color-tile: #0d1720;
+  --color-tile-2: #122430;
+  --color-tile-3: #183444;
+  --color-fg: #f0f6fc;
+  --color-muted: #8b949e;
+  --color-source: #8fb3c7;
+  --color-unconfirmed: #cfe3ee;
+  --color-primary: #00e5ff;
+  --color-on-primary: #090c10;
+  --color-fault: #ff2a4b;
+  --color-on-fault: #090c10;
+  --color-figure: #ffc24b;
+  --color-ring: #00e5ff;
+  --n4: #21485e;
+  --n5: #2f6784;
+  --n6: #4c8cab;
+
+  /* Typography families from DESIGN.md and scale from the approved prototype. */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-text: 'Barlow', sans-serif;
+  --font-brand: 'JetBrains Mono', monospace;
+  --step-xl: clamp(4.5rem, 12.5vw, 12rem);
+  --step-l: clamp(2.9rem, 6.4vw, 6rem);
+  --step-m: clamp(1.375rem, 2vw, 1.75rem);
+  --step-s: 1.0625rem;
+  --step-xs: 0.875rem;
+
+  /* Spacing and radius from DESIGN.md. */
+  --gap: 8px;
+  --margin: 12px;
+  --pad: 24px;
+  --section: clamp(96px, 12vw, 180px);
+  --radius: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-text);
+}
+a {
+  color: var(--color-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+}

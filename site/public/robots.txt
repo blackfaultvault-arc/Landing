@@ -1,0 +1,3 @@
+# Open crawling in the go-live phase.
+User-agent: *
+Disallow: /

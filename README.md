@@ -1,22 +1,26 @@
-# Web de BlackFault
+# BlackFault
 
-Sitio del canal de YouTube **BlackFault**: documentales técnicos con fuentes primarias verificables. *Every system leaves a trace.*
+Static website for the BlackFault YouTube channel and its source cards.
 
-Todavía no hay código: el proyecto está en planificación.
+## Structure
 
-| Documento | Para qué |
-|---|---|
-| [docs/PLAN_PROYECTO.md](docs/PLAN_PROYECTO.md) | Plan por fases (borrador pendiente de aprobación) |
-| [docs/IDENTIDAD_VISUAL.md](docs/IDENTIDAD_VISUAL.md) | Logo, paleta, tipografía, lenguaje visual y tono |
-| [docs/ESTILO_EDICION_Y_CONTENIDO.md](docs/ESTILO_EDICION_Y_CONTENIDO.md) | Método del canal: investigación, guion, sonido, animación v8, publicación |
-| [docs/ESTADO_TRABAJO.md](docs/ESTADO_TRABAJO.md) | Dónde está el proyecto |
-| [docs/adr/](docs/adr/) | Decisiones técnicas |
-| [assets/branding/](assets/branding/) | Logo, avatar y banner (copias de referencia) |
+- `site/`: Astro source and static build.
+- `tools/`: content validation and its unit tests.
+- `docs/architecture/`: context and data flow diagrams.
 
-## Añadir un vídeo (cuando exista el sitio)
+## Requirements and commands
 
-1. El creador confirma que el vídeo está publicado y da su ID de YouTube.
-2. Claude prepara `web_card.json` con `tools/export_card.py` y lo cura contra `sources.md`.
-3. `python tools/check_content.py` en verde.
-4. Build y vista previa.
-5. Despliegue con la aprobación del creador.
+Use Node.js 26.
+
+```sh
+cd site && npm install
+npm run dev
+npm run build
+npm run check
+```
+
+Run `python tools/check_content.py` to check source content and any existing build. Enable the local commit hook with `git config core.hooksPath .githooks`.
+
+## Cloudflare Pages
+
+Set the project root to `site`, the build command to `npm run build`, and the output directory to `dist`. Define `ASTRO_TELEMETRY_DISABLED=1` and `NODE_VERSION=26` in the Cloudflare Pages environment variables.

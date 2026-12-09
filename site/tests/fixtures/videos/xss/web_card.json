@@ -1,0 +1,45 @@
+{
+  "id": "EP999",
+  "slug": "fixture-xss",
+  "kind": "episode",
+  "published": true,
+  "title": "<script>alert(1)</script>\"><img src=x onerror=alert(1)> {{7*7}}",
+  "title_confirmed": false,
+  "short_title": "Fixture XSS",
+  "topic": "Neutral fixture",
+  "date": null,
+  "youtube_id": null,
+  "duration": "1:00",
+  "sources_checked": "2026-01-01",
+  "summary": "<script>alert(1)</script> neutral test summary.",
+  "hook": {
+    "value": "Test",
+    "text": "Fixture hook.",
+    "sources": ["S01"],
+    "evidence": [{ "claim": "C01", "status": "VERIFICADA" }]
+  },
+  "chapters": [{ "t": "0:00", "title": "Start" }],
+  "open_from": null,
+  "facts": [
+    {
+      "text": "<img src=x onerror=alert(1)> {{7*7}}",
+      "sources": ["S01"],
+      "evidence": [{ "claim": "C01", "status": "VERIFICADA" }]
+    }
+  ],
+  "hypotheses": [],
+  "notes": ["<script>alert(1)</script>", "{{7*7}}"],
+  "credits": [],
+  "related": [],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "<script>alert(1)</script>",
+      "publisher": "Example Publisher",
+      "date": "2026",
+      "url": "https://example.test/source",
+      "primary": true
+    }
+  ],
+  "thumbnail": "./thumb.jpg"
+}

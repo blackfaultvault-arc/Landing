@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import type { VideoEntry } from '../../data/videos';
+
+type Props = { video: VideoEntry['data'] };
+const { video }: Props = Astro.props;
+const alt = `${video.headline ?? video.title} video thumbnail`;
+---
+
+<div class="tile tile--img player shutter">
+  {video.youtube_id ? (
+    <button
+      data-play={video.youtube_id}
+      aria-label={`Play ${video.short_title} on YouTube. The video loads only after this click.`}
+    >
+      <Picture
+        src={video.thumbnail}
+        widths={[480, 960, 1280]}
+        sizes="(max-width: 720px) 100vw, 66vw"
+        formats={['avif', 'webp']}
+        alt={alt}
+        class="vt-ep006"
+        fetchpriority="high"
+      />
+      <span class="play">Play the video</span>
+    </button>
+  ) : (
+    <>
+      <Picture
+        src={video.thumbnail}
+        widths={[480, 960, 1280]}
+        sizes="(max-width: 720px) 100vw, 66vw"
+        formats={['avif', 'webp']}
+        alt={alt}
+        class="vt-ep006"
+        fetchpriority="high"
+      />
+      <span class="video-coming">Video link coming soon</span>
+    </>
+  )}
+</div>

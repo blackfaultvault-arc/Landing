@@ -1,5 +1,7 @@
 ---
+import { getPublishedVideoPath } from '../data/videos';
 const { current } = Astro.props;
+const latestPath = await getPublishedVideoPath();
 ---
 
 <header class="top">
@@ -13,7 +15,9 @@ const { current } = Astro.props;
       <li>
         <a
           href="/#videos"
-          aria-current={current === 'home' ? 'page' : undefined}
+          aria-current={
+            current === 'home' || current === 'videos' ? 'page' : undefined
+          }
         >
           Videos
         </a>
@@ -44,7 +48,7 @@ const { current } = Astro.props;
       </li>
     </ul>
   </nav>
-  <a class="act" href="/#latest">
+  <a class="act" href={latestPath}>
     Latest: Heartbleed
   </a>
 </header>

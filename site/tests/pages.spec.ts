@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/method/', '/about/', '/links/'];
+const pages = [
+  '/',
+  '/method/',
+  '/about/',
+  '/links/',
+  '/videos/ep006-heartbleed/',
+];
 
 test('site pages expose their expected document structure', async ({
   page,

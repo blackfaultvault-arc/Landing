@@ -21,6 +21,14 @@ npm run check
 
 Run `python tools/check_content.py` to check source content and any existing build. Enable the local commit hook with `git config core.hooksPath .githooks`.
 
+## Adding a video
+
+1. Run `python tools/export_card.py <episode-folder> -o site/src/content/videos/<slug>/web_card.json` to create a draft from the episode's `06_publish/title.md`, `description.md`, and `chapters.txt`.
+2. Curate `facts`, `hypotheses`, `notes`, and `hook` against `sources.md`. Every claim needs its `Cxx` evidence; accepted evidence is `VERIFICADA`, or `PARCIAL` when the claim appears in the published description.
+3. Copy the episode thumbnail to the card folder as `thumb.jpg`.
+4. Run `python tools/check_content.py`, `python tools/check_links.py`, `npm run build`, and `npm run test:fixtures` from the appropriate project directories.
+5. Set `published: true` when the card is ready to appear on the site.
+
 ## Cloudflare Pages
 
 Set the project root to `site`, the build command to `npm run build`, and the output directory to `dist`. Define `ASTRO_TELEMETRY_DISABLED=1` and `NODE_VERSION=26` in the Cloudflare Pages environment variables.

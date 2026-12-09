@@ -37,6 +37,8 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
+      - run: npm run test:fixtures
+        working-directory: site
       - run: npx playwright install --with-deps chromium
         working-directory: site
       - run: npm run test:e2e

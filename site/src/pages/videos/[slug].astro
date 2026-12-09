@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Player from '../../components/ficha/Player.astro';
+import Chapters from '../../components/ficha/Chapters.astro';
+import Stats from '../../components/ficha/Stats.astro';
+import Claims from '../../components/ficha/Claims.astro';
+import SourceList from '../../components/ficha/SourceList.astro';
+import type { VideoEntry } from '../../data/videos';
+
+export async function getStaticPaths() {
+  const videos = await getCollection('videos', ({ data }) => data.published);
+  return videos.map((video) => ({
+    params: { slug: video.data.slug },
+    props: { video },
+  }));
+}
+
+const { video } = Astro.props as { video: VideoEntry };
+const checkedDate = new Date(
+  `${video.data.sources_checked}T00:00:00Z`,
+).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Base
+  title={`${video.data.short_title} — BlackFault`}
+  description={video.data.summary}
+>
+  <Header current="videos" />
+  <main id="main" class="episode-page">
+    <div class="board ep-hero" data-enter>
+      <div class="tile ep-title">
+        <h1 class="rise">{video.data.headline ?? video.data.title}</h1>
+        <div class="meta rise">
+          <span>
+            <strong>{video.data.id}</strong> · {video.data.short_title}
+          </span>
+          <span>
+            <strong>{video.data.topic}</strong>
+          </span>
+          <span>
+            Sources checked up to <strong>{checkedDate}</strong>
+          </span>
+        </div>
+      </div>
+      <div class="tile tile--2 ep-fig">
+        <span class="fig rise">
+          <small>{video.data.hook.prefix?.toUpperCase()} </small>
+          {video.data.hook.value}
+        </span>
+        <p class="rise">{video.data.hook.text}</p>
+      </div>
+      <Player video={video.data} />
+      <Chapters video={video.data} />
+    </div>
+    <Stats video={video.data} />
+    <Claims video={video.data} />
+    <section class="ep-sec" aria-labelledby="notes-h" data-enter>
+      <h2 class="h-sec rise" id="notes-h">
+        Read with care
+      </h2>
+      <div class="notes">
+        {video.data.notes.map((note, index) => (
+          <div class:list={['tile rise', index % 2 ? 'tile--2' : undefined]}>
+            <p>{note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <SourceList sources={video.data.sources} />
+    <p class="credits-line">{video.data.credits.join(' ')}</p>
+  </main>
+  <Footer />
+</Base>

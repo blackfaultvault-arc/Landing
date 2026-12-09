@@ -1,0 +1,35 @@
+---
+import type { VideoEntry } from '../../data/videos';
+
+type Props = { sources: VideoEntry['data']['sources'] };
+const { sources }: Props = Astro.props;
+
+function readableUrl(value: string) {
+  const url = new URL(value);
+  const path =
+    url.pathname.length > 48
+      ? `${url.pathname.slice(0, 45)}\u2026`
+      : url.pathname;
+  return `${url.hostname.replace(/^www\./i, '')}${path === '/' ? '' : path}`;
+}
+---
+
+<section class="ep-sec" aria-labelledby="sources-h" data-enter>
+  <h2 class="h-sec rise" id="sources-h">
+    <span class="soft">All {sources.length} sources,</span>
+    {sources[0]?.primary ? 'primary first' : 'in order'}
+  </h2>
+  <ol class="sources">
+    {sources.map((source) => (
+      <li id={`src-${source.id}`}>
+        <span class="sid">{source.id}</span>
+        <span>
+          <a href={source.url} rel="noopener noreferrer">
+            {source.title}
+          </a>
+          <span class="u">{readableUrl(source.url)}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>

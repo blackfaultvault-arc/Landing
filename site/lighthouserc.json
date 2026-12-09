@@ -2,7 +2,13 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/method/", "/about/", "/links/"],
+      "url": [
+        "/",
+        "/method/",
+        "/about/",
+        "/links/",
+        "/videos/ep006-heartbleed/"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--headless=new --disable-gpu --no-sandbox"

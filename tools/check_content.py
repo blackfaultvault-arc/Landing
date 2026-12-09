@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Reject local paths and internal evidence markers in publishable text."""
+"""Check publishable source text and web-card evidence without requiring a build."""
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 TEXT_SUFFIXES = {
     ".astro", ".ts", ".js", ".mjs", ".json", ".md", ".mdx", ".html",
@@ -14,6 +16,67 @@ TEXT_SUFFIXES = {
 WINDOWS_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:(?:\\|/)[^\s\"'<>]*")
 POSIX_USER_PATH = re.compile(r"(?<![A-Za-z0-9])/(?:Users|home)/[^\s\"'<>]*")
 PRIVATE_MARKER = re.compile(r"raw_evidence", re.IGNORECASE)
+
+
+def _walk(value: object):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from _walk(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _walk(item)
+    elif isinstance(value, str):
+        yield value
+
+
+def _check_card(data: object) -> list[tuple[int, str]]:
+    if not isinstance(data, dict):
+        return [(1, "web_card must be a JSON object")]
+    findings: list[tuple[int, str]] = []
+    sources = data.get("sources", [])
+    source_ids = {item.get("id") for item in sources if isinstance(item, dict)}
+    claim_groups = [("hook", [data.get("hook", {})]), ("facts", data.get("facts", [])), ("hypotheses", data.get("hypotheses", []))]
+    for group, items in claim_groups:
+        if not isinstance(items, list):
+            continue
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                continue
+            label = group if group == "hook" else f"{group}[{index}]"
+            for source_id in item.get("sources", []):
+                if source_id not in source_ids:
+                    findings.append((1, f"R-src: {label} cites missing source {source_id}"))
+            evidence = item.get("evidence", [])
+            if not evidence:
+                findings.append((1, f"R-evid: {label} has no evidence"))
+                continue
+            statuses = [entry.get("status") for entry in evidence if isinstance(entry, dict)]
+            if group in {"hook", "facts"}:
+                if any(status in {"CONTRADICHA", "PENDIENTE"} for status in statuses):
+                    findings.append((1, f"R-evid: {label} contains contradicted or pending evidence"))
+                elif not any(
+                    entry.get("status") == "VERIFICADA"
+                    or (entry.get("status") == "PARCIAL" and entry.get("in_description") is True)
+                    for entry in evidence if isinstance(entry, dict)
+                ):
+                    findings.append((1, f"R-evid: {label} needs VERIFICADA or PARCIAL in the published description"))
+            elif "CONTRADICHA" in statuses:
+                findings.append((1, f"R-evid: {label} contains contradicted evidence"))
+    for source in sources if isinstance(sources, list) else []:
+        if not isinstance(source, dict):
+            continue
+        for key in ("url", "archive_url"):
+            value = source.get(key)
+            if isinstance(value, str) and urlparse(value).scheme.lower() == "http":
+                findings.append((1, f"R-https: {key} must use https"))
+    for text in _walk(data):
+        if WINDOWS_PATH.search(text):
+            findings.append((1, "absolute Windows path"))
+        if POSIX_USER_PATH.search(text):
+            findings.append((1, "absolute user path"))
+        if PRIVATE_MARKER.search(text):
+            findings.append((1, "raw_evidence marker"))
+    return findings
 
 
 def scan_file(path: Path) -> list[tuple[int, str]]:
@@ -29,29 +92,13 @@ def scan_file(path: Path) -> list[tuple[int, str]]:
             findings.append((number, "absolute user path"))
         if PRIVATE_MARKER.search(line):
             findings.append((number, "raw_evidence marker"))
-    if path.suffix.lower() == ".json" and "site/src/content" in path.as_posix():
-        import json
-
+    if path.name == "web_card.json" and "site/src/content/videos" in path.as_posix():
         try:
             data = json.loads(content)
         except json.JSONDecodeError:
             return findings
-        findings.extend(_check_cxx(data, 1))
+        findings.extend(_check_card(data))
     return findings
-
-
-def _check_cxx(value: object, line: int) -> list[tuple[int, str]]:
-    result: list[tuple[int, str]] = []
-    if isinstance(value, dict):
-        for key, item in value.items():
-            if str(key).startswith("C") and isinstance(item, dict) and "status" in item:
-                if item["status"] != "VERIFICADA":
-                    result.append((line, f"{key} status is not VERIFICADA"))
-            result.extend(_check_cxx(item, line))
-    elif isinstance(value, list):
-        for item in value:
-            result.extend(_check_cxx(item, line))
-    return result
 
 
 def collect(paths: list[Path]) -> list[Path]:
@@ -61,9 +108,11 @@ def collect(paths: list[Path]) -> list[Path]:
             continue
         candidates = [root] if root.is_file() else root.rglob("*")
         for item in candidates:
+            normalized = item.as_posix()
             if (
                 item.is_file()
                 and "node_modules" not in item.parts
+                and "site/tests/fixtures" not in normalized
                 and _is_text_file(item)
             ):
                 files.append(item)

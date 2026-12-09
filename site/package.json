@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "test:fixtures": "node scripts/test-fixtures.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "prettier --write src tests astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
-    "format:check": "prettier --check src tests astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
+    "format": "prettier --write src tests scripts astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
+    "format:check": "prettier --check src tests scripts astro.config.mjs tsconfig.json package.json playwright.config.ts lighthouserc.json",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun"
   },

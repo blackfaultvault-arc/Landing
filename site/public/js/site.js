@@ -332,11 +332,19 @@ $$('.cites a').forEach((a) => a.addEventListener('click', (e) => {
   list.dimTimer = setTimeout(() => list.classList.remove('proof'), 2600);
 }));
 
-// Player: the real site loads the YouTube embed only after this click (privacy-enhanced mode).
-$$('[data-play]').forEach((b) => {
-  b.addEventListener('click', () => {
-    b.querySelector('.play').textContent = 'Prototype: the video loads here after the click';
-  });
+// Create the privacy-enhanced YouTube frame only after an explicit play click.
+$$('[data-play]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const videoId = button.getAttribute('data-play');
+    if (!videoId) return;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`;
+    frame.title = button.getAttribute('aria-label') || 'BlackFault video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.replaceWith(frame);
+  }, { once: true });
 });
 
 // Never leave content hidden: after 4 s, anything already on screen or above it is shown,

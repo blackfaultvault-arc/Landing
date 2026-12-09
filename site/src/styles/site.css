@@ -817,7 +817,9 @@ footer.close {
 
 /* ---------- episode file (ficha) ---------- */
 .ep-hero {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto auto;
+  margin-top: var(--gap);
 }
 .ep-title {
   grid-column: 1 / 8;
@@ -854,7 +856,8 @@ footer.close {
   justify-content: space-between;
 }
 .ep-fig .fig {
-  font-size: clamp(5rem, 11vw, 10rem);
+  font-size: clamp(3rem, 5vw, 5rem);
+  white-space: nowrap;
 }
 .ep-fig p {
   margin: 0;
@@ -944,6 +947,15 @@ footer.close {
 }
 .facts-board .w4 {
   grid-column: span 4;
+}
+.facts-board .w4 {
+  grid-column: span 4;
+}
+.facts-board .w6 {
+  grid-column: span 6;
+}
+.facts-board .w8 {
+  grid-column: span 8;
 }
 .facts-board .w8 {
   grid-column: span 8;
@@ -2745,4 +2757,295 @@ html {
 }
 .lk--primary {
   font-size: 1.3rem;
+}
+
+/* Episode source file */
+.episode-page {
+  padding-bottom: var(--section);
+}
+.ep-title {
+  grid-column: 1 / 9;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ep-title h1 {
+  margin: 18px 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: var(--step-xs);
+  color: var(--color-muted);
+}
+.summary {
+  max-width: 76ch;
+  margin: 24px 0 0;
+}
+.ep-fig {
+  grid-column: 9 / 13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ep-fig p {
+  margin: 0;
+  font-size: var(--step-m);
+  line-height: 1.3;
+}
+.player {
+  grid-column: 1 / 9;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.player button {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.player img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.player .play,
+.video-coming {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  padding: 14px 22px;
+}
+.video-coming {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.chapters {
+  grid-column: 9 / 13;
+}
+.chapters h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  margin: 0 0 14px;
+  line-height: 1;
+}
+.chapters ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chapters li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.97rem;
+  line-height: 1.35;
+}
+.chapters li a {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.chapters time {
+  font-family: var(--font-brand);
+  font-size: var(--step-xs);
+  color: var(--color-primary);
+  padding-top: 2px;
+}
+.chapters li.h {
+  color: var(--color-unconfirmed);
+}
+.stats {
+  margin-top: var(--gap);
+}
+.stats .tile {
+  grid-column: span 3;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px var(--pad);
+}
+.stat-n {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4vw, 3.8rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-k {
+  font-weight: 500;
+  color: var(--color-source);
+}
+.stats .unc {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  outline: 3px dashed var(--color-source);
+  outline-offset: -3px;
+}
+.stats .unc .stat-n {
+  color: var(--color-unconfirmed);
+}
+.ep-sec {
+  padding: 0 var(--margin);
+}
+.facts-board {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: 48px;
+}
+.facts-board .tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+  grid-column: span 4;
+}
+.facts-board .tile p.claim {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.facts-board .tile.ok {
+  box-shadow:
+    inset 4px 0 0 var(--color-primary),
+    var(--edge);
+}
+.facts-board .tile.hypo {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: 3px dashed var(--color-source);
+  grid-column: span 8;
+}
+.cites {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cites a {
+  font-family: var(--font-brand);
+  font-size: var(--step-xs);
+  text-decoration: none;
+  background: var(--color-tile-3);
+  color: var(--color-fg);
+  padding: 6px 10px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.sources {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 32px;
+}
+.sources li {
+  break-inside: avoid;
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  background: var(--color-tile);
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  scroll-margin-top: 24px;
+}
+.sources li:target,
+.sources li.hit {
+  background: var(--color-tile-3);
+  box-shadow:
+    inset 4px 0 0 var(--color-primary),
+    var(--edge);
+}
+.sources .sid {
+  font-family: var(--font-brand);
+  font-size: var(--step-xs);
+  color: var(--color-primary);
+  padding-top: 3px;
+}
+.sources a {
+  overflow-wrap: anywhere;
+}
+.sources .u {
+  display: block;
+  font-family: var(--font-brand);
+  font-size: 0.8125rem;
+  color: var(--color-source);
+  overflow-wrap: anywhere;
+}
+.sources.proof li:not(.hit) {
+  opacity: 0.38;
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 40px;
+}
+.notes .tile {
+  grid-column: span 4;
+}
+.notes p {
+  margin: 0;
+}
+.credits-line {
+  margin: var(--section) 0 0;
+  color: var(--color-muted);
+  font-size: var(--step-xs);
+}
+@media (max-width: 1024px) {
+  .stats .tile {
+    grid-column: span 6;
+  }
+  .facts-board .tile.hypo {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 720px) {
+  .ep-title,
+  .ep-fig,
+  .player,
+  .chapters {
+    grid-column: 1 / -1;
+  }
+  .ep-title {
+    min-height: 0;
+  }
+  .stats .tile {
+    grid-column: span 6;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .facts-board .tile,
+  .facts-board .tile.hypo,
+  .notes .tile {
+    grid-column: span 12;
+  }
+  .sources {
+    columns: 1;
+  }
 }

@@ -1,8 +1,18 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from check_content import collect, scan_file
+
+
+def valid_card():
+    return {
+        "hook": {"sources": ["S01"], "evidence": [{"claim": "C01", "status": "VERIFICADA"}]},
+        "facts": [{"sources": ["S01"], "evidence": [{"claim": "C01", "status": "VERIFICADA"}]}],
+        "hypotheses": [],
+        "sources": [{"id": "S01", "url": "https://example.test"}],
+    }
 
 
 class ContentCheckTests(unittest.TestCase):
@@ -11,6 +21,13 @@ class ContentCheckTests(unittest.TestCase):
             path = Path(directory) / f"sample{suffix}"
             path.write_text(text, encoding="utf-8")
             return scan_file(path)
+
+    def scan_card(self, card):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "site/src/content/videos/demo/web_card.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(card), encoding="utf-8")
+            return [reason for _, reason in scan_file(path)]
 
     def test_windows_backslash_path_is_rejected(self):
         self.assertTrue(self.scan_text("Found C:" + chr(92) + "Users" + chr(92) + "someone" + chr(92) + "file.txt"))
@@ -52,6 +69,21 @@ class ContentCheckTests(unittest.TestCase):
             path.write_text("#!/bin/sh\n" + "echo C:" + chr(92) + "private" + chr(92) + "file\n", encoding="utf-8")
             self.assertIn(path, collect([Path(directory)]))
             self.assertTrue(scan_file(path))
+
+    def test_parcial_requires_published_description(self):
+        card = valid_card()
+        card["facts"][0]["evidence"] = [{"claim": "C01", "status": "PARCIAL"}]
+        self.assertTrue(any("R-evid" in reason for reason in self.scan_card(card)))
+
+    def test_http_source_is_rejected(self):
+        card = valid_card()
+        card["sources"][0]["url"] = "http://example.test"
+        self.assertTrue(any("R-https" in reason for reason in self.scan_card(card)))
+
+    def test_missing_source_citation_is_rejected(self):
+        card = valid_card()
+        card["facts"][0]["sources"] = ["S99"]
+        self.assertTrue(any("R-src" in reason for reason in self.scan_card(card)))
 
 
 if __name__ == "__main__":

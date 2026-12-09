@@ -4,6 +4,8 @@ import LinkTile from '../components/LinkTile.astro';
 import { SITE } from '../data/preview';
 import { EPISODE_IMAGES } from '../data/images';
 import { Picture } from 'astro:assets';
+import { getPublishedVideoPath } from '../data/videos';
+const latestPath = await getPublishedVideoPath();
 ---
 
 <Base
@@ -30,7 +32,7 @@ import { Picture } from 'astro:assets';
       className="lk--primary"
       sample={!SITE.youtubeUrl}
     />
-    <a class="lk lk--latest rise" href="/#latest">
+    <a class="lk lk--latest rise" href={latestPath}>
       <Picture
         class="vt-ep006"
         src={EPISODE_IMAGES['ep006.jpg']}

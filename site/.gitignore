@@ -1,3 +1,4 @@
 .lighthouseci/
+dist-fixtures/
 test-results/
 playwright-report/

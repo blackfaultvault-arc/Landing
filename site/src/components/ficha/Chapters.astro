@@ -1,0 +1,40 @@
+---
+import type { VideoEntry } from '../../data/videos';
+
+type Props = { video: VideoEntry['data'] };
+const { video }: Props = Astro.props;
+const secondsAt = (value: string) => {
+  const [minutes, seconds] = value.split(':').map(Number);
+  return minutes * 60 + seconds;
+};
+---
+
+<div class="tile chapters rise">
+  <h2>Chapters</h2>
+  <ol>
+    {video.chapters.map((chapter) => (
+      <li
+        class={
+          video.open_from && secondsAt(chapter.t) >= secondsAt(video.open_from)
+            ? 'h'
+            : undefined
+        }
+      >
+        {video.youtube_id ? (
+          <a
+            href={`https://www.youtube.com/watch?v=${video.youtube_id}&t=${secondsAt(chapter.t)}s`}
+            rel="noopener noreferrer"
+          >
+            <time>{chapter.t}</time>
+            {chapter.title}
+          </a>
+        ) : (
+          <>
+            <time>{chapter.t}</time>
+            {chapter.title}
+          </>
+        )}
+      </li>
+    ))}
+  </ol>
+</div>

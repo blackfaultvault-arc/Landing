@@ -1,5 +1,7 @@
 ---
 import { MOSAIC_FACTS } from '../data/preview';
+import { getPublishedVideoPath } from '../data/videos';
+const latestPath = await getPublishedVideoPath();
 const bySlot = new Map(MOSAIC_FACTS.map((fact) => [fact.slot, fact]));
 const deskSlots = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
@@ -17,7 +19,7 @@ const phoneSlots = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
       return fact?.action ? (
         <a
           class:list={['tile', 'c', 'rise', 'tile--primary', 'mosaic-link']}
-          href="/#latest"
+          href={latestPath}
         >
           <span class="go">{fact.action}</span>
           <span aria-hidden="true" class="go">
@@ -59,7 +61,7 @@ const phoneSlots = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   <div class="mosaic-facts phone">
     {MOSAIC_FACTS.map((fact) =>
       fact.action ? (
-        <a class="tile c tile--primary rise mosaic-link" href="/#latest">
+        <a class="tile c tile--primary rise mosaic-link" href={latestPath}>
           <span class="go">{fact.action}</span>
           <span aria-hidden="true" class="go">
             &#8594;

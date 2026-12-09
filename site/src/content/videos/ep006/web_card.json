@@ -1,0 +1,253 @@
+{
+  "id": "EP006",
+  "slug": "ep006-heartbleed",
+  "kind": "episode",
+  "published": true,
+  "title": "A Few Bytes In, Up to 64 KB Out: The Missing Check Behind Heartbleed",
+  "title_confirmed": false,
+  "headline": "The missing check behind Heartbleed",
+  "short_title": "Heartbleed",
+  "topic": "OpenSSL · CVE-2014-0160",
+  "date": null,
+  "youtube_id": null,
+  "duration": "7:24",
+  "sources_checked": "2026-11-16",
+  "summary": "A server receives a message just a few bytes long, and answers with up to 64 kilobytes of its own memory. That was Heartbleed (CVE-2014-0160): a missing bounds check in OpenSSL's heartbeat feature, shipped on March 14, 2012 and fixed on April 7, 2014.",
+  "hook": {
+    "prefix": "Up to",
+    "value": "64 KB",
+    "text": "of a server's memory, per heartbeat, sent back to a request a few bytes long.",
+    "sources": ["S01", "S05"],
+    "evidence": [
+      { "claim": "C03", "status": "VERIFICADA" },
+      { "claim": "C04", "status": "VERIFICADA" }
+    ]
+  },
+  "chapters": [
+    { "t": "0:00", "title": "A few bytes in, up to 64 kilobytes out" },
+    { "t": "0:41", "title": "OpenSSL and the heartbeat" },
+    { "t": "1:31", "title": "The echo that believed the number" },
+    { "t": "2:08", "title": "The fix: a handful of lines" },
+    { "t": "2:45", "title": "Where it came from: December 31, 2011" },
+    { "t": "3:29", "title": "Two teams find it" },
+    { "t": "3:48", "title": "April 7, 2014: going public" },
+    { "t": "4:05", "title": "Could someone steal a private key?" },
+    { "t": "4:28", "title": "How many sites were exposed?" },
+    { "t": "4:59", "title": "Confirmed damage and certificates" },
+    { "t": "5:37", "title": "Who was looking after OpenSSL?" },
+    { "t": "6:18", "title": "Hypotheses (unconfirmed)" },
+    { "t": "6:53", "title": "Thanks for watching (and meet Lucky)" }
+  ],
+  "open_from": "6:18",
+  "facts": [
+    {
+      "text": "A missing bounds check in OpenSSL's heartbeat feature let a message a few bytes long get back up to 64 kilobytes of memory.",
+      "sources": ["S01", "S05"],
+      "evidence": [
+        { "claim": "C03", "status": "VERIFICADA" },
+        { "claim": "C04", "status": "VERIFICADA" }
+      ]
+    },
+    {
+      "text": "Shipped on March 14, 2012, with OpenSSL 1.0.1. Fixed on April 7, 2014, with OpenSSL 1.0.1g.",
+      "sources": ["S11", "S01"],
+      "evidence": [
+        { "claim": "C11", "status": "VERIFICADA" },
+        { "claim": "C02", "status": "VERIFICADA" }
+      ]
+    },
+    {
+      "text": "The fix was a handful of lines: check the declared length against what actually arrived, and silently discard the message if it doesn't fit.",
+      "sources": ["S04"],
+      "evidence": [{ "claim": "C09", "status": "VERIFICADA" }]
+    },
+    {
+      "text": "Between 24% and 55% of HTTPS sites in the Alexa Top 1 Million were vulnerable at disclosure, and at least 44 of the top 100.",
+      "sources": ["S10"],
+      "evidence": [
+        { "claim": "C20", "status": "VERIFICADA" },
+        { "claim": "C21", "status": "VERIFICADA" }
+      ]
+    },
+    {
+      "text": "Netcraft's 17.5% counts sites with the heartbeat enabled, not sites confirmed vulnerable.",
+      "sources": ["S08"],
+      "evidence": [{ "claim": "C22", "status": "VERIFICADA" }]
+    },
+    {
+      "text": "In Canada, about 900 taxpayers were affected, per the Privacy Commissioner. The CRA spoke of social insurance numbers, in a statement reproduced by the press.",
+      "sources": ["S09", "S09b"],
+      "evidence": [
+        { "claim": "C25", "status": "PARCIAL", "in_description": true }
+      ]
+    },
+    {
+      "text": "After Heartbleed, the Linux Foundation brought together companies such as Amazon, Cisco, Google, Facebook and Microsoft to fund critical open-source projects. Ars Technica reported at least $3.9 million over three years, with OpenSSL as the first project.",
+      "sources": ["S13", "S14"],
+      "evidence": [
+        { "claim": "C28", "status": "VERIFICADA" },
+        { "claim": "C29", "status": "PARCIAL", "in_description": true }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Was Heartbleed used before April 7, 2014? Bloomberg reported, citing unnamed sources, that the NSA knew and used it. The ODNI denied it. The academic study found no attempts before disclosure on four networks, but couldn't watch every network.",
+      "sources": ["S16", "S10"],
+      "evidence": [
+        { "claim": "C30", "status": "PARCIAL", "in_description": true },
+        { "claim": "C23", "status": "VERIFICADA" }
+      ]
+    }
+  ],
+  "notes": [
+    "\"Up to 64 kilobytes\" is per heartbeat, not a total.",
+    "The echo and the notebook in the video are metaphors.",
+    "Explanatory level only: no exploit code, request format or tools."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "OpenSSL Security Advisory: TLS heartbeat read overrun (CVE-2014-0160)",
+      "publisher": "OpenSSL",
+      "date": "2014-04-07",
+      "url": "https://www.openssl.org/news/secadv/20140407.txt",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "RFC 6520: TLS and DTLS Heartbeat Extension",
+      "publisher": "RFC Editor",
+      "date": "2012-02",
+      "url": "https://www.rfc-editor.org/rfc/rfc6520",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "Commit 4817504d: Support for TLS/DTLS heartbeats",
+      "publisher": "OpenSSL on GitHub",
+      "date": "2011-12-31",
+      "url": "https://github.com/openssl/openssl/commit/4817504d069b4c5082161b02a22116ad75f822b1",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "Commit 96db9023: Add heartbeat extension bounds check",
+      "publisher": "OpenSSL on GitHub",
+      "date": "2014-04-06",
+      "url": "https://github.com/openssl/openssl/commit/96db9023b881d7cd9f379b0c154650d6c108e9a3",
+      "primary": true
+    },
+    {
+      "id": "S05",
+      "title": "The Heartbleed Bug",
+      "publisher": "Codenomicon / Synopsys",
+      "date": "2014-04-07",
+      "url": "https://heartbleed.com/",
+      "primary": true
+    },
+    {
+      "id": "S06",
+      "title": "CVE-2014-0160",
+      "publisher": "NIST National Vulnerability Database",
+      "date": "2014-04-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+      "primary": true
+    },
+    {
+      "id": "S07",
+      "title": "The Results of the CloudFlare Challenge",
+      "publisher": "Cloudflare",
+      "date": "2014-04-11",
+      "url": "https://blog.cloudflare.com/the-results-of-the-cloudflare-challenge/",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "Half a million widely trusted websites vulnerable to Heartbleed bug",
+      "publisher": "Netcraft",
+      "date": "2014-04-07",
+      "url": "https://www.netcraft.com/blog/half-a-million-widely-trusted-websites-vulnerable-to-heartbleed-bug",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "Statement from the Interim Privacy Commissioner of Canada regarding Heartbleed",
+      "publisher": "Government of Canada",
+      "date": "2014-04-14",
+      "url": "https://www.canada.ca/en/news/archive/2014/04/statement-from-interim-privacy-commissioner-canada-regarding-heartbleed.html",
+      "primary": true
+    },
+    {
+      "id": "S09b",
+      "title": "Coverage of the CRA statement on social insurance numbers",
+      "publisher": "CTV News",
+      "date": "2014-04-14",
+      "url": "https://www.ctvnews.ca/canada/cra-says-900-social-insurance-numbers-taken-in-heartbleed-exploit-1.1774708",
+      "primary": false
+    },
+    {
+      "id": "S10",
+      "title": "The Matter of Heartbleed (IMC 2014)",
+      "publisher": "Durumeric et al.",
+      "date": "2014-11",
+      "url": "https://jhalderm.com/pub/papers/heartbleed-imc14.pdf",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "OpenSSL release timeline",
+      "publisher": "OpenSSL",
+      "date": null,
+      "url": "https://mirror.openssl-library.org/news/timeline/",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "Of Money, Responsibility, and Pride (archived)",
+      "publisher": "Steve Marquess",
+      "date": "2014-04-12",
+      "url": "https://web.archive.org/web/20140415221341/http://veridicalsystems.com/blog/of-money-responsibility-and-pride/",
+      "primary": true
+    },
+    {
+      "id": "S13",
+      "title": "Never let a good crisis go to waste: the Core Infrastructure Initiative",
+      "publisher": "Linux Foundation",
+      "date": "2014-04-29",
+      "url": "https://www.linuxfoundation.org/blog/blog/never-let-a-good-crisis-go-to-waste-core-infrastructure-initiative",
+      "primary": true
+    },
+    {
+      "id": "S14",
+      "title": "Coverage of the Core Infrastructure Initiative funding",
+      "publisher": "Ars Technica",
+      "date": "2014-04-24",
+      "url": "https://arstechnica.com/information-technology/2014/04/tech-giants-chastened-by-heartbleed-finally-agree-to-fund-openssl/",
+      "primary": false
+    },
+    {
+      "id": "S15",
+      "title": "Coverage of the Robin Seggelmann interview with the Sydney Morning Herald",
+      "publisher": "The Register",
+      "date": "2014-04-11",
+      "url": "https://www.theregister.com/2014/04/11/openssl_heartbleed_robin_seggelmann/",
+      "primary": false
+    },
+    {
+      "id": "S16",
+      "title": "ODNI statement on the Bloomberg story (archived)",
+      "publisher": "Office of the Director of National Intelligence",
+      "date": "2014-04-11",
+      "url": "https://web.archive.org/web/2014/https://icontherecord.tumblr.com/post/82416436703/statement-on-bloomberg-news-story-that-nsa-knew",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0: \"Lightless Dawn\", \"The Lift\", \"Ossuary 5 - Rest\" and \"Local Forecast - Elevator\".",
+    "Sound effects: CC0 (Freesound).",
+    "OpenSSL code excerpts: OpenSSL/SSLeay license."
+  ],
+  "thumbnail": "./thumb.jpg",
+  "related": []
+}

@@ -1,0 +1,55 @@
+---
+import Unconfirmed from '../Unconfirmed.astro';
+import type { VideoEntry } from '../../data/videos';
+
+type Props = { video: VideoEntry['data'] };
+const { video }: Props = Astro.props;
+const sourceHref = (id: string) => `#src-${id}`;
+const widths = [8, 4, 4, 4, 4, 6, 6];
+---
+
+<section class="ep-sec" aria-labelledby="facts-h" data-enter>
+  <h2 class="h-sec rise" id="facts-h">
+    <span class="soft">What the sources</span>show, claim by claim
+  </h2>
+  <div class="board facts-board">
+    {video.facts.map((fact, index) => (
+      <div
+        class:list={[
+          'tile',
+          'ok',
+          `w${widths[index % widths.length]}`,
+          [2, 4, 5].includes(index) ? 'tile--2' : undefined,
+          'rise',
+        ]}
+      >
+        <p class="claim">{fact.text}</p>
+        <div class="cites">
+          {fact.sources.map((id) => (
+            <a href={sourceHref(id)}>{id}</a>
+          ))}
+        </div>
+      </div>
+    ))}
+    {video.hypotheses.map((hypothesis) => (
+      <div class="tile hypo w8 rise">
+        <Unconfirmed>
+          <p class="claim">{hypothesis.text}</p>
+        </Unconfirmed>
+        <div class="cites">
+          {hypothesis.sources.map((id) => (
+            <a href={sourceHref(id)}>{id}</a>
+          ))}
+        </div>
+      </div>
+    ))}
+    {video.open_from && (
+      <div class="tile tile--2 w4 rise">
+        <p class="claim">
+          From {video.open_from} on, the video covers an open question.
+          Everything before it is backed by the sources below.
+        </p>
+      </div>
+    )}
+  </div>
+</section>

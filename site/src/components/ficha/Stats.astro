@@ -1,0 +1,28 @@
+---
+import type { VideoEntry } from '../../data/videos';
+
+type Props = { video: VideoEntry['data'] };
+const { video }: Props = Astro.props;
+const stats = [
+  { number: video.chapters.length, label: 'chapters' },
+  {
+    number: video.sources.length,
+    label: `sources${video.sources[0]?.primary ? ', primary first' : ''}`,
+  },
+  { number: video.facts.length, label: 'claims checked' },
+  {
+    number: video.hypotheses.length,
+    label: 'question left open',
+    className: 'unc',
+  },
+];
+---
+
+<div class="board stats" data-enter>
+  {stats.map((stat) => (
+    <div class:list={['tile rise', stat.className]}>
+      <span class="stat-n">{stat.number}</span>{' '}
+      <span class="stat-k">{stat.label}</span>
+    </div>
+  ))}
+</div>

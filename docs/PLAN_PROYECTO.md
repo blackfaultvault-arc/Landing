@@ -361,6 +361,13 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - DoD: [ ] ficha de EP007 publicada con el vídeo · [ ] control de contenido en verde · [x] skills y `AGENTS.md` del canal actualizados.
 - **Estado (09-12-2026): en curso.** Skills y `AGENTS.md` del canal actualizados. Desviación: la ficha se valida con `tools/validate_card.py` (nuevo), porque `check_content.py` no comprueba el esquema ni la compilación. Se cierra cuando EP007 salga con su ficha. La portada sale de las fichas (probado simulando EP007 y un short nuevo): publicar un vídeo no exige tocar código.
 
+### Ciclo por vídeo (recurrente, desde la fase 7)
+
+Se repite con cada episodio y cada short independiente, sin aprobar una fase nueva; solo el push necesita autorización. En el flujo del canal son F8 y F9.
+
+1. **F8 Ficha:** `06_publish/web_card.json` redactada, auditada y validada con `tools/validate_card.py` antes de publicar el vídeo.
+2. **F9 Web en línea:** con el enlace del vídeo ya público, la ficha y la miniatura se añaden a `site/src/content/videos/`; comprobaciones del runbook, push autorizado y revisión en el dominio. Portada, índice, `/links`, RSS y sitemap se actualizan solos.
+
 ### Fase 8 (diferida): artículos desde transcripciones
 
 - Cada episodio como artículo legible, a partir de `script_en.md` y `subtitles_en.srt`, revisado para lectura (no transcripción literal), con las fuentes enlazadas en el texto. Se planifica en detalle cuando se apruebe.

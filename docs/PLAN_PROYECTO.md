@@ -341,7 +341,7 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 
 ### Fase 6: Go-live (riesgo alto: cambia DNS público)
 
-- **Estado (09-12-2026): desplegada, pendiente de aprobación.** `blackfault.com` conectado a Pages, HTTPS forzado y Cloudflare Web Analytics activa (autorizado por el creador). Verificado: auditoría de código aprobada con observaciones (`docs/audits/fase6-codigo.md`), securityheaders A+, Lighthouse en producción 98–100, DNSSEC activo. Pendiente: prueba de rollback, prueba real de correo y `/links` en un móvil real.
+- **Estado: aprobada por el creador (09-12-2026).** `blackfault.com` conectado a Pages, HTTPS forzado y Cloudflare Web Analytics activa (autorizado por el creador). Verificado: auditoría de código aprobada con observaciones (`docs/audits/fase6-codigo.md`), securityheaders A+, Lighthouse en producción 98–100, DNSSEC activo. Prueba de rollback superada en producción. Correo entrante a `contact@` y `/links` en móvil comprobados. Pendiente fuera de la fase: envío como `contact@` desde Gmail.
 
 - Objetivo: el sitio en el dominio, seguro y medido.
 - Dependencias: fases 0 y 5.
@@ -349,7 +349,7 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Criterios: checklist del §13 completo; auditoría de Antigravity (`--kind code`) de cabeceras, CSP y ausencia de rastreadores.
 - Pruebas: securityheaders.com ≥ A; Lighthouse en producción; prueba de rollback en vista previa.
 - Reversión: desconectar el dominio de Pages o rollback de despliegue.
-- DoD: [ ] en línea y probado · [ ] cabeceras y auditoría aprobadas · [ ] runbook y CHANGELOG.
+- DoD: [x] en línea y probado · [x] cabeceras y auditoría aprobadas · [x] runbook y CHANGELOG.
 - Después (lo hace el creador): cambiar las bios de redes a `/links`; añadir «Sources: blackfault.xxx/epNNN» en las descripciones nuevas (y, si quiere, en las antiguas).
 
 ### Fase 7: Integración en el flujo del canal

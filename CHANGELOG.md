@@ -1,0 +1,22 @@
+# Changelog
+
+## 2026-12-09 (phase 6, go-live)
+
+- `/privacy` page, linked from the footer.
+- Indexing on `blackfault.com` only: `robots.txt` allows crawling and lists the sitemap; `pages.dev` URLs send `X-Robots-Tag: noindex`.
+- Open Graph and Twitter tags on every page, with 1200×630 images.
+- CSP allows Cloudflare Web Analytics (script and beacon endpoint only).
+- Faster video cards: the thumbnail loads first and the page no longer shifts.
+- `docs/RUNBOOK.md`: deploy, rollback and incidents.
+
+## 2026-12-09 (phase 5)
+
+- Source cards for the whole published catalogue: EP001–EP006 and Short 01–04.
+- `/videos/` index, RSS feed and sitemap.
+- Real social links; header action points to the latest episode.
+
+## 2026-12-09 (phases 2–4)
+
+- Astro site on Cloudflare Pages: home, `/links`, `/about`, `/method` and 404.
+- Strict CSP, no inline styles or scripts; content schema checked at build time.
+- First source card (EP006, Heartbleed) and the card template.

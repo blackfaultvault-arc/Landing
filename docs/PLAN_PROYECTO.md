@@ -239,6 +239,7 @@ LandingBlackfault/
 > Los textos legales de este plan son borradores técnicos. No se declara cumplimiento normativo sin la revisión de un profesional jurídico.
 
 - **Aviso legal y privacidad:** página `/privacy` breve: qué no se recoge (sin cookies, sin formularios), qué mide Cloudflare Web Analytics (visitas agregadas, sin identificar a nadie), qué hace YouTube al reproducir el vídeo y el correo de contacto. Si el creador está en España, valorar con revisión humana si aplica el aviso legal de la LSSI (datos identificativos del titular) y cómo cumplirlo sin exponer su domicilio.
+- **Decisión sobre el aviso legal (creador, 09-12-2026):** se lanza solo con `/privacy` y el correo de contacto, sin aviso legal ni datos del titular, porque el canal aún no está monetizado. **Condición:** antes de activar la monetización en YouTube (o cualquier ingreso en la web), consultar con una gestoría si la LSSI obliga a un aviso con nombre, NIF y domicilio, y qué dirección se puede usar.
 - **Derechos:** miniaturas, textos y escenas son obra propia; capturas de fuentes de terceros **no** se suben a la web en la versión 1 (solo enlaces). Las atribuciones de música CC BY se repiten en la ficha.
 - **Checklist de salida:** fichas auditadas, cabeceras A o superior, Lighthouse ≥ 90, enlaces verificados, `/links` probado en móvil, DNS con DNSSEC, correo con SPF/DKIM/DMARC en `pass`, runbook escrito.
 

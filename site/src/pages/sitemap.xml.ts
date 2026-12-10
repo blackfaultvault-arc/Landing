@@ -2,7 +2,14 @@ import type { APIRoute } from 'astro';
 import { getPublishedVideos } from '../data/videos';
 import { escapeXml } from '../data/xml';
 
-const staticPaths = ['/', '/method/', '/about/', '/links/', '/videos/'];
+const staticPaths = [
+  '/',
+  '/method/',
+  '/about/',
+  '/links/',
+  '/privacy/',
+  '/videos/',
+];
 
 export const GET: APIRoute = async ({ site }) => {
   const staticEntries = staticPaths.map(

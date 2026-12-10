@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test';
 
+test('EP006 preloads its fonts and eagerly loads the player thumbnail', async ({
+  page,
+}) => {
+  await page.goto('/videos/ep006-heartbleed/');
+
+  await expect(page.locator('.player img')).toHaveAttribute('loading', 'eager');
+  await expect(page.locator('.player img')).toHaveAttribute(
+    'fetchpriority',
+    'high',
+  );
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(2);
+});
+
 test('EP006 source file presents the curated card and citation links', async ({
   page,
 }) => {

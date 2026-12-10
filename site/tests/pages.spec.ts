@@ -6,6 +6,7 @@ const pages = [
   '/method/',
   '/about/',
   '/links/',
+  '/privacy/',
   '/videos/',
   '/videos/ep001-xz-backdoor/',
   '/videos/ep002-php2shell/',
@@ -54,6 +55,119 @@ test('navigation opens pages and marks the active header destination', async ({
   await navigation.getByRole('link', { name: 'Links', exact: true }).click();
   await expect(page).toHaveURL(/\/links\/?$/);
   await expect(page.locator('main h1')).toHaveCount(1);
+  await page.goto('/method/');
+  await page
+    .locator('footer')
+    .getByRole('link', { name: 'Privacy', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/privacy\/?$/);
+  await expect(page.locator('main h1')).toHaveText('Privacy');
+});
+
+test('privacy tiles fit and headings stay fully visible', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/privacy/');
+  const tiles = page.locator('.privacy-card');
+  await expect(tiles).toHaveCount(6);
+
+  const headings = page.locator('.privacy-card-title');
+  const opacity = await headings.evaluateAll((items) =>
+    items.map((item) => Number.parseFloat(getComputedStyle(item).opacity)),
+  );
+  expect(opacity, `${testInfo.project.name}: privacy heading opacity`).toEqual(
+    Array(6).fill(1),
+  );
+
+  if (testInfo.project.name === 'desktop') {
+    const measurements = await tiles.evaluateAll((items) =>
+      items.map((tile) => {
+        const heading = tile.querySelector('h2');
+        return {
+          tileWidth: tile.clientWidth,
+          headingScrollWidth: heading?.scrollWidth ?? 0,
+          headingClientWidth: heading?.clientWidth ?? 0,
+        };
+      }),
+    );
+    expect(measurements.every(({ tileWidth }) => tileWidth >= 400)).toBe(true);
+    expect(
+      measurements.every(
+        ({ headingScrollWidth, headingClientWidth }) =>
+          headingScrollWidth <= headingClientWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
+test('only the 404 page is marked noindex and all pages have canonical OG metadata', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const sitemapResponse = await page.request.get(
+    new URL('/sitemap.xml', page.url()).href,
+  );
+  expect(sitemapResponse.status()).toBe(200);
+  const sitemap = (await sitemapResponse.text()).matchAll(
+    /<loc>https:\/\/blackfault\.com([^<]+)<\/loc>/g,
+  );
+  const sitemapPaths = [...sitemap].map(([, path]) => path);
+
+  for (const path of [...new Set([...sitemapPaths, '/does-not-exist'])]) {
+    await page.goto(path);
+    const canonical = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute('href');
+    const robots = page.locator('meta[name="robots"]');
+    const ogImage = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute('content');
+    const ogUrl = await page
+      .locator('meta[property="og:url"]')
+      .getAttribute('content');
+
+    expect(canonical, path).toBeTruthy();
+    expect(ogUrl, path).toBe(canonical);
+    expect(ogImage, path).toMatch(/^https:\/\/blackfault\.com\//);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+      'content',
+      'BlackFault',
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      /\S/,
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute('content', /\S/);
+    await expect(
+      page.locator('meta[property="og:image:width"]'),
+    ).toHaveAttribute('content', '1200');
+    await expect(
+      page.locator('meta[property="og:image:height"]'),
+    ).toHaveAttribute('content', '630');
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+      'content',
+      /\S/,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      'content',
+      'summary_large_image',
+    );
+    const expectedType =
+      path.startsWith('/videos/') && path !== '/videos/'
+        ? 'video.other'
+        : 'website';
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
+      'content',
+      expectedType,
+    );
+    if (path === '/does-not-exist') {
+      await expect(robots).toHaveAttribute('content', 'noindex');
+    } else {
+      await expect(robots).toHaveCount(0);
+    }
+  }
 });
 
 test('episode tabs support arrow-key selection and update the visible panel', async ({

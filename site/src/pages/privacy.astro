@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Privacy — BlackFault"
+  description="What this site collects, what it doesn't, and who to contact."
+>
+  <Header />
+  <main id="main" class="content-page privacy-page" data-enter>
+    <h1 class="h-sec rise">Privacy</h1>
+    <p class="page-intro rise">
+      Short version: this site sets no cookies, has no accounts and no forms,
+      and doesn't track you across sites.
+    </p>
+    <div class="privacy-grid">
+      <section class="tile privacy-card" aria-labelledby="privacy-doesnt-h">
+        <h2 class="privacy-card-title" id="privacy-doesnt-h">
+          What this site doesn't do
+        </h2>
+        <ul class="rules-list">
+          <li>No cookies, no local storage, no accounts, no forms.</li>
+          <li>
+            No advertising, no tracking pixels and no third-party scripts beyond
+            the ones named below.
+          </li>
+        </ul>
+      </section>
+      <section class="tile privacy-card" aria-labelledby="privacy-visits-h">
+        <h2 class="privacy-card-title" id="privacy-visits-h">
+          Visit counts
+        </h2>
+        <p>
+          We use Cloudflare Web Analytics to count visits in aggregate: pages
+          viewed, referring sites, country and device type. Cloudflare says it
+          doesn't use cookies or local storage for this, and we can't identify
+          individual visitors from it.
+        </p>
+      </section>
+      <section class="tile privacy-card" aria-labelledby="privacy-hosting-h">
+        <h2 class="privacy-card-title" id="privacy-hosting-h">
+          Hosting
+        </h2>
+        <p>
+          The site is served by Cloudflare. Like any web host, Cloudflare
+          processes technical data such as your IP address to deliver the pages
+          and protect the site from abuse.
+        </p>
+      </section>
+      <section class="tile privacy-card" aria-labelledby="privacy-youtube-h">
+        <h2 class="privacy-card-title" id="privacy-youtube-h">
+          YouTube videos
+        </h2>
+        <p>
+          Videos don't load until you press play. Then the player loads from{' '}
+          <code>youtube-nocookie.com</code>, and YouTube's own privacy policy
+          applies to what happens inside it.
+        </p>
+      </section>
+      <section class="tile privacy-card" aria-labelledby="privacy-sources-h">
+        <h2 class="privacy-card-title" id="privacy-sources-h">
+          Links to sources
+        </h2>
+        <p>
+          Each video file links to its sources on other sites. Those sites have
+          their own privacy policies.
+        </p>
+      </section>
+      <section class="tile privacy-card" aria-labelledby="privacy-contact-h">
+        <h2 class="privacy-card-title" id="privacy-contact-h">
+          Contact
+        </h2>
+        <p>
+          If you email{' '}
+          <a href="mailto:contact@blackfault.com">contact@blackfault.com</a>, we
+          use your message and address only to reply. Questions about this page
+          go to the same address.
+        </p>
+      </section>
+    </div>
+    <p class="privacy-updated">Last updated: December 9, 2026.</p>
+  </main>
+  <Footer />
+</Base>

@@ -9,6 +9,18 @@ import Stats from '../../components/ficha/Stats.astro';
 import Claims from '../../components/ficha/Claims.astro';
 import SourceList from '../../components/ficha/SourceList.astro';
 import { displayId, type VideoEntry } from '../../data/videos';
+import type { ImageMetadata } from 'astro';
+import barlowCondensed800Url from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import barlow700Url from '@fontsource/barlow/files/barlow-latin-700-normal.woff2?url';
+
+const shortOgImages = import.meta.glob<ImageMetadata>(
+  '../../content/videos/*/og.jpg',
+  { eager: true, import: 'default' },
+);
+const videoCards = import.meta.glob<{ slug: string }>(
+  '../../content/videos/*/web_card.json',
+  { eager: true, import: 'default' },
+);
 
 export async function getStaticPaths() {
   const videos = await getCollection('videos', ({ data }) => data.published);
@@ -27,11 +39,26 @@ const checkedDate = new Date(
   year: 'numeric',
   timeZone: 'UTC',
 });
+const cardPath = Object.entries(videoCards).find(
+  ([, card]) => card.slug === video.data.slug,
+)?.[0];
+const shortOgPath = cardPath?.replace(/web_card\.json$/, 'og.jpg');
+const shortOgImage = shortOgPath ? shortOgImages[shortOgPath] : undefined;
+const ogImage =
+  video.data.kind === 'short' ? shortOgImage : video.data.thumbnail;
+const ogImageAlt =
+  video.data.kind === 'short' && !shortOgImage
+    ? 'BlackFault banner'
+    : `Thumbnail for ${video.data.short_title}`;
 ---
 
 <Base
   title={`${video.data.short_title} — BlackFault`}
   description={video.data.summary}
+  ogType="video.other"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  preloadFont={[barlowCondensed800Url, barlow700Url]}
 >
   <Header current="videos" videoId={video.data.id} />
   <main id="main" class="episode-page">

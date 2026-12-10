@@ -22,6 +22,8 @@ npm run check
 
 Set `YOUTUBE_CHANNEL_URL` from `.env.example` to override the channel link. Instagram and TikTok links use the confirmed channel accounts in the site configuration.
 
+Pages on `blackfault.com` are indexable. The `*.pages.dev` preview and deployment URLs send `X-Robots-Tag: noindex`; `robots.txt` advertises the canonical sitemap.
+
 Run `python tools/check_content.py` to check source content and any existing build, or `python tools/check_content.py --dist site/dist` to scan compiled HTML and XML for local paths and private evidence markers. Enable the local commit hook with `git config core.hooksPath .githooks`.
 
 ## Adding a video

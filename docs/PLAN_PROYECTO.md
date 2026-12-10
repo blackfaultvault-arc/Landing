@@ -341,6 +341,8 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 
 ### Fase 6: Go-live (riesgo alto: cambia DNS público)
 
+- **Estado (09-12-2026): desplegada, pendiente de aprobación.** `blackfault.com` conectado a Pages, HTTPS forzado y Cloudflare Web Analytics activa (autorizado por el creador). Verificado: auditoría de código aprobada con observaciones (`docs/audits/fase6-codigo.md`), securityheaders A+, Lighthouse en producción 98–100, DNSSEC activo. Pendiente: prueba de rollback, prueba real de correo y `/links` en un móvil real.
+
 - Objetivo: el sitio en el dominio, seguro y medido.
 - Dependencias: fases 0 y 5.
 - Entregables: dominio conectado a Pages, `_headers`, `/privacy`, OG por página, Cloudflare Web Analytics activado (sin cookies; la CSP permite solo su script y su endpoint), `docs/RUNBOOK.md`.

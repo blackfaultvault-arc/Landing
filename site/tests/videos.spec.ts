@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { episodeCards, shortCards } from './cards';
 
 test('video index lists published episodes newest first and links their cards', async ({
   page,
@@ -8,12 +9,8 @@ test('video index lists published episodes newest first and links their cards', 
   const ids = await page
     .locator('main > .list > .bands > .band .id')
     .allTextContents();
-  expect(ids).toEqual(['EP006', 'EP005', 'EP004', 'EP003', 'EP002', 'EP001']);
-  for (const slug of [
-    'ep006-heartbleed',
-    'ep002-php2shell',
-    'ep001-xz-backdoor',
-  ]) {
+  expect(ids).toEqual(episodeCards.map(({ id }) => id));
+  for (const { slug } of episodeCards) {
     await expect(
       page.locator(`a[href="/videos/${slug}/"]`).first(),
     ).toHaveCount(1);
@@ -21,18 +18,14 @@ test('video index lists published episodes newest first and links their cards', 
   await expect(
     page.locator('header.top nav a[aria-current="page"]'),
   ).toHaveText('Videos');
-  await expect(page.locator('.video-shorts .id')).toHaveText([
-    'Short 04',
-    'Short 03',
-    'Short 02',
-    'Short 01',
-  ]);
-  await expect(page.locator('.video-shorts .t')).toHaveText([
-    'Therac-25',
-    'Knight Capital',
-    'Patriot, Dhahran',
-    'Year 2038',
-  ]);
+  await expect(page.locator('.video-shorts .id')).toHaveText(
+    shortCards.map(
+      ({ short_number }) => `Short ${String(short_number).padStart(2, '0')}`,
+    ),
+  );
+  await expect(page.locator('.video-shorts .t')).toHaveText(
+    shortCards.map(({ short_title }) => short_title),
+  );
 });
 
 test('EP001 and EP002 pages show their published evidence counts', async ({
@@ -75,12 +68,8 @@ test('published episode bands on the homepage open their source cards', async ({
   page,
 }) => {
   await page.goto('/');
-  for (const [id, slug] of [
-    ['EP001', 'ep001-xz-backdoor'],
-    ['EP002', 'ep002-php2shell'],
-    ['EP006', 'ep006-heartbleed'],
-  ]) {
-    const band = page.locator('.band').filter({ hasText: id });
+  for (const { id, slug } of episodeCards) {
+    const band = page.locator('#panel-ep .band').filter({ hasText: id });
     await expect(band.locator('.t')).toHaveAttribute(
       'href',
       `/videos/${slug}/`,

@@ -254,9 +254,6 @@ section {
   background-size: 600% 400%;
   overflow: hidden;
 }
-.mosaic .m {
-  background-image: url('/img/ep006.jpg');
-}
 .mosaic .m-r1c1 {
   background-position: 0% 0%;
 }
@@ -1884,14 +1881,14 @@ a.tile--primary::before {
   }
 }
 
-/* ---- view transitions between pages: the Heartbleed image travels ---- */
+/* ---- view transitions between pages: the latest episode image travels ---- */
 @view-transition {
   navigation: auto;
 }
-.vt-ep006 {
-  view-transition-name: ep006;
+.vt-latest {
+  view-transition-name: latest-thumb;
 }
-::view-transition-group(ep006) {
+::view-transition-group(latest-thumb) {
   animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

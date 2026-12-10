@@ -7,6 +7,8 @@ const reduce = false;
 const root = document.documentElement;
 root.classList.add('js', 'motion');
 if (calm) root.classList.add('calm');
+const latestStylesheet = document.querySelector('[data-latest-css]');
+if (latestStylesheet) latestStylesheet.media = 'all';
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

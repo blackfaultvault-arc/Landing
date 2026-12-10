@@ -1,23 +1,16 @@
 ---
-import { EPISODES, SHORTS } from '../data/preview';
-import { EPISODE_IMAGES } from '../data/images';
 import { Picture } from 'astro:assets';
 import {
   displayId,
-  getPublishedVideoPath,
-  getPublishedVideos,
+  getHookDisplayData,
+  getPublishedEpisodesNewestFirst,
+  getPublishedShortsNewestFirst,
 } from '../data/videos';
-const latestPath = await getPublishedVideoPath();
-const publishedVideos = await getPublishedVideos();
-const publishedPaths = new Map(
-  publishedVideos.map((video) => [
-    video.data.id,
-    `/videos/${video.data.slug}/`,
-  ]),
-);
-const publishedById = new Map(
-  publishedVideos.map((video) => [video.data.id, video.data]),
-);
+
+const episodes = await getPublishedEpisodesNewestFirst();
+const shorts = await getPublishedShortsNewestFirst();
+const episodeCount = episodes.length;
+const shortCount = shorts.length;
 ---
 
 <section id="videos" class="list" aria-labelledby="videos-h" data-enter>
@@ -39,7 +32,9 @@ const publishedById = new Map(
         aria-selected="true"
       >
         <span class="n">Episodes</span>
-        <span class="k">6 long-form files</span>
+        <span class="k">
+          {episodeCount} {episodeCount === 1 ? 'file' : 'files'}
+        </span>
       </button>
       <button
         role="tab"
@@ -49,65 +44,59 @@ const publishedById = new Map(
         tabindex="-1"
       >
         <span class="n">Shorts</span>
-        <span class="k">6 short cases</span>
+        <span class="k">
+          {shortCount} {shortCount === 1 ? 'short' : 'shorts'}
+        </span>
       </button>
     </div>
     <div>
       <div class="panel" id="panel-ep" role="tabpanel" aria-labelledby="tab-ep">
         <ol class="bands">
-          {EPISODES.map((episode, index) => (
-            <li class="band rise">
-              <Picture
-                src={EPISODE_IMAGES[episode.image]}
-                width="1280"
-                height="720"
-                alt=""
-                widths={[480, 960, 1280]}
-                sizes="(max-width: 720px) 72px, (max-width: 1024px) 92px, 112px"
-                formats={['avif', 'webp']}
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="id">
-                {displayId({ id: episode.id, kind: 'episode' })}
-              </span>
-              <div>
-                <a
-                  class="t"
-                  href={
-                    publishedPaths.get(episode.id) ??
-                    (index === 0 ? latestPath : '#')
-                  }
-                  data-sample={
-                    publishedPaths.has(episode.id) || index === 0
-                      ? undefined
-                      : true
-                  }
-                >
-                  {episode.title}
-                </a>
-                <span class="d">{episode.topic}</span>
-              </div>
-              <button
-                class="trace"
-                aria-controls={`tr-${episode.id.toLowerCase()}`}
-                aria-expanded="false"
-                aria-label={`Trace ${episode.figure}`}
-              >
-                {episode.figure}
-              </button>
-              <div class="trace-out" id={`tr-${episode.id.toLowerCase()}`}>
-                <p class="src">
-                  {episode.traceText}
-                  <br />
-                  source ·{' '}
-                  <a href={episode.sourceUrl} rel="noopener noreferrer">
-                    {episode.traceSourceLabel}
+          {episodes.map((episode) => {
+            const hook = getHookDisplayData(episode.data);
+            return (
+              <li class="band rise">
+                <Picture
+                  src={episode.data.thumbnail}
+                  widths={[480, 960, 1280]}
+                  sizes="(max-width: 720px) 72px, (max-width: 1024px) 92px, 112px"
+                  formats={['avif', 'webp']}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="id">{episode.data.id}</span>
+                <div>
+                  <a class="t" href={`/videos/${episode.data.slug}/`}>
+                    {episode.data.title}
                   </a>
-                </p>
-              </div>
-            </li>
-          ))}
+                  <span class="d">{episode.data.topic}</span>
+                </div>
+                <button
+                  class="trace"
+                  aria-controls={`tr-${episode.data.id.toLowerCase()}`}
+                  aria-expanded="false"
+                  aria-label={`Trace ${hook.value}`}
+                >
+                  {hook.value}
+                </button>
+                <div
+                  class="trace-out"
+                  id={`tr-${episode.data.id.toLowerCase()}`}
+                >
+                  <p class="src">
+                    {hook.prefix && `${hook.prefix} `}
+                    {hook.value} {hook.text}
+                    <br />
+                    source ·{' '}
+                    <a href={hook.sourceUrl} rel="noopener noreferrer">
+                      {hook.sourceLabel}
+                    </a>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </div>
       <div
@@ -118,21 +107,40 @@ const publishedById = new Map(
         hidden
       >
         <ol class="bands">
-          {SHORTS.map((short) => (
-            <li class="band rise" data-sample>
-              <span></span>
-              <span class="id">
-                {publishedById.get(short.id)
-                  ? displayId(publishedById.get(short.id)!)
-                  : 'Short'}
-              </span>
-              <div>
-                <span class="t">{short.title}</span>
-                <span class="d">{short.note}</span>
-              </div>
-              <span></span>
-            </li>
-          ))}
+          {shorts.map((short) => {
+            const hook = getHookDisplayData(short.data);
+            return (
+              <li class="band rise">
+                <span></span>
+                <span class="id">{displayId(short.data)}</span>
+                <div>
+                  <a class="t" href={`/videos/${short.data.slug}/`}>
+                    {short.data.title}
+                  </a>
+                  <span class="d">{short.data.topic}</span>
+                </div>
+                <button
+                  class="trace"
+                  aria-controls={`tr-${short.data.id.toLowerCase()}`}
+                  aria-expanded="false"
+                  aria-label={`Trace ${hook.value}`}
+                >
+                  {hook.value}
+                </button>
+                <div class="trace-out" id={`tr-${short.data.id.toLowerCase()}`}>
+                  <p class="src">
+                    {hook.prefix && `${hook.prefix} `}
+                    {hook.value} {hook.text}
+                    <br />
+                    source ·{' '}
+                    <a href={hook.sourceUrl} rel="noopener noreferrer">
+                      {hook.sourceLabel}
+                    </a>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </div>

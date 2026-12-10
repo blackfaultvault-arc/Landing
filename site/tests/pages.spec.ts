@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { episodeCards, latestEpisode, shortCards } from './cards';
 
 const pages = [
   '/',
@@ -18,12 +19,47 @@ test('every hero carousel image exists in the build', async ({ page }) => {
   const sources = await page
     .locator('[data-image-src]')
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-image-src')));
-  expect(sources.length).toBeGreaterThan(1);
+  expect(sources.length).toBe(Math.min(episodeCards.length, 6));
   for (const source of sources) {
     const response = await page.request.get(source!);
     expect(response.status(), source!).toBe(200);
     expect(response.headers()['content-type']).toContain('image/');
   }
+});
+
+test('latest mosaic stylesheet points to a built JPEG thumbnail', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const cssResponse = await page.request.get('/latest.css');
+  expect(cssResponse.status()).toBe(200);
+  expect(cssResponse.headers()['content-type']).toContain('text/css');
+  const imagePath = (await cssResponse.text()).match(
+    /url\(["']?([^"')]+)["']?\)/,
+  )?.[1];
+  expect(imagePath).toBeTruthy();
+  const imageResponse = await page.request.get(imagePath!);
+  expect(imageResponse.status()).toBe(200);
+  expect(imageResponse.headers()['content-type']).toContain('image/');
+});
+
+test('homepage links every published episode and short and reports its episode count', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const card of [...episodeCards, ...shortCards]) {
+    await expect(
+      page.locator(
+        `#panel-${card.kind === 'episode' ? 'ep' : 'si'} a[href="/videos/${card.slug}/"]`,
+      ),
+    ).toHaveCount(1);
+  }
+  await expect(page.locator('.name-meta')).toContainText(
+    `${episodeCards.length} ${episodeCards.length === 1 ? 'episode' : 'episodes'}`,
+  );
+  await expect(page.locator('#tab-ep .k')).toContainText(
+    String(episodeCards.length),
+  );
 });
 
 test('site pages expose their expected document structure', async ({
@@ -203,11 +239,14 @@ test('episode trace opens with the list copy and tracer controls work', async ({
   page,
 }) => {
   await page.goto('/');
-  const trace = page.locator('.trace[aria-controls="tr-ep006"]');
+  const latest = latestEpisode;
+  const trace = page.locator(
+    `.trace[aria-controls="tr-${latest.id.toLowerCase()}"]`,
+  );
   await trace.click();
   await expect(trace).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#tr-ep006')).toContainText(
-    'Up to 64 kilobytes of server memory per heartbeat, not a total.',
+  await expect(page.locator(`#tr-${latest.id.toLowerCase()}`)).toContainText(
+    latest.hook.text,
   );
   const tracerSource = page.locator('.tr-src');
   await expect(tracerSource).not.toContainText('Â');
@@ -217,8 +256,13 @@ test('episode trace opens with the list copy and tracer controls work', async ({
   await pause.click();
   await expect(pause).toHaveAttribute('aria-pressed', 'true');
   await expect(pause).toHaveText('Play');
-  await page.getByRole('button', { name: /EP004, Log4Shell/ }).click();
-  await expect(page.locator('.tr-fig')).toContainText('10/10');
+  const nextEpisode = episodeCards[1] ?? latest;
+  await page
+    .getByRole('button', {
+      name: new RegExp(`${nextEpisode.id}, ${nextEpisode.short_title}`),
+    })
+    .click();
+  await expect(page.locator('.tr-fig')).toContainText(nextEpisode.hook.value);
   await expect(tracerSource).not.toContainText('Â');
   await expect(tracerSource).toHaveText(/^source ·/);
 });

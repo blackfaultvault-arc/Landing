@@ -3,8 +3,10 @@ import { getPublishedVideos } from '../data/videos';
 import { escapeXml, publishedVideoTitle } from '../data/xml';
 
 export const GET: APIRoute = async ({ site }) => {
-  const videos = (await getPublishedVideos()).sort((left, right) =>
-    (right.data.date ?? '').localeCompare(left.data.date ?? ''),
+  const videos = (await getPublishedVideos()).sort(
+    (left, right) =>
+      (right.data.date ?? '').localeCompare(left.data.date ?? '') ||
+      right.data.id.localeCompare(left.data.id),
   );
   const items = videos.map(({ data }) => {
     const url = new URL(`/videos/${data.slug}/`, site!).href;

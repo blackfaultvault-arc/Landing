@@ -6,15 +6,11 @@ import { Picture } from 'astro:assets';
 import {
   displayId,
   getPublishedEpisodesNewestFirst,
-  getPublishedVideos,
+  getPublishedShortsNewestFirst,
 } from '../../data/videos';
 
 const episodes = await getPublishedEpisodesNewestFirst();
-const shorts = (await getPublishedVideos())
-  .filter(({ data }) => data.kind === 'short')
-  .sort((left, right) =>
-    (right.data.date ?? '').localeCompare(left.data.date ?? ''),
-  );
+const shorts = await getPublishedShortsNewestFirst();
 const readableDate = (value: string | null) =>
   value
     ? new Date(`${value}T00:00:00Z`).toLocaleDateString('en-US', {

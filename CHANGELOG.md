@@ -2,6 +2,8 @@
 
 ## 2026-12-09 (phase 7)
 
+- The home page and the links page read everything from the video cards: no code changes per video.
+- Fixed the home Shorts tab, which showed published files as «in preparation».
 - `tools/validate_card.py` checks a video card before its video is public.
 - `check_content.py` now checks every `web_card.json` it scans and fails on missing paths.
 

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { episodeCards, latestEpisode } from './cards';
 
 test('EP006 preloads its fonts and eagerly loads the player thumbnail', async ({
   page,
@@ -63,45 +64,46 @@ test('EP006 source file presents the curated card and citation links', async ({
   ).toBe(true);
 });
 
-test('homepage latest links open the EP006 source file', async ({ page }) => {
+test('homepage latest links open the newest published episode file', async ({
+  page,
+}) => {
+  const latestPath = `/videos/${latestEpisode.slug}/`;
   await page.goto('/');
   await expect(page.locator('header.top .act')).toHaveAttribute(
     'href',
-    '/videos/ep006-heartbleed/',
+    latestPath,
   );
   await expect(page.locator('header.top .act')).toHaveText(
-    'Latest: Heartbleed',
+    `Latest: ${latestEpisode.short_title}`,
   );
   await expect(page.locator('.mosaic-link').first()).toHaveAttribute(
     'href',
-    '/videos/ep006-heartbleed/',
+    latestPath,
   );
-  const heartbleedFile = page.getByRole('link', {
-    name: 'Open the Heartbleed file',
+  const latestFile = page.getByRole('link', {
+    name: `Open the ${latestEpisode.short_title} file`,
   });
-  await expect(heartbleedFile).toHaveAttribute(
-    'href',
-    '/videos/ep006-heartbleed/',
-  );
+  await expect(latestFile).toHaveAttribute('href', latestPath);
 });
 
 test('latest action changes only on the latest episode page', async ({
   page,
 }) => {
-  await page.goto('/videos/ep006-heartbleed/');
+  await page.goto(`/videos/${latestEpisode.slug}/`);
   await expect(page.locator('header.top .act')).toHaveText('Watch on YouTube');
   await expect(page.locator('header.top .act')).toHaveAttribute(
     'href',
-    'https://www.youtube.com/watch?v=_T3taSYrRUc',
+    `https://www.youtube.com/watch?v=${latestEpisode.youtube_id}`,
   );
 
-  await page.goto('/videos/ep001-xz-backdoor/');
+  const olderEpisode = episodeCards.at(-1)!;
+  await page.goto(`/videos/${olderEpisode.slug}/`);
   await expect(page.locator('header.top .act')).toHaveText(
-    'Latest: Heartbleed',
+    `Latest: ${latestEpisode.short_title}`,
   );
   await expect(page.locator('header.top .act')).toHaveAttribute(
     'href',
-    '/videos/ep006-heartbleed/',
+    `/videos/${latestEpisode.slug}/`,
   );
 });
 

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import LinkTile from '../components/LinkTile.astro';
-import { SITE } from '../data/preview';
+import { SITE } from '../data/site';
 import { Picture } from 'astro:assets';
 import { getLatestPublishedEpisode } from '../data/videos';
 
@@ -35,7 +35,7 @@ const latestPath = latest ? `/videos/${latest.data.slug}/` : '/videos/';
     {latest && (
       <a class="lk lk--latest rise" href={latestPath}>
         <Picture
-          class="vt-ep006"
+          class="vt-latest"
           src={latest.data.thumbnail}
           widths={[480, 960, 1280]}
           sizes="132px"

@@ -13,6 +13,19 @@ const pages = [
   '/videos/ep006-heartbleed/',
 ];
 
+test('every hero carousel image exists in the build', async ({ page }) => {
+  await page.goto('/');
+  const sources = await page
+    .locator('[data-image-src]')
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-image-src')));
+  expect(sources.length).toBeGreaterThan(1);
+  for (const source of sources) {
+    const response = await page.request.get(source!);
+    expect(response.status(), source!).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/');
+  }
+});
+
 test('site pages expose their expected document structure', async ({
   page,
 }) => {

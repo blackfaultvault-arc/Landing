@@ -1,10 +1,20 @@
 ---
 import { EPISODES, SITE } from '../data/preview';
 import { EPISODE_IMAGES } from '../data/images';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { getPublishedVideoPath } from '../data/videos';
 const latest = EPISODES[0];
 const latestPath = await getPublishedVideoPath();
+// Astro drops unprocessed originals from the build, so the carousel needs its own files.
+const carouselImages = await Promise.all(
+  EPISODES.map((episode) =>
+    getImage({
+      src: EPISODE_IMAGES[episode.image],
+      width: 1280,
+      format: 'webp',
+    }),
+  ),
+);
 ---
 
 <div class="board hero" data-enter>
@@ -56,7 +66,7 @@ const latestPath = await getPublishedVideoPath();
               data-source-url={episode.sourceUrl}
               data-episode-id={episode.id}
               data-episode-name={episode.tracerLabel}
-              data-image-src={EPISODE_IMAGES[episode.image].src}
+              data-image-src={carouselImages[index].src}
               aria-pressed={index === 0 ? 'true' : 'false'}
               aria-label={`${episode.id.slice(-3)}: ${episode.id}, ${episode.tracerLabel}`}
             >

@@ -7,6 +7,7 @@
 - Open Graph and Twitter tags on every page, with 1200×630 images.
 - CSP allows Cloudflare Web Analytics (script and beacon endpoint only).
 - Faster video cards: the thumbnail loads first and the page no longer shifts.
+- Fixed the home carousel: its thumbnails were missing from the build.
 - `docs/RUNBOOK.md`: deploy, rollback and incidents.
 
 ## 2026-12-09 (phase 5)

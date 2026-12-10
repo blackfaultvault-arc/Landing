@@ -83,7 +83,9 @@ def _check_card(data: object) -> list[tuple[int, str]]:
 def scan_file(path: Path) -> list[tuple[int, str]]:
     try:
         content = path.read_text(encoding="utf-8")
-    except (OSError, UnicodeError):
+    except UnicodeError:
+        return [(1, "invalid UTF-8 in web_card.json" if path.name == "web_card.json" else "invalid UTF-8")]
+    except OSError:
         return []
     findings: list[tuple[int, str]] = []
     for number, line in enumerate(content.splitlines(), start=1):
@@ -93,10 +95,11 @@ def scan_file(path: Path) -> list[tuple[int, str]]:
             findings.append((number, "absolute user path"))
         if PRIVATE_MARKER.search(line):
             findings.append((number, "raw_evidence marker"))
-    if path.name == "web_card.json" and "site/src/content/videos" in path.as_posix():
+    if path.name == "web_card.json":
         try:
             data = json.loads(content)
         except json.JSONDecodeError:
+            findings.append((1, "invalid JSON in web_card.json"))
             return findings
         findings.extend(_check_card(data))
     return findings
@@ -143,6 +146,11 @@ def main(args: list[str] | None = None) -> int:
         roots.append(options.dist)
     if not roots:
         roots = [Path("site/src"), Path("site/dist")]
+    elif any(not root.exists() for root in roots):
+        for root in roots:
+            if not root.exists():
+                print(f"{root}: path does not exist", file=sys.stderr)
+        return 1
     files = collect(roots)
     findings = [(path, line, reason) for path in files for line, reason in scan_file(path)]
     if findings:

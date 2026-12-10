@@ -39,3 +39,7 @@ Informe literal del auditor (gemini-4-neon-medium), sin enlaces ni rutas locales
     - *Impacto*: Menor; no impide operar el runbook.
     - *Corrección recomendada*: Precisar "on every push or PR to `main`" e incluir `npm audit` en el resumen de la CI.
 ============================
+
+## Nota del orquestador (09-12-2026)
+
+La observación media sobre `AGENTS.md` no aplica: está en `.gitignore` y no forma parte del repositorio público.

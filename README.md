@@ -31,6 +31,7 @@ Run `python tools/check_content.py` to check source content and any existing bui
 1. Run `python tools/export_card.py <episode-folder> -o site/src/content/videos/<slug>/web_card.json` to create a draft from the episode's `06_publish/title.md`, `description.md`, and `chapters.txt`.
 2. Curate `facts`, `hypotheses`, `notes`, and `hook` against `sources.md`. Every claim needs its `Cxx` evidence; accepted evidence is `VERIFICADA`, or `PARCIAL` when the claim appears in the published description.
 3. Copy the episode thumbnail to the card folder as `thumb.jpg`.
+   Before the video is public, keep the draft in the episode folder and check it with `python -X utf8 tools/validate_card.py <web_card.json> --thumb <image>`. It applies the same rules as the site, builds the page in a temporary folder and leaves nothing behind.
 4. Run `python tools/check_content.py`, `python tools/check_links.py`, `npm run build`, and `npm run test:fixtures` from the appropriate project directories.
 5. Set `published: true` when the card is ready to appear on the site.
 

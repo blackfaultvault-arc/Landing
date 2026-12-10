@@ -85,6 +85,26 @@ class ContentCheckTests(unittest.TestCase):
         card["facts"][0]["sources"] = ["S99"]
         self.assertTrue(any("R-src" in reason for reason in self.scan_card(card)))
 
+    def test_card_rules_apply_outside_site_tree(self):
+        card = valid_card()
+        card["facts"][0]["evidence"] = [{"claim": "C01", "status": "PENDIENTE"}]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "episode" / "06_publish" / "web_card.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(card), encoding="utf-8")
+            self.assertTrue(any("R-evid" in reason for _, reason in scan_file(path)))
+
+    def test_invalid_card_json_is_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "web_card.json"
+            path.write_text("{broken", encoding="utf-8")
+            self.assertTrue(any("invalid JSON" in reason for _, reason in scan_file(path)))
+
+    def test_missing_explicit_path_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing"
+            self.assertEqual(main([str(missing)]), 1)
+
     def test_dist_option_scans_compiled_html_and_xml(self):
         with tempfile.TemporaryDirectory() as directory:
             dist = Path(directory) / "dist"

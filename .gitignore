@@ -12,6 +12,7 @@ dist/
 site/node_modules/
 site/dist/
 site/.astro/
+site/src/content/videos/zz-draft-check/
 
 # Environment and secrets
 .env

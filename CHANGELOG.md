@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 (phase 7)
+
+- `tools/validate_card.py` checks a video card before its video is public.
+- `check_content.py` now checks every `web_card.json` it scans and fails on missing paths.
+
 ## 2026-12-09 (phase 6, go-live)
 
 - `/privacy` page, linked from the footer.

@@ -358,7 +358,8 @@ Estado: fase 0 **en curso**; fases 1–10 **pendientes de aprobación**, cada un
 - Dependencias: fase 6. **Toca otro proyecto** (`youtube/.claude/skills/bf-auditoria-final` y `bf-short-independiente`): requiere aprobación aparte.
 - Entregables: paso nuevo en esas skills: «redactar `06_publish/web_card.json` y validarlo con `check_content.py`»; Antigravity lo incluye en su auditoría final.
 - Criterios: el siguiente episodio (EP007) sale con su ficha el día de publicación.
-- DoD: [ ] ficha de EP007 publicada con el vídeo · [ ] control de contenido en verde · [ ] skills y `AGENTS.md` del canal actualizados.
+- DoD: [ ] ficha de EP007 publicada con el vídeo · [ ] control de contenido en verde · [x] skills y `AGENTS.md` del canal actualizados.
+- **Estado (09-12-2026): en curso.** Skills y `AGENTS.md` del canal actualizados. Desviación: la ficha se valida con `tools/validate_card.py` (nuevo), porque `check_content.py` no comprueba el esquema ni la compilación. Se cierra cuando EP007 salga con su ficha. Pendiente de decidir: la portada no se actualiza sola con cada episodio.
 
 ### Fase 8 (diferida): artículos desde transcripciones
 

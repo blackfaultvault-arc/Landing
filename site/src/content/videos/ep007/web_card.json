@@ -1,0 +1,470 @@
+{
+  "id": "EP007",
+  "slug": "ep007-stuxnet",
+  "kind": "episode",
+  "published": true,
+  "title": "Stuxnet Told a 63,000 RPM Rotor to Spin at 84,600",
+  "title_confirmed": true,
+  "short_title": "Stuxnet",
+  "topic": "Siemens PLCs · Natanz · 2010",
+  "date": "2026-12-18",
+  "youtube_id": "87x29yTsBxk",
+  "duration": "7:57",
+  "sources_checked": "2026-12-17",
+  "summary": "A rotor that normally spins at 63,000 revolutions a minute is ordered to 84,600, from code hidden inside its own controller. That was Stuxnet: a worm that crossed from Windows PCs to Siemens PLCs, and whose real damage at Natanz is still debated. This video follows the public record: what the code ordered, how it was found, and what anyone can actually prove.",
+  "hook": {
+    "value": "84,600",
+    "text": "revolutions a minute: the speed Stuxnet's code ordered for a rotor that normally spins at 63,000 (Langner's figures).",
+    "sources": [
+      "S03",
+      "S01"
+    ],
+    "evidence": [
+      {
+        "claim": "C01",
+        "status": "VERIFICADA"
+      },
+      {
+        "claim": "C02",
+        "status": "VERIFICADA"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "63,000 RPM, ordered to 84,600"
+    },
+    {
+      "t": "0:35",
+      "title": "PLCs and offline Windows PCs"
+    },
+    {
+      "t": "0:54",
+      "title": "A USB stick and four unpatched flaws"
+    },
+    {
+      "t": "1:46",
+      "title": "One very particular lock"
+    },
+    {
+      "t": "2:15",
+      "title": "The orders: up, then down"
+    },
+    {
+      "t": "2:59",
+      "title": "How it surfaced: a customer in Iran"
+    },
+    {
+      "t": "3:33",
+      "title": "About 100,000 infections, and the trail"
+    },
+    {
+      "t": "4:15",
+      "title": "The famous replay: a misconception"
+    },
+    {
+      "t": "4:49",
+      "title": "An older relative: Stuxnet 0.5"
+    },
+    {
+      "t": "5:14",
+      "title": "What was seen at Natanz?"
+    },
+    {
+      "t": "5:53",
+      "title": "Patches and an end date"
+    },
+    {
+      "t": "6:11",
+      "title": "Hypotheses (unconfirmed)"
+    },
+    {
+      "t": "7:04",
+      "title": "What we know"
+    },
+    {
+      "t": "7:27",
+      "title": "Thanks for watching (and meet Lucky)"
+    }
+  ],
+  "open_from": "6:11",
+  "facts": [
+    {
+      "text": "Stuxnet reprogrammed Siemens PLCs and hid the change from the operators; Symantec called it \"the first ever PLC rootkit\".",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C08",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "It exploited four unpatched Windows flaws. Microsoft fixed them between August 2 and December 14, 2010 (MS10-046, MS10-061, MS10-073, MS10-092).",
+      "sources": [
+        "S01",
+        "S07",
+        "S11"
+      ],
+      "evidence": [
+        {
+          "claim": "C10",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C11",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Its drivers were signed with certificates from Realtek and JMicron; VeriSign revoked them in July 2010.",
+      "sources": [
+        "S01",
+        "S12"
+      ],
+      "evidence": [
+        {
+          "claim": "C15",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The speed routine needed an S7-315 controller and at least 33 frequency converters from Vacon or Fararo Paya. It watched about thirteen days of normal operation, ordered 1,410 Hz for fifteen minutes and, about 27 days later, 2 Hz.",
+      "sources": [
+        "S01",
+        "S03"
+      ],
+      "evidence": [
+        {
+          "claim": "C07",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C04",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C02",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C03",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "An order isn't a result: the Institute for Science and International Security estimated about 1,324 to 1,381 Hz after fifteen minutes, depending on the starting speed.",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "evidence": [
+        {
+          "claim": "C05",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "VirusBlokAda, in Belarus, reported it on June 17, 2010, after a customer in Iran saw computers crashing and rebooting.",
+      "sources": [
+        "S01",
+        "S08",
+        "S14"
+      ],
+      "evidence": [
+        {
+          "claim": "C16",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C17",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "By September 29, 2010, Symantec counted about 100,000 infected computers among those that could reach its control servers; about 60 percent were in Iran.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "C20",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "The replay of normal readings belonged to the older valve attack (Stuxnet 0.5), not to the speed attack; Langner calls that the most common technical misconception about Stuxnet.",
+      "sources": [
+        "S02",
+        "S03"
+      ],
+      "evidence": [
+        {
+          "claim": "C24",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C25",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "From IAEA data, the Institute reported eleven cascades with 1,804 centrifuges disconnected; on November 16, 2010 no cascade was being fed. The IAEA note gives no cause.",
+      "sources": [
+        "S06",
+        "S04",
+        "S17"
+      ],
+      "evidence": [
+        {
+          "claim": "C28",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C29",
+          "status": "VERIFICADA"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Did Stuxnet break the roughly 1,000 centrifuges Iran replaced? The Institute said it could have (2010) and later that the idea was increasingly accepted (2011), but couldn't confirm the plant had the targeted converters. Langner says the 2009 trouble could have had a completely different cause; the summary of Barzashka's paper says the stalled-program story is easily refuted.",
+      "sources": [
+        "S04",
+        "S05",
+        "S03",
+        "S19"
+      ],
+      "evidence": [
+        {
+          "claim": "H1",
+          "status": "UNCONFIRMED"
+        },
+        {
+          "claim": "C27",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C32",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C33",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C31",
+          "status": "VERIFICADA"
+        },
+        {
+          "claim": "C39",
+          "status": "VERIFICADA"
+        }
+      ]
+    },
+    {
+      "text": "Who built it? The New York Times reported a US–Israeli operation, citing unnamed officials. That's reporting, not an official admission.",
+      "sources": [
+        "S18"
+      ],
+      "evidence": [
+        {
+          "claim": "H2",
+          "status": "UNCONFIRMED"
+        }
+      ]
+    },
+    {
+      "text": "How did it reach Natanz? No source documents it; Symantec labels its own generic infection scenario speculation.",
+      "sources": [
+        "S01"
+      ],
+      "evidence": [
+        {
+          "claim": "H3",
+          "status": "UNCONFIRMED"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "63,000 and 84,600 RPM are Langner's figures; the code ordered 1,410 Hz.",
+    "About 1,000 replaced centrifuges and 1,804 centrifuges in disconnected cascades are different counts.",
+    "Ahmadinejad's quote about \"a limited number of our centrifuges\" doesn't name Stuxnet.",
+    "The spinning top and the conductor are a metaphor. Lines like \"Peak Windows security\" are the creator's own comments.",
+    "Explanatory level only: no malware code, PLC parameters or exploitation details."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "W32.Stuxnet Dossier (v1.4)",
+      "publisher": "Symantec",
+      "date": "2011-02",
+      "url": "https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf",
+      "primary": true
+    },
+    {
+      "id": "S02",
+      "title": "Stuxnet 0.5: The Missing Link",
+      "publisher": "Symantec",
+      "date": "2013-02-26",
+      "url": "https://nsarchive.gwu.edu/media/21489/ocr",
+      "primary": true
+    },
+    {
+      "id": "S03",
+      "title": "To Kill a Centrifuge",
+      "publisher": "Ralph Langner",
+      "date": "2013-11",
+      "url": "https://icscsi.org/library/Documents/Cyber_Events/Langner%20-%20To%20Kill%20a%20Centrifuge.pdf",
+      "primary": true
+    },
+    {
+      "id": "S04",
+      "title": "Did Stuxnet Take Out 1,000 Centrifuges at the Natanz Enrichment Plant? Preliminary Assessment",
+      "publisher": "Institute for Science and International Security",
+      "date": "2010-12-22",
+      "url": "https://www.isis-online.org/uploads/isis-reports/documents/stuxnet_FEP_22Dec2010.pdf",
+      "primary": false
+    },
+    {
+      "id": "S05",
+      "title": "Stuxnet Malware and Natanz: Update",
+      "publisher": "Institute for Science and International Security",
+      "date": "2011-02",
+      "url": "https://isis-online.org/isis-reports/detail/stuxnet-malware-and-natanz-update-of-isis-december-22-2010-reportsupa-href1/",
+      "primary": false
+    },
+    {
+      "id": "S06",
+      "title": "Supplement to Iran's Gas Centrifuge Program: Taking Stock",
+      "publisher": "Institute for Science and International Security",
+      "date": "2010-03-03",
+      "url": "https://isis-online.org/isis-reports/detail/supplement-to-irans-gas-centrifuge-program-taking-stock",
+      "primary": false
+    },
+    {
+      "id": "S07",
+      "title": "ICSA-10-272-01: Primary Stuxnet Advisory",
+      "publisher": "ICS-CERT (CISA)",
+      "date": "2010-09",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-10-272-01",
+      "primary": true
+    },
+    {
+      "id": "S08",
+      "title": "ICSA-10-201-01C: USB Malware Targeting Siemens Control Software",
+      "publisher": "ICS-CERT (CISA)",
+      "date": "2010",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-10-201-01c",
+      "primary": true
+    },
+    {
+      "id": "S09",
+      "title": "ICSA-10-238-01B: Stuxnet Malware Mitigation",
+      "publisher": "ICS-CERT (CISA)",
+      "date": "2010-09",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-10-238-01b",
+      "primary": true
+    },
+    {
+      "id": "S11",
+      "title": "Security bulletins MS10-046, MS10-061, MS10-073 and MS10-092",
+      "publisher": "Microsoft",
+      "date": "2010",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-046",
+      "primary": true
+    },
+    {
+      "id": "S12",
+      "title": "Win32/Stuxnet Signed Binaries",
+      "publisher": "ESET",
+      "date": "2010-07-19",
+      "url": "https://www.welivesecurity.com/2010/07/19/win32stuxnet-signed-binaries/",
+      "primary": true
+    },
+    {
+      "id": "S13",
+      "title": "Stuxnet: Zero victims",
+      "publisher": "Kaspersky",
+      "date": "2014-11-11",
+      "url": "https://securelist.com/stuxnet-zero-victims/67483/",
+      "primary": true
+    },
+    {
+      "id": "S14",
+      "title": "The man who found Stuxnet: Sergey Ulasen in the spotlight",
+      "publisher": "Eugene Kaspersky",
+      "date": "2011-11-02",
+      "url": "https://eugene.kaspersky.com/2011/11/02/the-man-who-found-stuxnet-sergey-ulasen-in-the-spotlight/",
+      "primary": true
+    },
+    {
+      "id": "S15",
+      "title": "Iran Confirms Stuxnet Worm Halted Centrifuges",
+      "publisher": "CBS News / AP",
+      "date": "2010-11-29",
+      "url": "https://www.cbsnews.com/news/iran-confirms-stuxnet-worm-halted-centrifuges",
+      "primary": false
+    },
+    {
+      "id": "S16",
+      "title": "MS10-092 and Stuxnet",
+      "publisher": "ESET",
+      "date": "2010-12-15",
+      "url": "https://www.welivesecurity.com/2010/12/15/ms10-092-and-stuxnet",
+      "primary": true
+    },
+    {
+      "id": "S17",
+      "title": "GOV/2010/62: Implementation of the NPT Safeguards Agreement in Iran",
+      "publisher": "IAEA",
+      "date": "2010-11-23",
+      "url": "https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/Iran%20IAEA%20Nov%202010%20report%20gov2010-62.pdf",
+      "primary": true
+    },
+    {
+      "id": "S18",
+      "title": "Obama Order Sped Up Wave of Cyberattacks Against Iran",
+      "publisher": "The New York Times (via NBC News)",
+      "date": "2012-06-01",
+      "url": "https://www.nbcnews.com/id/wbna47641889",
+      "primary": false
+    },
+    {
+      "id": "S19",
+      "title": "Are Cyber-Weapons Effective?",
+      "publisher": "The RUSI Journal",
+      "date": "2013-04-29",
+      "url": "https://rusi.org/explore-our-research/publications/rusi-journal/are-cyber-weapons-effective-assessing-stuxnets-impact-iranian-enrichment-programme",
+      "primary": false
+    },
+    {
+      "id": "S20",
+      "title": "Win32k.sys: A Patched Stuxnet Exploit",
+      "publisher": "ESET",
+      "date": "2010-10-15",
+      "url": "https://www.welivesecurity.com/2010/10/15/win32k-sys-about-the-patched-stuxnet-exploit",
+      "primary": true
+    }
+  ],
+  "credits": [
+    "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0: \"Echoes of Time v2\", \"The Lift\" and \"Local Forecast - Elevator\". License: https://creativecommons.org/licenses/by/4.0/",
+    "\"Dark Tranquility\" (Anno Domini Beats): YouTube Audio Library.",
+    "Sound effects and room tone: CC0 (Freesound)."
+  ],
+  "related": [],
+  "thumbnail": "./thumb.jpg",
+  "headline": "What the code ordered, and what anyone can prove"
+}
